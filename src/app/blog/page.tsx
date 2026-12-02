@@ -4,15 +4,19 @@ import { Icon } from "@/components/Icon";
 import { getPostsByDate, toBlogSummary } from "@/data/blog";
 import { site } from "@/data/site";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoH1, seoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = withSocialMetadata({
-  title: {
-    absolute: "Plumbing Tips for North Idaho | Preferred Plumbing Solutions",
-  },
-  description:
-    "Practical plumbing, water heater, radiant heat, drain, sewer, and remodel guides for Spirit Lake and North Idaho homeowners.",
-  alternates: { canonical: "/blog/" },
-});
+export const metadata: Metadata = seoMetadata(
+  "/blog/",
+  withSocialMetadata({
+    title: {
+      absolute: "Plumbing Tips for North Idaho | Preferred Plumbing Solutions",
+    },
+    description:
+      "Practical plumbing, water heater, radiant heat, drain, sewer, and remodel guides for Spirit Lake and North Idaho homeowners.",
+    alternates: { canonical: "/blog/" },
+  }),
+);
 
 const topics = [
   { label: "Water heaters", href: "/services/water-heaters/" },
@@ -39,10 +43,8 @@ export default function BlogPage() {
           <div className="hero-grid">
             <div>
               <div className="eyebrow">Field guides from the truck</div>
-              <h1>
-                Plumbing advice
-                <br />
-                <span className="cyan">for North Idaho homes.</span>
+              <h1 className="seo-h1">
+                {seoH1("/blog/") ?? "North Idaho plumbing tips"}
               </h1>
               <p>
                 Straight answers on repairs, water heaters, radiant heat, drains,

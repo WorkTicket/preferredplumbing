@@ -13,6 +13,7 @@ import {
 } from "@/data/blog";
 import { site } from "@/data/site";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -60,11 +61,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
-  return withSocialMetadata({
-    title: { absolute: absoluteTitle(post.seoTitle || "", post.title) },
-    description: clipDescription(post.excerpt),
-    alternates: { canonical: `/blog/${slug}/` },
-  });
+  return seoMetadata(
+    `/blog/${slug}/`,
+    withSocialMetadata({
+      title: { absolute: absoluteTitle(post.seoTitle || "", post.title) },
+      description: clipDescription(post.excerpt),
+      alternates: { canonical: `/blog/${slug}/` },
+    }),
+  );
 }
 
 export default async function BlogPostPage({

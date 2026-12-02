@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { ServicesExplorer } from "@/components/ServicesExplorer";
 
-export const metadata: Metadata = withSocialMetadata({
-  title: "Plumbing Services",
-  description:
-    "Emergency plumbing, water heaters, drains, radiant heat, heated driveways, septic, and new construction. Free estimates — call 208-290-3889.",
-  alternates: {
-    canonical: "/services/",
-  },
-});
+export const metadata: Metadata = seoMetadata(
+  "/services/",
+  withSocialMetadata({
+    title: "Plumbing Services",
+    description:
+      "Emergency plumbing, water heaters, drains, radiant heat, heated driveways, septic, and new construction. Free estimates — call 208-290-3889.",
+    alternates: {
+      canonical: "/services/",
+    },
+  }),
+);
 
 export default function Page() {
   return (
@@ -25,10 +29,8 @@ export default function Page() {
           <div className={"hero-grid"}>
             <div>
               <div className={"eyebrow"}>{"Our services"}</div>
-              <h1>
-                {"Big builds."}
-                <br />
-                <span className={"cyan"}>{"Everyday fixes."}</span>
+              <h1 className="seo-h1">
+                {seoH1("/services/") ?? "Plumbing services"}
               </h1>
               <p>
                 {

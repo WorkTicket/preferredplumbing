@@ -11,6 +11,7 @@ import {
 import { getPostsForService } from "@/data/blog";
 import { site } from "@/data/site";
 import { contactHref } from "@/lib/contact";
+import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
@@ -59,7 +60,8 @@ export function ServicePage({ slug }: { slug: string }) {
   const [heroWidth, heroHeight] = portraitHeroSizes[slug] ?? [1536, 1024];
   const photos = [...new Set(page.photos)].map(findPhoto);
   const coverage = serviceCoverage[slug];
-  const h1 = serviceH1[slug] || service.title;
+  const h1 =
+    seoH1(`/services/${slug}/`) || serviceH1[slug] || service.title;
   const ctaLabel = page.ctaLabel || "Request an estimate";
   const estimateHref = contactHref({ service: slug });
   const heroPrimaryHref = page.estimateFirst ? estimateHref : site.phoneHref;
@@ -145,11 +147,10 @@ export function ServicePage({ slug }: { slug: string }) {
           </div>
           <div className="hero-grid">
             <div>
-              <h1>
-                {h1}
-                <br />
+              <h1 className="seo-h1">{h1}</h1>
+              <p className="seo-kicker">
                 <span className="cyan">Done right.</span>
-              </h1>
+              </p>
               <p>{page.lead}</p>
               <div className="actions">
                 <a className="btn" href={heroPrimaryHref}>

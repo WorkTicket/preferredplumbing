@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { site } from "@/data/site";
-import { locations } from "@/data/locations";
+import { serviceAreaTowns, site } from "@/data/site";
 import { services } from "@/data/services";
 import { Barlow_Condensed } from "next/font/google";
 import "./globals.css";
@@ -100,7 +99,6 @@ const localBusinessSchema = {
   logo: `${site.url}/assets/preferred-logo-truck.webp`,
   image: `${site.url}/og-image.webp`,
   telephone: `+1-${site.phone}`,
-  email: [site.hunterEmail, site.ronEmail],
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
@@ -114,9 +112,13 @@ const localBusinessSchema = {
     latitude: 47.9627,
     longitude: -116.8685,
   },
-  areaServed: locations.map((location) => ({
+  areaServed: serviceAreaTowns.map((town) => ({
     "@type": "City",
-    name: `${location.city}, ${location.state}`,
+    name: town.city,
+    containedInPlace: {
+      "@type": "AdministrativeArea",
+      name: town.state,
+    },
   })),
   openingHoursSpecification: [
     {
@@ -133,6 +135,26 @@ const localBusinessSchema = {
       closes: "17:00",
     },
   ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: `+1-${site.phone}`,
+    areaServed: "US",
+    availableLanguage: "English",
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+      ],
+      opens: "07:00",
+      closes: "17:00",
+    },
+  },
   sameAs: [site.facebook, site.tiktok, site.googleReview],
   hasOfferCatalog: {
     "@type": "OfferCatalog",

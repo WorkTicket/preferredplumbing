@@ -1,6 +1,7 @@
 import { GuidePlanning } from "@/components/EditorialSections";
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 
 const projectResources = [
@@ -54,14 +55,17 @@ const projectResources = [
   },
 ] as const;
 
-export const metadata: Metadata = withSocialMetadata({
-  title: "Homeowner resource center",
-  description:
-    "Homeowner resource center. Owner-operated plumbing in Spirit Lake and North Idaho. Contact Preferred Plumbing Solutions for a free estimate.",
-  alternates: {
-    canonical: "/learn/",
-  },
-});
+export const metadata: Metadata = seoMetadata(
+  "/learn/",
+  withSocialMetadata({
+    title: "Homeowner resource center",
+    description:
+      "Homeowner resource center. Owner-operated plumbing in Spirit Lake and North Idaho. Contact Preferred Plumbing Solutions for a free estimate.",
+    alternates: {
+      canonical: "/learn/",
+    },
+  }),
+);
 
 export default function Page() {
   return (
@@ -76,10 +80,8 @@ export default function Page() {
           <div className={"hero-grid"}>
             <div>
               <div className={"eyebrow"}>{"Homeowner resources"}</div>
-              <h1>
-                {"Know your home."}
-                <br />
-                <span className={"cyan"}>{"Plan with confidence."}</span>
+              <h1 className="seo-h1">
+                {seoH1("/learn/") ?? "Homeowner plumbing guides"}
               </h1>
               <p>
                 {

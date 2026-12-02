@@ -1,19 +1,23 @@
 import { ContactPreparation } from "@/components/EditorialSections";
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { EstimateForm } from "@/components/EstimateForm";
 import { SafeEmail } from "@/components/SafeEmail";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = withSocialMetadata({
-  title: "Free Estimate — 208-290-3889",
-  description:
-    "Request a free plumbing estimate from Preferred Plumbing in Spirit Lake, ID. Call 208-290-3889 or send the form — clear pricing first.",
-  alternates: {
-    canonical: "/contact/",
-  },
-});
+export const metadata: Metadata = seoMetadata(
+  "/contact/",
+  withSocialMetadata({
+    title: "Free Estimate — 208-290-3889",
+    description:
+      "Request a free plumbing estimate from Preferred Plumbing in Spirit Lake, ID. Call 208-290-3889 or send the form — clear pricing first.",
+    alternates: {
+      canonical: "/contact/",
+    },
+  }),
+);
 
 export default function Page() {
   return (
@@ -28,10 +32,8 @@ export default function Page() {
           <div className={"hero-grid"}>
             <div>
               <div className={"eyebrow"}>{"Contact our team"}</div>
-              <h1>
-                {"Your next step?"}
-                <br />
-                <span className={"cyan"}>{"Talk to Preferred."}</span>
+              <h1 className="seo-h1">
+                {seoH1("/contact/") ?? "Contact Preferred Plumbing Solutions"}
               </h1>
               <p>
                 {

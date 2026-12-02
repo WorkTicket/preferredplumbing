@@ -1,18 +1,22 @@
 import { FAQExplorer } from "@/components/FAQExplorer";
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { faqs } from "@/data/faqs";
 
-export const metadata: Metadata = withSocialMetadata({
-  title: "Frequently asked questions",
-  description:
-    "Frequently asked questions. Owner-operated plumbing in Spirit Lake and North Idaho. Contact Preferred Plumbing Solutions for a free estimate.",
-  alternates: {
-    canonical: "/faqs/",
-  },
-});
+export const metadata: Metadata = seoMetadata(
+  "/faqs/",
+  withSocialMetadata({
+    title: "Frequently asked questions",
+    description:
+      "Frequently asked questions. Owner-operated plumbing in Spirit Lake and North Idaho. Contact Preferred Plumbing Solutions for a free estimate.",
+    alternates: {
+      canonical: "/faqs/",
+    },
+  }),
+);
 
 export default function Page() {
   return (
@@ -38,10 +42,8 @@ export default function Page() {
           <div className={""}>
             <div>
               <div className={"eyebrow"}>{"Common questions"}</div>
-              <h1>
-                {"Good questions."}
-                <br />
-                <span className={"cyan"}>{"Clear answers."}</span>
+              <h1 className="seo-h1">
+                {seoH1("/faqs/") ?? "Plumbing FAQs"}
               </h1>
               <p>
                 {
