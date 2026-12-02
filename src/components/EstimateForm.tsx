@@ -2,6 +2,7 @@
 import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { services } from "@/data/services";
+import { getAttribution, trackLead } from "@/lib/analytics";
 import { Icon } from "./Icon";
 
 declare global {
@@ -87,6 +88,9 @@ export function EstimateForm() {
           referral: form.get("referral"),
           _honey: form.get("_honey"),
           turnstileToken,
+          form_id: "estimate_form",
+          page: window.location.pathname,
+          ...getAttribution(),
         }),
       });
       const result = (await response.json().catch(() => null)) as {
@@ -98,6 +102,11 @@ export function EstimateForm() {
           result?.error || "Unable to send your request right now.",
         );
       }
+      trackLead({
+        form_id: "estimate_form",
+        lead_town: String(form.get("city") || ""),
+        lead_issue: service || "other",
+      });
       formElement.reset();
       setService("");
       setStatus(
@@ -118,7 +127,12 @@ export function EstimateForm() {
     }
   }
   return (
-    <form className="form contact-form" id="estimate" onSubmit={submit}>
+    <form
+      className="form contact-form"
+      id="estimate"
+      data-pps-form="estimate_form"
+      onSubmit={submit}
+    >
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"

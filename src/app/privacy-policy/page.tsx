@@ -47,7 +47,7 @@ export default function Page() {
       <section className={"section wrap"}>
         <article className={"prose"}>
           <h2>{"Legal"}</h2>
-          <h2>{"Last updated: July 22, 2026"}</h2>
+              <h2>{"Last updated: December 2, 2026"}</h2>
           <p>
             {
               'Preferred Plumbing Solutions ("we," "us," or "our") operates callpreferredplumbing.com and provides plumbing services from Spirit Lake, Idaho 83869, serving North Idaho and Eastern Washington. This Privacy Policy explains what information we collect, why we collect it, how we use it, and your choices.'
@@ -67,7 +67,7 @@ export default function Page() {
           </p>
           <p>
             {
-              "Technical and usage data when you visit our website, such as pages viewed, approximate location derived from IP address, device/browser type, and referral source. If you consent to analytics cookies, we collect this through Google Analytics."
+              "Technical and usage data when you visit our website, such as pages viewed, approximate location derived from IP address, device and browser type, and the site that referred you. On the public website we collect this with Google Analytics 4."
             }
           </p>
           <h2>{"How We Use Your Information"}</h2>
@@ -77,7 +77,7 @@ export default function Page() {
           <h2>{"Operate, secure, and improve our website"}</h2>
           <h2>
             {
-              "Understand site traffic and performance (analytics), only when you have consented"
+              "Understand site traffic and which pages and calls lead to quote requests"
             }
           </h2>
           <h2>{"Comply with legal obligations and protect our rights"}</h2>
@@ -95,12 +95,12 @@ export default function Page() {
           </p>
           <p>
             {
-              "Analytics — with your consent, Google Analytics (GA4) helps us understand how visitors use callpreferredplumbing.com (pages viewed, traffic sources, and similar usage metrics). You can accept or reject analytics cookies via our cookie banner."
+              "Analytics — Google Analytics 4 runs on the public website (callpreferredplumbing.com). It records page views and events such as taps on our phone number and successful quote-form submissions. Those events do not include your name, phone number, or email. The tag is not loaded on local development or preview hosts. You can block it with your browser's cookie and script controls."
             }
           </p>
           <p>
             {
-              "Your choice is stored in your browser (local storage) so we remember your preference. You can clear site data in your browser settings to see the banner again and change your choice. You may also use browser controls to block or delete cookies."
+              "Quote requests — the quote and estimate forms send the details you submit (name, phone, city or town, the issue or service, and any message you add) to Preferred Plumbing Solutions so we can reply. The request can also include the page you submitted from and the campaign parameters on the link that brought you to the site, such as a source or campaign name. Please don't send payment card numbers or passwords."
             }
           </p>
           <h2>{"Third Parties and Service Providers"}</h2>
@@ -116,7 +116,7 @@ export default function Page() {
           </p>
           <p>
             {
-              "Google Analytics — website analytics when you consent to analytics cookies. Google's use of data is governed by its own privacy policy."
+              "Google Analytics — website measurement on the public site, as described above. Google's use of data is governed by its own privacy policy."
             }
           </p>
           <p>
@@ -143,7 +143,7 @@ export default function Page() {
           <h2>{"Your Rights and Choices"}</h2>
           <p>
             {
-              "Depending on applicable law, you may request access to, correction of, or deletion of personal information we hold about you. You may also opt out of analytics cookies as described above. To make a privacy request, contact us using the information below. We will respond within a reasonable time."
+              "Depending on applicable law, you may request access to, correction of, or deletion of personal information we hold about you. You can also block analytics cookies in your browser. To make a privacy request, contact us using the information below. We will respond within a reasonable time."
             }
           </p>
           <h2>{"Children's Privacy"}</h2>
