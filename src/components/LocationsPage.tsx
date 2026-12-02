@@ -1,5 +1,6 @@
 import { locations } from "@/data/locations";
 import { site } from "@/data/site";
+import { seoH1 } from "@/lib/seo";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { LocationsDirectory } from "./LocationsDirectory";
@@ -86,10 +87,8 @@ export function LocationsPage() {
           <div className="hero-grid">
             <div>
               <div className="eyebrow">North Idaho & Eastern Washington</div>
-              <h1>
-                Spirit Lake roots.
-                <br />
-                <span className="cyan">Regional reach.</span>
+              <h1 className="seo-h1">
+                {seoH1("/locations/") ?? "Plumbing service areas"}
               </h1>
               <p>
                 Plumbing, radiant heat, and project support for{" "}

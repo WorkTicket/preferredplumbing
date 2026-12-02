@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
+import { seoMetadata } from "@/lib/seo";
 
 const fallbackDescription =
   "Owner-operated plumbing, radiant heat, and repairs in Spirit Lake, North Idaho, and nearby Eastern Washington. Call 208-290-3889.";
@@ -123,13 +124,16 @@ export function serviceMetadata(slug: string): Metadata {
   if (!service) throw new Error(`Missing service metadata for ${slug}`);
   const label = serviceTitles[slug] || service.title;
 
-  return withSocialMetadata({
-    title: label,
-    description:
-      serviceDescriptions[slug] ||
-      `${label} in North Idaho from Preferred Plumbing Solutions. Licensed and owner-operated. Free estimates — call 208-290-3889.`,
-    alternates: { canonical: `/services/${slug}/` },
-  });
+  return seoMetadata(
+    `/services/${slug}/`,
+    withSocialMetadata({
+      title: label,
+      description:
+        serviceDescriptions[slug] ||
+        `${label} in North Idaho from Preferred Plumbing Solutions. Licensed and owner-operated. Free estimates — call 208-290-3889.`,
+      alternates: { canonical: `/services/${slug}/` },
+    }),
+  );
 }
 
 const locationSeo: Record<
@@ -176,11 +180,14 @@ export function locationMetadata(
   const stateAbbr =
     state === "Idaho" ? "ID" : state === "Washington" ? "WA" : state;
   const custom = locationSeo[slug];
-  return withSocialMetadata({
-    title: custom?.title || `Plumber in ${city}, ${stateAbbr}`,
-    description:
-      custom?.description ||
-      `Need a plumber in ${city}, ${stateAbbr}? Preferred Plumbing Solutions is owner-operated from Spirit Lake. Free estimates — call 208-290-3889.`,
-    alternates: { canonical: `/locations/${slug}/` },
-  });
+  return seoMetadata(
+    `/locations/${slug}/`,
+    withSocialMetadata({
+      title: custom?.title || `Plumber in ${city}, ${stateAbbr}`,
+      description:
+        custom?.description ||
+        `Need a plumber in ${city}, ${stateAbbr}? Preferred Plumbing Solutions is owner-operated from Spirit Lake. Free estimates — call 208-290-3889.`,
+      alternates: { canonical: `/locations/${slug}/` },
+    }),
+  );
 }

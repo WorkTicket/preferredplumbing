@@ -1,17 +1,21 @@
 import { FamilyStandard } from "@/components/EditorialSections";
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
 
-export const metadata: Metadata = withSocialMetadata({
-  title: "About Ron & Hunter",
-  description:
-    "Meet Ron and Hunter of Preferred Plumbing Solutions — the owner-operated Spirit Lake team serving North Idaho. Call 208-290-3889.",
-  alternates: {
-    canonical: "/about/",
-  },
-});
+export const metadata: Metadata = seoMetadata(
+  "/about/",
+  withSocialMetadata({
+    title: "About Ron & Hunter",
+    description:
+      "Meet Ron and Hunter of Preferred Plumbing Solutions — the owner-operated Spirit Lake team serving North Idaho. Call 208-290-3889.",
+    alternates: {
+      canonical: "/about/",
+    },
+  }),
+);
 
 export default function Page() {
   return (
@@ -26,10 +30,8 @@ export default function Page() {
           <div className={"hero-grid"}>
             <div>
               <div className={"eyebrow"}>{"About Preferred"}</div>
-              <h1>
-                {"A family trade."}
-                <br />
-                <span className={"cyan"}>{"A local name."}</span>
+              <h1 className="seo-h1">
+                {seoH1("/about/") ?? "About Preferred Plumbing Solutions"}
               </h1>
               <p>
                 {

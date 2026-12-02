@@ -1,0 +1,402 @@
+{
+  "/locations/post-falls-id/": {
+    "title": "Plumber in Post Falls, ID - Plumbing Company & Repairs",
+    "description": "Owner-operated plumber serving Post Falls, ID. Repairs, water heaters, emergency calls, heated driveways & new builds. Free estimates. Call 208-290-3889.",
+    "h1": "Plumber in Post Falls, ID: Repairs, Water Heaters & New Construction"
+  },
+  "/locations/coeur-dalene-id/": {
+    "title": "Coeur d'Alene Plumber - Plumbing Repair & New Construction",
+    "description": "Coeur d'Alene plumbing company for repairs, water heaters, commercial work, heated driveways & new construction. Owner-operated. Free estimates: 208-290-3889.",
+    "h1": "Plumber in Coeur d'Alene, ID: Repairs, Commercial & New Construction Plumbing"
+  },
+  "/locations/hayden-id/": {
+    "title": "Plumber in Hayden, ID - Plumbing Repair & Leak Detection",
+    "description": "Hayden, ID plumbing repair service: leaks, water heaters, softeners, commercial & new construction. Owner-operated, free estimates. Call 208-290-3889.",
+    "h1": "Plumber in Hayden, ID: Plumbing Repair, Leak Detection & Water Heaters"
+  },
+  "/locations/rathdrum-id/": {
+    "title": "Rathdrum Plumber - Emergency Plumbing & New Construction",
+    "description": "Local plumber 20-30 min from Rathdrum, ID. Emergency plumbing, water heaters, wells & septic, new construction. Owner-operated. Free estimates: 208-290-3889.",
+    "h1": "Rathdrum Plumber: Emergency Repairs, Water Heaters & New Construction"
+  },
+  "/services/emergency/": {
+    "title": "Emergency Plumber in Rathdrum, Spirit Lake & Hayden, ID",
+    "description": "Burst pipe, sewer backup or no water? Emergency plumbing for Rathdrum, Spirit Lake, Hayden & Post Falls, ID, Sun\u2013Fri 7am\u20135pm. Call 208-290-3889 now.",
+    "h1": "Emergency Plumber in Rathdrum, Spirit Lake & North Idaho"
+  },
+  "/services/water-heaters/": {
+    "title": "Water Heater Replacement & Install | Spirit Lake, ID",
+    "description": "Hot water heater replacement, installation & repair in Spirit Lake, Rathdrum, Hayden & Coeur d'Alene, ID. Tank or tankless. Call 208-290-3889 for a quote.",
+    "h1": "Water Heater Replacement & Installation in North Idaho"
+  },
+  "/": {
+    "title": "Plumber in Spirit Lake, ID | Preferred Plumbing Solutions",
+    "description": "Licensed plumber in Spirit Lake, ID serving Rathdrum, Hayden, Coeur d'Alene & Post Falls. Repairs, drains & water heaters. Call 208-290-3889.",
+    "h1": "Plumber & Plumbing Services in Spirit Lake, ID"
+  },
+  "/services/new-construction/": {
+    "title": "New Construction Plumbing | Rathdrum & Coeur d'Alene, ID",
+    "description": "New construction plumbing for Rathdrum, Coeur d'Alene, Hayden & Spirit Lake builders\u2014rough-in to final, radiant-ready. Call 208-290-3889.",
+    "h1": "New Construction Plumbing in Rathdrum & Coeur d'Alene"
+  },
+  "/locations/spirit-lake-id/": {
+    "title": "Spirit Lake, ID Plumber | Repairs, Drains & Water Heaters",
+    "description": "Local Spirit Lake, ID plumber based right in town\u2014leaks, drains, water heaters & emergencies, Sun\u2013Fri 7\u20135. Free estimates: call 208-290-3889.",
+    "h1": "Plumber in Spirit Lake, ID"
+  },
+  "/blog/water-heater-installation-cost-idaho/": {
+    "title": "Water Heater Installation Cost in Idaho: Tank & Tankless",
+    "description": "What a new water heater costs to install in Idaho\u2014tank vs tankless, gas vs electric, labor & permits. Want a quote? Call 208-290-3889.",
+    "h1": null
+  },
+  "/locations/sandpoint-id/": {
+    "title": "Plumber in Sandpoint, ID | Water Heaters, Sewer & Repairs",
+    "description": "Sandpoint, ID plumber for water heater repair, sewer lines, radiant heat & freeze repairs. Owner-operated from Spirit Lake. Call 208-290-3889.",
+    "h1": "Plumber in Sandpoint, ID"
+  },
+  "/services/heated-driveways/": {
+    "title": "Heated Driveway Installation | Coeur d'Alene, ID",
+    "description": "Hydronic heated driveway & snow-melt installs in Coeur d'Alene, Post Falls, Hayden & Sandpoint, ID. New pours & retrofits. Call 208-290-3889.",
+    "h1": "Heated Driveway Installation in Coeur d'Alene & North Idaho"
+  },
+  "/blog/heated-driveway-worth-it-north-idaho/": {
+    "title": "Is a Heated Driveway Worth It in North Idaho Winters?",
+    "description": "Costs, running expense & real benefits of a heated driveway in North Idaho winters. Want a site visit? Call 208-290-3889.",
+    "h1": null
+  },
+  "/services/sewer-line/": {
+    "title": "Sewer Line Repair & Replacement | Coeur d'Alene, ID",
+    "description": "Sewer line repair & replacement in Coeur d'Alene, Rathdrum, Post Falls & Spirit Lake, ID. Camera inspection first, honest options. Call 208-290-3889.",
+    "h1": "Sewer Line Repair & Replacement in North Idaho"
+  },
+  "/services/commercial/": {
+    "title": "Commercial Plumber in Coeur d'Alene & Post Falls, ID",
+    "description": "Commercial plumbing for restaurants, retail & offices in Coeur d'Alene, Post Falls & Hayden, ID\u2014TI, backflow, grease traps. Call 208-290-3889.",
+    "h1": "Commercial Plumbing in Coeur d'Alene & Post Falls"
+  },
+  "/locations/athol-id/": {
+    "title": "Plumbing Services in Athol, ID | Local Plumber",
+    "description": "Plumbing services in Athol, ID from a crew 10 minutes away in Spirit Lake\u2014repairs, drains, water heaters & wells. Call 208-290-3889 today.",
+    "h1": "Plumbing Services in Athol, ID"
+  },
+  "/contact/": {
+    "title": "Contact a Spirit Lake, ID Plumber | Call 208-290-3889",
+    "description": "Request a free plumbing estimate in Spirit Lake, Rathdrum, Hayden, Coeur d'Alene or Post Falls, ID. Call 208-290-3889, Sun\u2013Fri 7\u20135.",
+    "h1": "Contact Preferred Plumbing Solutions"
+  },
+  "/locations/": {
+    "title": "Plumber Service Areas | Spirit Lake to Coeur d'Alene, ID",
+    "description": "Preferred Plumbing serves Spirit Lake, Rathdrum, Hayden, Coeur d'Alene, Post Falls, Athol & Sandpoint, ID. Free estimates \u2014 call 208-290-3889.",
+    "h1": "Plumbing Service Areas in North Idaho"
+  },
+  "/services/tankless-water-heaters/": {
+    "title": "Tankless Water Heater Installation | Coeur d'Alene, ID",
+    "description": "Tankless water heater installation & service in Coeur d'Alene, Hayden, Rathdrum & Spirit Lake, ID. Sized right for well & city water. Call 208-290-3889.",
+    "h1": "Tankless Water Heater Installation in North Idaho"
+  },
+  "/services/": {
+    "title": "Plumbing Services in North Idaho | Preferred Plumbing",
+    "description": "Plumbing repair, water heaters, drain & sewer, gas lines, radiant heat & new construction for Spirit Lake to Coeur d'Alene, ID. Call 208-290-3889.",
+    "h1": "Plumbing Services for North Idaho Homes & Businesses"
+  },
+  "/services/drain-cleaning/": {
+    "title": "Drain Cleaning in Spirit Lake, Rathdrum & Hayden, ID",
+    "description": "Clogged sink, tub or main line? Drain cleaning & camera inspection in Spirit Lake, Rathdrum, Hayden & Post Falls, ID. Call 208-290-3889 today.",
+    "h1": "Drain Cleaning in Spirit Lake, Rathdrum & North Idaho"
+  },
+  "/blog/heated-driveway-cost-north-idaho/": {
+    "title": "Heated Driveway Cost in North Idaho: What to Budget",
+    "description": "Heated driveway costs in North Idaho\u2014per sq ft, boiler, controls & running costs. Want a site-specific price? Call 208-290-3889.",
+    "h1": null
+  },
+  "/services/leak-detection/": {
+    "title": "Leak Detection & Repair | Spirit Lake & Blanchard, ID",
+    "description": "Hidden leak or high water bill? Leak detection & repair in Spirit Lake, Blanchard, Rathdrum & Hayden, ID. We find it and fix it clean. Call 208-290-3889.",
+    "h1": "Leak Detection & Repair in North Idaho"
+  },
+  "/blog/burst-pipe-winter-idaho-what-to-do/": {
+    "title": "Burst Pipe in Winter? What to Do Now | Idaho Plumber",
+    "description": "Pipe burst in an Idaho winter? Shut-off steps, damage control & how to prevent the next freeze. Need a plumber? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/water-heater-repair-or-replace/": {
+    "title": "Repair or Replace Your Water Heater? North Idaho Guide",
+    "description": "Age, cost & warning signs that tell you whether to repair or replace your water heater. Want a straight answer? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/how-to-choose-plumber-spirit-lake-idaho/": {
+    "title": "How to Choose a Plumber in Spirit Lake, Idaho",
+    "description": "Licensing, reviews, pricing & questions to ask before hiring a plumber in Spirit Lake, ID. Want a local pro? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/water-heater-winter-checklist-north-idaho/": {
+    "title": "Water Heater Winter Checklist for North Idaho Homes",
+    "description": "Get your water heater ready for a North Idaho winter\u2014flushing, anode, venting & freeze checks. Need service? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/plumber-cost-spirit-lake-idaho/": {
+    "title": "How Much Does a Plumber Cost in Spirit Lake, Idaho?",
+    "description": "Typical plumber rates in Spirit Lake, ID\u2014service calls, hourly labor & common repairs. Want an exact price? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/why-is-my-water-heater-leaking/": {
+    "title": "Why Is My Water Heater Leaking? Causes & What to Do",
+    "description": "Top reasons a water heater leaks, what to check first, and when to replace it. Leaking in North Idaho? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/tankless-water-heater-cost-north-idaho/": {
+    "title": "Tankless Water Heater Cost in North Idaho + Sizing",
+    "description": "Tankless water heater install costs in North Idaho and how we size units for well & city water. Want a quote? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/emergency-plumbing-when-to-call-spirit-lake/": {
+    "title": "Is It a Plumbing Emergency? Spirit Lake, ID Checklist",
+    "description": "Burst pipe, sewer backup or no water? A Spirit Lake homeowner checklist for when to call right away. Need us? Call 208-290-3889.",
+    "h1": null
+  },
+  "/services/septic-systems/": {
+    "title": "Septic System Plumbing | Bonner & Kootenai County, ID",
+    "description": "Septic tie-ins & septic plumbing for rural homes in Spirit Lake, Athol, Blanchard & Bonner County, ID. Free estimates \u2014 call 208-290-3889.",
+    "h1": "Septic System Plumbing in Bonner & Kootenai County"
+  },
+  "/locations/newport-wa/": {
+    "title": "Plumber in Newport, WA | Plumbing Repair & Water Heaters",
+    "description": "Newport, WA plumber for repairs, water heaters, drains & frozen pipes\u2014just across the line from Spirit Lake, ID. Call 208-290-3889.",
+    "h1": "Plumber in Newport, WA"
+  },
+  "/services/gas-line/": {
+    "title": "Gas Line Installation & Repair | Spirit Lake, ID",
+    "description": "Licensed gas line installation & repair for ranges, heaters, fireplaces & shops in Spirit Lake, Rathdrum & Coeur d'Alene, ID. Call 208-290-3889.",
+    "h1": "Gas Line Installation & Repair in North Idaho"
+  },
+  "/locations/moscow-id/": {
+    "title": "Plumber in Moscow, ID | Heated Driveways & Radiant Heat",
+    "description": "Moscow, ID heated driveway, radiant heat & new construction plumbing from Preferred Plumbing Solutions. Call 208-290-3889 to check scheduling.",
+    "h1": "Plumber in Moscow, ID"
+  },
+  "/locations/mead-wa/": {
+    "title": "Plumber in Mead, WA | Plumbing Repair & Water Heaters",
+    "description": "Mead, WA plumber for repairs, water heaters, drains & new construction. Owner-operated, free estimates. Call 208-290-3889.",
+    "h1": "Plumber in Mead, WA"
+  },
+  "/services/water-line/": {
+    "title": "Water Line Repair & Replacement | Spirit Lake, ID",
+    "description": "Leaking or frozen water line? Main water line repair & replacement for homes and wells in Spirit Lake, Rathdrum & Hayden, ID. Call 208-290-3889.",
+    "h1": "Water Line Repair & Replacement in North Idaho"
+  },
+  "/locations/clark-fork-id/": {
+    "title": "Plumber in Clark Fork, ID | Plumbing & Radiant Heat",
+    "description": "Clark Fork, ID plumber for repairs, water heaters, well lines & hydronic radiant heat. Owner-operated from Spirit Lake. Call 208-290-3889.",
+    "h1": "Plumber in Clark Fork, ID"
+  },
+  "/services/water-softeners/": {
+    "title": "Water Softener Installation | Spirit Lake & Rathdrum, ID",
+    "description": "Water softener installation for hard well & city water in Spirit Lake, Rathdrum, Athol & Sandpoint, ID. Sized correctly. Call 208-290-3889.",
+    "h1": "Water Softener Installation in North Idaho"
+  },
+  "/about/": {
+    "title": "About Preferred Plumbing | Spirit Lake, ID Plumbers",
+    "description": "Meet Ron & Hunter, the family behind Preferred Plumbing Solutions in Spirit Lake, ID\u2014local, owner-operated plumbers. Call 208-290-3889.",
+    "h1": "About Preferred Plumbing: Spirit Lake's Family Plumbers"
+  },
+  "/services/radiant-heat/": {
+    "title": "Radiant Floor Heating Installation | North Idaho",
+    "description": "Hydronic radiant floor heating for new builds & retrofits in Spirit Lake, Coeur d'Alene & Sandpoint, ID. Request an estimate: 208-290-3889.",
+    "h1": "Hydronic Radiant Floor Heating in North Idaho"
+  },
+  "/locations/priest-river-id/": {
+    "title": "Plumber in Priest River, ID | Plumbing & Radiant Heat",
+    "description": "Priest River, ID plumber for repairs, water heaters & hydronic radiant heat. Owner-operated from Spirit Lake. Call 208-290-3889.",
+    "h1": "Plumber in Priest River, ID"
+  },
+  "/locations/blanchard-id/": {
+    "title": "Plumber in Blanchard, ID | Leak Detection & Repair",
+    "description": "Blanchard, ID plumber for leak detection, frozen pipes, water heaters & well lines. Minutes from our Spirit Lake shop. Call 208-290-3889.",
+    "h1": "Plumber in Blanchard, ID"
+  },
+  "/services/toilets-faucets/": {
+    "title": "Toilet & Faucet Repair or Install | Spirit Lake, ID",
+    "description": "Running toilet or dripping faucet? Toilet & faucet repair and replacement in Spirit Lake, Rathdrum, Hayden & Athol, ID. Call 208-290-3889 today.",
+    "h1": "Toilet & Faucet Repair and Installation in North Idaho"
+  },
+  "/blog/septic-system-bonner-county-idaho/": {
+    "title": "Septic System Requirements in Bonner County, Idaho",
+    "description": "Septic installation rules in Bonner County, ID\u2014permits, perc tests & plumbing tie-ins explained. Questions? Call 208-290-3889.",
+    "h1": null
+  },
+  "/locations/oldtown-id/": {
+    "title": "Plumber in Oldtown, ID | Plumbing Repair & Water Heaters",
+    "description": "Oldtown, ID plumber for repairs, frozen pipes, water heaters & drain cleaning. Owner-operated from Spirit Lake. Call 208-290-3889.",
+    "h1": "Plumber in Oldtown, ID"
+  },
+  "/blog/trenchless-sewer-repair-north-idaho/": {
+    "title": "Trenchless Sewer Repair vs. Replacement | North Idaho",
+    "description": "When trenchless sewer repair makes sense in North Idaho and when you need to dig. Want a camera inspection? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/why-does-my-drain-keep-backing-up/": {
+    "title": "Why Does My Drain Keep Backing Up? Causes & Fixes",
+    "description": "Why drains keep backing up, what you can try safely, and when it's a main-line problem. Stuck in North Idaho? Call 208-290-3889.",
+    "h1": null
+  },
+  "/services/remodels/": {
+    "title": "Remodel Plumbing & Upgrades | Spirit Lake & Hayden, ID",
+    "description": "Kitchen, bath & whole-home remodel plumbing in Spirit Lake, Hayden, Rathdrum & Coeur d'Alene, ID. Clear written estimates. Call 208-290-3889.",
+    "h1": "Remodel Plumbing & Upgrades in North Idaho"
+  },
+  "/services/dishwashers/": {
+    "title": "Dishwasher & Disposal Installation | Spirit Lake, ID",
+    "description": "Dishwasher & garbage disposal installation or replacement in Spirit Lake, Rathdrum, Hayden & Coeur d'Alene, ID. Owner-operated. Call 208-290-3889.",
+    "h1": "Dishwasher & Garbage Disposal Installation in North Idaho"
+  },
+  "/locations/chattaroy-wa/": {
+    "title": "Plumber in Chattaroy, WA | Plumbing Repair & Water Heaters",
+    "description": "Chattaroy, WA plumber for repairs, well lines, water heaters & frozen pipes. Owner-operated, free estimates. Call 208-290-3889.",
+    "h1": "Plumber in Chattaroy, WA"
+  },
+  "/blog/gas-line-installation-repair-north-idaho/": {
+    "title": "Gas Line Installation & Repair: North Idaho Guide",
+    "description": "Gas line installs & repairs in North Idaho\u2014permits, costs & safety signs to watch for. Need a licensed plumber? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/drain-cleaning-cost-north-idaho/": {
+    "title": "How Much Does Drain Cleaning Cost in North Idaho?",
+    "description": "Drain cleaning prices in North Idaho\u2014sinks, tubs, main lines & camera inspections. Want a quote? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/how-radiant-heat-works-idaho/": {
+    "title": "How Radiant In-Floor Heat Works in Idaho Homes",
+    "description": "How hydronic radiant in-floor heat works and why Idaho homeowners love it. Considering radiant heat? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/radiant-heat-vs-forced-air-idaho/": {
+    "title": "Radiant Heat vs. Forced Air for North Idaho Homes",
+    "description": "Radiant vs forced-air heat in North Idaho\u2014comfort, efficiency & install cost compared. Want a radiant estimate? Call 208-290-3889.",
+    "h1": null
+  },
+  "/faqs/": {
+    "title": "Plumbing FAQs | Spirit Lake & North Idaho Plumber",
+    "description": "Answers on pricing, hours, service areas, water heaters, frozen pipes & more from a Spirit Lake, ID plumber. Still have questions? Call 208-290-3889.",
+    "h1": "Plumbing FAQs for North Idaho Homeowners"
+  },
+  "/blog/sewer-repair-vs-replacement-north-idaho/": {
+    "title": "Sewer Line Repair vs. Replacement: North Idaho Guide",
+    "description": "How to tell if your sewer line needs a spot repair or full replacement, and what each costs. Want a camera check? Call 208-290-3889.",
+    "h1": null
+  },
+  "/learn/": {
+    "title": "Homeowner Plumbing Guides | North Idaho Plumber",
+    "description": "Plain-English guides to water heaters, drains, radiant heat & winter plumbing for North Idaho homeowners. Questions? Call 208-290-3889.",
+    "h1": "Plumbing Resource Center for North Idaho Homeowners"
+  },
+  "/services/bathtubs-showers/": {
+    "title": "Bathtub & Shower Installation | North Idaho Plumber",
+    "description": "Bathtub & shower valve installs, replacements & repairs in Spirit Lake, Rathdrum, Hayden & Coeur d'Alene, ID. Call 208-290-3889 for an estimate.",
+    "h1": "Bathtub & Shower Installation in North Idaho"
+  },
+  "/services/bathroom-remodels/": {
+    "title": "Bathroom Remodel Plumbing | Hayden & Coeur d'Alene, ID",
+    "description": "Bathroom remodel plumbing\u2014showers, tubs, toilets & supply lines\u2014in Hayden, Coeur d'Alene, Rathdrum & Spirit Lake, ID. Call 208-290-3889.",
+    "h1": "Bathroom Remodel Plumbing in North Idaho"
+  },
+  "/blog/plumbing-permits-spirit-lake-idaho/": {
+    "title": "Plumbing Permits in Spirit Lake, ID: What You Need",
+    "description": "When you need a plumbing permit in Spirit Lake, ID, who issues it & what inspections to expect. Questions? Call 208-290-3889.",
+    "h1": null
+  },
+  "/gallery/": {
+    "title": "Plumbing Project Gallery | Spirit Lake & North Idaho",
+    "description": "Photos of real plumbing, radiant heat & heated driveway jobs across Spirit Lake, Rathdrum & Coeur d'Alene, ID. Start yours: call 208-290-3889.",
+    "h1": "Plumbing Project Gallery: Real North Idaho Jobs"
+  },
+  "/blog/new-construction-plumbing-guide-idaho/": {
+    "title": "New Construction Plumbing Guide for Idaho Builders",
+    "description": "Rough-in to final: a new construction plumbing guide for Idaho builders\u2014timelines, permits & radiant planning. Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/water-softeners-idaho-panhandle/": {
+    "title": "Best Water Softeners for Hard Water in North Idaho",
+    "description": "Which water softeners handle Idaho Panhandle hard water best, and how to size one. Want it installed? Call 208-290-3889.",
+    "h1": null
+  },
+  "/services/kitchen-remodels/": {
+    "title": "Kitchen Remodel Plumbing | Hayden & Coeur d'Alene, ID",
+    "description": "Kitchen remodel plumbing\u2014sinks, supply, drains, gas & appliance hookups\u2014in Hayden, Coeur d'Alene & Spirit Lake, ID. Call 208-290-3889.",
+    "h1": "Kitchen Remodel Plumbing in North Idaho"
+  },
+  "/blog/commercial-plumbing-contractor-north-idaho/": {
+    "title": "Choosing a Commercial Plumbing Contractor in North Idaho",
+    "description": "What to look for in a North Idaho commercial plumber\u2014licensing, TI experience, backflow & scheduling. Need a bid? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/radiant-heat-cost-north-idaho/": {
+    "title": "How Much Does Radiant Floor Heat Cost in North Idaho?",
+    "description": "Radiant floor heating costs per sq ft in North Idaho, new build vs retrofit, and what drives price. Want a quote? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/kitchen-remodel-plumbing-north-idaho/": {
+    "title": "Kitchen Remodel Plumbing in North Idaho: What to Expect",
+    "description": "Kitchen remodel plumbing in North Idaho\u2014moving sinks, gas lines, dishwashers & costs. Planning a remodel? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/tankless-vs-tank-water-heaters-north-idaho/": {
+    "title": "Tankless vs. Tank Water Heaters for North Idaho Homes",
+    "description": "Tankless vs tank water heaters: cost, hot water supply & cold-climate tips for North Idaho homes. Need advice? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/bathroom-remodel-plumbing-north-idaho/": {
+    "title": "Bathroom Remodel Plumbing Costs in North Idaho",
+    "description": "What bathroom remodel plumbing costs in North Idaho\u2014showers, tubs, toilets & moving drains. Planning a remodel? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/signs-sewer-line-replacement-north-idaho/": {
+    "title": "Signs You Need Sewer Line Replacement in North Idaho",
+    "description": "Slow drains, odors & soggy spots: signs your sewer line needs replacement in North Idaho. Want a camera check? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/": {
+    "title": "North Idaho Plumbing Blog | Preferred Plumbing Solutions",
+    "description": "Costs, how-tos & winter tips from a Spirit Lake, ID plumber\u2014water heaters, sewer, drains, radiant heat & more. Need help? Call 208-290-3889.",
+    "h1": "North Idaho Plumbing Tips & Cost Guides"
+  },
+  "/blog/sewer-line-repair-cost-idaho/": {
+    "title": "Sewer Line Repair Cost in North Idaho: Price Guide",
+    "description": "What sewer line repair & replacement cost in North Idaho and what drives the price. Want a firm quote? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/signs-hidden-plumbing-leak/": {
+    "title": "Signs of a Hidden Plumbing Leak (and What to Do Next)",
+    "description": "High bills, damp spots, musty smells: the signs of a hidden leak and what to do next. Need leak detection? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/leak-detection-cost-north-idaho/": {
+    "title": "How Much Does Leak Detection Cost in North Idaho?",
+    "description": "Leak detection pricing in North Idaho and what's included\u2014from slab leaks to well lines. Want it found fast? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/what-to-do-when-sewer-backs-up/": {
+    "title": "Sewer Backed Up? What to Do Right Now | North Idaho",
+    "description": "Sewer backing up into the house? Steps to take right now to limit damage and stay safe. Need a plumber? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/is-radiant-floor-heating-worth-it-idaho/": {
+    "title": "Is Radiant Floor Heating Worth It in Idaho?",
+    "description": "Comfort, costs & payback of radiant floor heat in Idaho homes\u2014who it suits and who it doesn't. Want an estimate? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/heated-driveway-snow-loads-spirit-lake/": {
+    "title": "Heated Driveways for Spirit Lake & Coeur d'Alene Snow",
+    "description": "How hydronic heated driveways keep up with Spirit Lake & Coeur d'Alene snow loads. Thinking about one? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/radiant-heat-new-construction-idaho/": {
+    "title": "Radiant Heat in New Construction | North Idaho Builders",
+    "description": "Why North Idaho builders should plan radiant heat before the pour\u2014layout, costs & timing. Building soon? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/water-line-replacement-signs-north-idaho/": {
+    "title": "Signs You Need Water Line Replacement in North Idaho",
+    "description": "Low pressure, wet yard, rusty water: signs your main water line needs replacing in North Idaho. Need help? Call 208-290-3889.",
+    "h1": null
+  }
+}

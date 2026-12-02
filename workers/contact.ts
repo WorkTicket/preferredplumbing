@@ -39,6 +39,20 @@ const heatingSubjectPrefix = (service: string) => {
   return "";
 };
 
+/** Optional attribution sent by the quote form. Plain text, length-capped. */
+const ATTR_FIELDS = [
+  ["form_id", "Form"],
+  ["page", "Page"],
+  ["landing_page", "Landing page"],
+  ["utm_source", "utm_source"],
+  ["utm_medium", "utm_medium"],
+  ["utm_campaign", "utm_campaign"],
+  ["utm_term", "utm_term"],
+  ["utm_content", "utm_content"],
+  ["gclid", "Google Ads click ID"],
+  ["referrer", "Referrer"],
+] as const;
+
 const SITE_ORIGIN = "https://www.callpreferredplumbing.com";
 const MAX_BODY_BYTES = 16_384;
 const json = (body: object, status = 200, headers: HeadersInit = {}) =>
@@ -48,6 +62,21 @@ const json = (body: object, status = 200, headers: HeadersInit = {}) =>
   });
 const text = (value: unknown) =>
   typeof value === "string" ? value.trim() : "";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * CONTACT_TO_EMAIL is a comma-separated list set outside the repo
+ * (for example `you@example.com,other@example.com`). Each entry is
+ * trimmed and kept only when it is an email address. Returns null when
+ * none are valid.
+ */
+function recipientList(value: string): string[] | null {
+  const recipients = value
+    .split(",")
+    .map((email) => email.trim())
+    .filter((email) => EMAIL_RE.test(email));
+  return recipients.length > 0 ? recipients : null;
+}
 const escapeHtml = (value: string) =>
   value
     .replace(/&/g, "&amp;")
@@ -152,6 +181,10 @@ export default {
       referral: text(raw.referral),
     };
 
+    const attribution: [string, string][] = ATTR_FIELDS.map(
+      ([key, label]) => [label, text(raw[key]).slice(0, 200)] as [string, string],
+    ).filter(([, value]) => value);
+
     if (lead.name.length < 2)
       return json(
         { success: false, error: "Please enter your full name." },
@@ -174,7 +207,7 @@ export default {
         { success: false, error: "Please describe your project briefly." },
         400,
       );
-    if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
+    if (lead.email && !EMAIL_RE.test(lead.email)) {
       return json(
         { success: false, error: "Please enter a valid email address." },
         400,
@@ -199,20 +232,23 @@ export default {
         403,
       );
     }
-    if (!env.EMAIL) {
+    if (!env.EMAIL || !text(env.CONTACT_TO_EMAIL)) {
       return json(
         { success: false, error: "Contact delivery is not configured yet." },
         503,
       );
     }
 
-    const recipients = (
-      env.CONTACT_TO_EMAIL ||
-      "preferredhnorris@gmail.com,preferredrnorris@gmail.com,coltondwehr@icloud.com"
-    )
-      .split(",")
-      .map((email) => email.trim())
-      .filter(Boolean);
+    const recipients = recipientList(text(env.CONTACT_TO_EMAIL));
+    if (!recipients) {
+      return json(
+        {
+          success: false,
+          error: "Contact recipients are not configured correctly.",
+        },
+        503,
+      );
+    }
     const rows: [string, string][] = [
       ["Name", lead.name],
       ["Phone", lead.phone],
@@ -221,6 +257,7 @@ export default {
       ["Service", lead.service],
       ["Referral", lead.referral || "Not provided"],
       ["Job details", lead.message],
+      ...attribution,
     ];
     const html = `<h2>New Quote Request</h2><table style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><th style="padding:8px;border:1px solid #ddd;text-align:left">${escapeHtml(label)}</th><td style="padding:8px;border:1px solid #ddd">${escapeHtml(value)}</td></tr>`).join("")}</table>`;
     const plain = [

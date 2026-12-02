@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPostsForArea } from "@/data/blog";
 import { locations } from "@/data/locations";
 import { site } from "@/data/site";
+import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
 import { EstimateForm } from "./EstimateForm";
 import { Icon } from "./Icon";
@@ -23,6 +24,9 @@ export function LocationPage({ slug }: { slug: string }) {
   const name = `${location.city}, ${location.state}`;
   const url = `${site.url}/locations/${location.slug}/`;
   const stateAbbr = location.state === "Idaho" ? "ID" : "WA";
+  const heading =
+    seoH1(`/locations/${location.slug}/`) ??
+    `Plumber in ${location.city}, ${stateAbbr}`;
   const relatedPosts = getPostsForArea(`/locations/${location.slug}`, 3);
 
   return (
@@ -88,13 +92,7 @@ export function LocationPage({ slug }: { slug: string }) {
           <div className="hero-grid">
             <div>
               <div className="eyebrow">Local plumbing service</div>
-              <h1>
-                Plumber in
-                <br />
-                <span className="cyan">
-                  {location.city}, {stateAbbr}.
-                </span>
-              </h1>
+              <h1 className="seo-h1">{heading}</h1>
               <p>{location.intro[0]}</p>
               <div className="actions">
                 <a className="btn" href={site.phoneHref}>

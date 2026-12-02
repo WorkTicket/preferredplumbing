@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
 import { locations } from "@/data/locations";
 import { contactHref } from "@/lib/contact";
 
-export const metadata: Metadata = withSocialMetadata({
-  title: {
-    absolute: "Preferred Plumbing Solutions | Spirit Lake Plumber",
-  },
-  description:
-    "Preferred Plumbing Solutions — owner-operated plumber in Spirit Lake, ID for repairs, water heaters, radiant heat, and new work. Call 208-290-3889.",
-  alternates: {
-    canonical: "/",
-  },
-});
+export const metadata: Metadata = seoMetadata(
+  "/",
+  withSocialMetadata({
+    title: {
+      absolute: "Preferred Plumbing Solutions | Spirit Lake Plumber",
+    },
+    description:
+      "Preferred Plumbing Solutions — owner-operated plumber in Spirit Lake, ID for repairs, water heaters, radiant heat, and new work. Call 208-290-3889.",
+    alternates: {
+      canonical: "/",
+    },
+  }),
+);
 
 export default function Page() {
   return (
@@ -43,18 +47,10 @@ export default function Page() {
             <div className={"eyebrow"}>
               {"Your local, owner-operated plumbing team"}
             </div>
-            <h1>
-              <span className={"home-hero-title"}>
-                <span>{"Spirit Lake"}</span>
-                <br />
-                <span>{"plumbing."}</span>
-              </span>
-              <span className={"cyan home-hero-tagline"}>
-                <span>{"Built for"}</span>
-                <br />
-                <span>{"North Idaho."}</span>
-              </span>
+            <h1 className="seo-h1">
+              {seoH1("/") ?? "Plumber in Spirit Lake, ID"}
             </h1>
+            <p className="cyan home-hero-tagline">Built for North Idaho.</p>
             <p>
               {
                 "Local plumbing repairs, water heaters, drains, radiant heat, remodels, and new construction from the Spirit Lake family behind Preferred."

@@ -16,3 +16,23 @@ export const site = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.callpreferredplumbing.com",
 };
+
+/**
+ * The 12 towns on the Business Profile service area.
+ * Other location pages may still exist; they are not listed as areaServed.
+ * No street address is published.
+ */
+export const serviceAreaTowns = [
+  { city: "Spirit Lake", state: "Idaho", region: "ID" },
+  { city: "Athol", state: "Idaho", region: "ID" },
+  { city: "Rathdrum", state: "Idaho", region: "ID" },
+  { city: "Hayden", state: "Idaho", region: "ID" },
+  { city: "Coeur d'Alene", state: "Idaho", region: "ID" },
+  { city: "Post Falls", state: "Idaho", region: "ID" },
+  { city: "Sandpoint", state: "Idaho", region: "ID" },
+  { city: "Blanchard", state: "Idaho", region: "ID" },
+  { city: "Priest River", state: "Idaho", region: "ID" },
+  { city: "Oldtown", state: "Idaho", region: "ID" },
+  { city: "Newport", state: "Washington", region: "WA" },
+  { city: "Mead", state: "Washington", region: "WA" },
+] as const;

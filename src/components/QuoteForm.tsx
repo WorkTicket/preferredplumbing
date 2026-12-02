@@ -1,0 +1,225 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Script from "next/script";
+import { serviceAreaTowns, site } from "@/data/site";
+import { getAttribution, trackLead } from "@/lib/analytics";
+import { Icon } from "./Icon";
+
+const TURNSTILE_SITE_KEY = "0x4AAAAAAFoontrgAeyZ2g5v";
+
+const QUOTE_ISSUES = [
+  { value: "leak-repair", label: "Leak or burst pipe" },
+  { value: "water-heater", label: "Water heater" },
+  { value: "drain-sewer", label: "Clogged drain / sewer" },
+  { value: "water-softener", label: "Water softener" },
+  { value: "remodel", label: "Kitchen / bath remodel plumbing" },
+  { value: "new-construction", label: "New construction plumbing" },
+  { value: "radiant-heat", label: "Radiant heat / heated driveway" },
+  { value: "other", label: "Something else" },
+] as const;
+
+type QuoteFormProps = {
+  id?: string;
+  heading?: string;
+  defaultTown?: string;
+  formId?: string;
+};
+
+export function QuoteForm({
+  id = "quote",
+  heading = "Get a free quote",
+  defaultTown = "",
+  formId = "quote_form",
+}: QuoteFormProps) {
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY;
+  const useTurnstile = siteKey !== "off";
+  const endpoint = process.env.NEXT_PUBLIC_QUOTE_ENDPOINT || "/api/contact";
+  const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [error, setError] = useState("");
+  const [token, setToken] = useState("");
+  const [ready, setReady] = useState(false);
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!useTurnstile || !ready || !widgetRef.current || !window.turnstile) return;
+    widgetId.current = window.turnstile.render(widgetRef.current, {
+      sitekey: siteKey,
+      callback: setToken,
+      "expired-callback": () => setToken(""),
+      "error-callback": () => setToken(""),
+    });
+    return () => {
+      if (widgetId.current && window.turnstile) {
+        window.turnstile.remove(widgetId.current);
+      }
+      widgetId.current = null;
+    };
+  }, [ready, siteKey, useTurnstile]);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const town = String(data.get("town") || "");
+    const issueValue = String(data.get("issue") || "");
+    const issueLabel =
+      QUOTE_ISSUES.find((issue) => issue.value === issueValue)?.label ?? "Something else";
+    const details = String(data.get("details") || "").trim();
+    const attribution = getAttribution();
+    const message =
+      details.length >= 10
+        ? details
+        : `Quick quote request: ${issueLabel} in ${town}.${details ? ` ${details}` : ""}`;
+
+    setState("sending");
+    setError("");
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") || ""),
+          phone: String(data.get("phone") || ""),
+          email: "",
+          city: town,
+          service: issueLabel,
+          message,
+          referral: attribution.utm_source
+            ? `${attribution.utm_source}${attribution.utm_medium ? ` / ${attribution.utm_medium}` : ""}`
+            : "",
+          _honey: String(data.get("_honey") || ""),
+          turnstileToken: token,
+          form_id: formId,
+          page: window.location.pathname,
+          ...attribution,
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        error?: string;
+      } | null;
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.error || "Unable to send your request right now.");
+      }
+      trackLead({ form_id: formId, lead_town: town, lead_issue: issueValue });
+      form.reset();
+      setState("ok");
+    } catch (reason) {
+      setError(
+        reason instanceof Error
+          ? reason.message
+          : `Unable to send. Please call ${site.phone}.`,
+      );
+      setState("error");
+    } finally {
+      setToken("");
+      if (widgetId.current && window.turnstile) {
+        window.turnstile.reset(widgetId.current);
+      }
+    }
+  }
+
+  if (state === "ok") {
+    return (
+      <section id={id} className="quote-card" aria-live="polite">
+        <h3>Thanks, we got it.</h3>
+        <p>
+          We’ll call you back Sunday–Friday, 7am–5pm. Closed Saturday. Sooner? Call{" "}
+          <a href={site.phoneHref}>{site.phone}</a>.
+        </p>
+      </section>
+    );
+  }
+
+  return (
+    <section id={id} className="quote-card">
+      {useTurnstile ? (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+          onLoad={() => setReady(true)}
+        />
+      ) : null}
+      <h3>{heading}</h3>
+      <p>Name, phone, town, and what’s going on. We reply Sunday–Friday, 7am–5pm.</p>
+      <form className="form contact-form" data-pps-form={formId} onSubmit={onSubmit}>
+        <input
+          name="_honey"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="quote-honey"
+        />
+        <div className="fields">
+          <label>
+            Your name
+            <input name="name" required minLength={2} autoComplete="name" placeholder="Full name" />
+          </label>
+          <label>
+            Phone
+            <input
+              name="phone"
+              type="tel"
+              required
+              autoComplete="tel"
+              inputMode="tel"
+              placeholder="208-XXX-XXXX"
+            />
+          </label>
+          <label>
+            Town
+            <select name="town" required defaultValue={defaultTown}>
+              <option value="" disabled>
+                Select your town
+              </option>
+              {serviceAreaTowns.map((town) => (
+                <option key={town.city} value={`${town.city}, ${town.region}`}>
+                  {town.city}, {town.region}
+                </option>
+              ))}
+              <option value="Other">Other / not listed</option>
+            </select>
+          </label>
+          <label>
+            What’s going on?
+            <select name="issue" required defaultValue="">
+              <option value="" disabled>
+                Choose one
+              </option>
+              {QUOTE_ISSUES.map((issue) => (
+                <option key={issue.value} value={issue.value}>
+                  {issue.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="full">
+            Anything else? (optional)
+            <textarea
+              name="details"
+              rows={3}
+              placeholder="Where is it, and how long has it been happening?"
+            />
+          </label>
+        </div>
+        {useTurnstile ? <div ref={widgetRef} className="mt-3" /> : null}
+        <button
+          className="btn"
+          type="submit"
+          disabled={state === "sending" || (useTurnstile && !token)}
+        >
+          {state === "sending" ? "Sending…" : "Get my free quote"} <Icon name="arrow" />
+        </button>
+        {state === "error" ? (
+          <p role="alert" className="quote-error">
+            {error} Or call <a href={site.phoneHref}>{site.phone}</a>.
+          </p>
+        ) : null}
+        <small>No spam. Free estimates. Please don’t send card or password details.</small>
+      </form>
+    </section>
+  );
+}

@@ -1,17 +1,21 @@
 import { ProjectStory } from "@/components/EditorialSections";
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
+import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { GalleryExplorer } from "@/components/ProjectGallery";
 
-export const metadata: Metadata = withSocialMetadata({
-  title: "Project gallery",
-  description:
-    "Project gallery. Owner-operated plumbing in Spirit Lake and North Idaho. Contact Preferred Plumbing Solutions for a free estimate.",
-  alternates: {
-    canonical: "/gallery/",
-  },
-});
+export const metadata: Metadata = seoMetadata(
+  "/gallery/",
+  withSocialMetadata({
+    title: "Project gallery",
+    description:
+      "Project gallery. Owner-operated plumbing in Spirit Lake and North Idaho. Contact Preferred Plumbing Solutions for a free estimate.",
+    alternates: {
+      canonical: "/gallery/",
+    },
+  }),
+);
 
 export default function Page() {
   return (
@@ -26,10 +30,8 @@ export default function Page() {
           <div className={"hero-grid"}>
             <div>
               <div className={"eyebrow"}>{"Our project gallery"}</div>
-              <h1>
-                {"Real jobs."}
-                <br />
-                <span className={"cyan"}>{"Solid work."}</span>
+              <h1 className="seo-h1">
+                {seoH1("/gallery/") ?? "Plumbing project gallery"}
               </h1>
               <p>
                 {
