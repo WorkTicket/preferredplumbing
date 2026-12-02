@@ -245,7 +245,10 @@ export default {
     const recipients = recipientList(text(env.CONTACT_TO_EMAIL));
     if (!recipients) {
       return json(
-        { success: false, error: "Contact delivery is not configured yet." },
+        {
+          success: false,
+          error: "Contact recipients are not configured correctly.",
+        },
         503,
       );
     }
