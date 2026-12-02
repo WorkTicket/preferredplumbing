@@ -62,6 +62,24 @@ const json = (body: object, status = 200, headers: HeadersInit = {}) =>
   });
 const text = (value: unknown) =>
   typeof value === "string" ? value.trim() : "";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * CONTACT_TO_EMAIL is a comma-separated list set outside the repo
+ * (for example `you@example.com,other@example.com`). Every entry is
+ * trimmed and must be an email address. One invalid entry rejects the
+ * whole list so a typo cannot drop a recipient.
+ */
+function recipientList(value: string): string[] | null {
+  const parts = value
+    .split(",")
+    .map((email) => email.trim())
+    .filter(Boolean);
+  if (parts.length === 0 || parts.some((email) => !EMAIL_RE.test(email))) {
+    return null;
+  }
+  return parts;
+}
 const escapeHtml = (value: string) =>
   value
     .replace(/&/g, "&amp;")
@@ -192,7 +210,7 @@ export default {
         { success: false, error: "Please describe your project briefly." },
         400,
       );
-    if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
+    if (lead.email && !EMAIL_RE.test(lead.email)) {
       return json(
         { success: false, error: "Please enter a valid email address." },
         400,
@@ -224,11 +242,8 @@ export default {
       );
     }
 
-    const recipients = text(env.CONTACT_TO_EMAIL)
-      .split(",")
-      .map((email) => email.trim())
-      .filter(Boolean);
-    if (recipients.length === 0) {
+    const recipients = recipientList(text(env.CONTACT_TO_EMAIL));
+    if (!recipients) {
       return json(
         { success: false, error: "Contact delivery is not configured yet." },
         503,

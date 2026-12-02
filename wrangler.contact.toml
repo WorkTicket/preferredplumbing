@@ -16,14 +16,14 @@ namespace_id = "1001"
   limit = 5
   period = 60
 
+# Recipients are not stored in this file. Before the next worker deploy, set
+# a secret and the email allowlist to the same comma-separated list:
+#   npx wrangler secret put CONTACT_TO_EMAIL --config wrangler.contact.toml
+# Example value (not a real recipient list): you@example.com,other@example.com
+# Set allowed_destination_addresses to those same addresses in the Cloudflare
+# dashboard or a private config. Do not commit the addresses.
 [[send_email]]
 name = "EMAIL"
-allowed_destination_addresses = [
-  "preferredhnorris@gmail.com",
-  "preferredrnorris@gmail.com",
-  "coltondwehr@icloud.com",
-]
 
 [vars]
-CONTACT_TO_EMAIL = "preferredhnorris@gmail.com,preferredrnorris@gmail.com,coltondwehr@icloud.com"
 CONTACT_FROM_EMAIL = "quotes@callpreferredplumbing.com"
