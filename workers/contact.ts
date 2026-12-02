@@ -66,19 +66,16 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * CONTACT_TO_EMAIL is a comma-separated list set outside the repo
- * (for example `you@example.com,other@example.com`). Every entry is
- * trimmed and must be an email address. One invalid entry rejects the
- * whole list so a typo cannot drop a recipient.
+ * (for example `you@example.com,other@example.com`). Each entry is
+ * trimmed and kept only when it is an email address. Returns null when
+ * none are valid.
  */
 function recipientList(value: string): string[] | null {
-  const parts = value
+  const recipients = value
     .split(",")
     .map((email) => email.trim())
-    .filter(Boolean);
-  if (parts.length === 0 || parts.some((email) => !EMAIL_RE.test(email))) {
-    return null;
-  }
-  return parts;
+    .filter((email) => EMAIL_RE.test(email));
+  return recipients.length > 0 ? recipients : null;
 }
 const escapeHtml = (value: string) =>
   value
