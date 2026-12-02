@@ -1792,6 +1792,46 @@
     font-size: 15px;
     line-height: 1.9;
   }
+  .town-copy ul,
+  .town-copy ol {
+    margin: 0 0 18px 1.25em;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .town-copy li {
+    margin: 8px 0;
+  }
+  .town-copy a {
+    color: #078ac9;
+    font-weight: 700;
+  }
+  .town-copy blockquote {
+    margin: 18px 0;
+    padding: 4px 0 4px 16px;
+    border-left: 3px solid #078ac9;
+  }
+  .town-photo {
+    width: min(100%, 720px);
+    height: auto;
+    border-radius: 8px;
+    margin: 12px 0 18px;
+  }
+  .town-review footer {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #5c7384;
+  }
+  .town-also {
+    margin-top: 16px;
+  }
+  .location-hero .town-intro p {
+    color: #c1d5e4;
+    max-width: 640px;
+  }
+  .location-hero .town-intro a {
+    color: #9ee4fb;
+    font-weight: 700;
+  }
   .article-card {
     border: 1px solid #d7e5ed;
     border-radius: 10px;
