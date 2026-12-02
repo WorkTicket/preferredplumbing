@@ -3,9 +3,9 @@ import type { TownContent } from "@/content/towns";
 import { FILLINS, type Fillin } from "@/content/towns/owner-fillins";
 import type { Block } from "@/content/towns/types";
 import { site } from "@/data/site";
-import { EstimateForm } from "./EstimateForm";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
+import { QuoteForm } from "./QuoteForm";
 
 const ALSO_SERVING = [
   { slug: "spirit-lake-id", name: "Spirit Lake" },
@@ -187,7 +187,7 @@ export function TownPage({ town }: { town: TownContent }) {
                 <a className="btn" href={site.phoneHref}>
                   Call {site.phone} <Icon name="phone" />
                 </a>
-                <a className="btn dark" href="#estimate">
+                <a className="btn dark" href="#quote">
                   Get a free estimate <Icon name="arrow" />
                 </a>
               </div>
@@ -255,7 +255,7 @@ export function TownPage({ town }: { town: TownContent }) {
         </section>
       ) : null}
 
-      <section className="section wrap" id="estimate">
+      <section className="section wrap">
         <div className="local-story-grid">
           <div>
             <div className="eyebrow">Free estimate</div>
@@ -270,10 +270,13 @@ export function TownPage({ town }: { town: TownContent }) {
               ))}
             </p>
           </div>
-          <aside className="svc-aside" aria-label={`${town.name} estimate`}>
-            <h3>Tell us about the job</h3>
-            <p>Name, phone, and what needs attention. We reply during business hours.</p>
-            <EstimateForm />
+          <aside className="svc-aside" aria-label={`${town.name} quote`}>
+            <QuoteForm
+              id="quote"
+              heading={`Free quote in ${town.name}`}
+              defaultTown={`${town.name}, ${town.state}`}
+              formId={`quote_${town.slug}`}
+            />
           </aside>
         </div>
       </section>

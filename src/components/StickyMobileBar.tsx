@@ -1,15 +1,50 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { site } from "@/data/site";
+import { businessStatus } from "@/lib/hours";
 import { Icon } from "./Icon";
 
-/** CSS-only sticky CTA — no client JS so homepage hydration stays light. */
-export function StickyMobileBar() {
+/**
+ * Mobile-only sticky bar. Open/closed is filled in after mount so the
+ * static HTML does not claim a stale status.
+ */
+export function StickyMobileBar({ quoteHref }: { quoteHref?: string }) {
+  const [status, setStatus] = useState<{ open: boolean; text: string } | null>(null);
+  const [hasLocalForm, setHasLocalForm] = useState(false);
+
+  useEffect(() => {
+    const tick = () => setStatus(businessStatus());
+    tick();
+    setHasLocalForm(Boolean(document.getElementById("quote")));
+    const timer = window.setInterval(tick, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const href = quoteHref ?? (hasLocalForm ? "#quote" : "/contact/#estimate");
+
   return (
-    <div className="mobilebar" data-visible="true" data-ga-location="sticky_bar">
-      <a href={site.phoneHref}>
-        <Icon name="phone" /> Call Preferred
+    <div
+      className="mobilebar"
+      data-visible="true"
+      data-ga-location="sticky_bar"
+      role="region"
+      aria-label="Call or request a quote"
+    >
+      <a href={site.phoneHref} aria-label={`Call ${site.name} at ${site.phone}`}>
+        <span className="bar-label">
+          <Icon name="phone" />
+          <span>
+            Call
+            <strong>{site.phone}</strong>
+          </span>
+        </span>
+        <span className="bar-status" data-open={status?.open ? "true" : "false"}>
+          {status ? status.text : "Sun–Fri 7am–5pm"}
+        </span>
       </a>
-      <a href="/contact/">
-        <Icon name="chat" /> Free estimate
+      <a href={href}>
+        <Icon name="chat" /> Free quote
       </a>
     </div>
   );
