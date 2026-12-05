@@ -6145,3 +6145,210 @@ img.mountain-foot {
   }
 }
 
+/* Quote form on the homepage and service pages. The band is a real section,
+   so keep it paintable for the Turnstile widget and in-page links. */
+main > section.quote-band {
+  content-visibility: visible;
+}
+
+.quote-band {
+  background: var(--ice);
+  border-top: 1px solid #d5e8f2;
+  border-bottom: 1px solid #d5e8f2;
+}
+
+.quote-band-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(300px, 1.15fr);
+  gap: 36px 48px;
+  align-items: start;
+  padding: 56px 0 64px;
+}
+
+.quote-band-copy h2 {
+  font-size: clamp(40px, 4.6vw, 64px);
+  max-width: 14ch;
+}
+
+.quote-band-copy p {
+  max-width: 42ch;
+  margin-bottom: 0;
+}
+
+.quote-band-form,
+.quote-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.quote-call {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+}
+
+.quote-call:hover {
+  background: #0c3358;
+  color: white;
+}
+
+.quote-call .icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  color: var(--cyan);
+}
+
+.quote-call small {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #9fd8f2;
+}
+
+.quote-call strong {
+  display: block;
+  font-family:
+    var(--font-barlow-condensed), "Arial Narrow", Impact, sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.4px;
+  color: white;
+}
+
+.pagehero .quote-call {
+  background: white;
+  color: var(--navy);
+}
+
+.pagehero .quote-call:hover {
+  background: var(--ice);
+  color: var(--navy);
+}
+
+.pagehero .quote-call small {
+  color: #086ca5;
+}
+
+.pagehero .quote-call .icon {
+  color: var(--blue);
+}
+
+.pagehero .quote-call strong {
+  color: var(--navy);
+}
+
+.quote-band .quote-card > p,
+.quote-card-stack .quote-card > p {
+  margin: 6px 0 12px;
+  font-size: 14px;
+}
+
+.quote-band .quote-card h3,
+.quote-card-stack .quote-card h3 {
+  font-size: 28px;
+}
+
+.quote-band .form,
+.quote-card-stack .form {
+  margin-top: 0;
+}
+
+.quote-band-form .fields > label:nth-child(4),
+.quote-card-stack .fields > label:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+.svc-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  column-gap: 40px;
+  row-gap: 24px;
+  align-items: start;
+}
+
+.svc-hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.svc-hero-layout > .quote-card-stack {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.svc-hero-layout > .cutout {
+  grid-column: 1;
+  grid-row: 2;
+  height: 220px;
+  width: auto;
+  max-width: 100%;
+  justify-self: start;
+  align-self: end;
+}
+
+.svc-hero-layout > .svc-hero-emergency {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .quote-band-grid,
+  .svc-hero-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .quote-band-grid {
+    padding: 18px 0 40px;
+    gap: 14px;
+  }
+
+  .quote-band-copy .eyebrow {
+    margin-bottom: 4px;
+  }
+
+  .quote-band-copy h2 {
+    font-size: 36px;
+  }
+
+  .quote-band-copy p {
+    display: none;
+  }
+
+  .quote-call {
+    width: 100%;
+  }
+
+  .svc-hero-copy {
+    order: 1;
+  }
+
+  .svc-hero-layout > .quote-card-stack {
+    order: 2;
+  }
+
+  .svc-hero-layout > .cutout {
+    order: 3;
+    height: 180px;
+    width: 100%;
+  }
+
+  .svc-hero-layout > .svc-hero-emergency {
+    order: 4;
+  }
+}
+

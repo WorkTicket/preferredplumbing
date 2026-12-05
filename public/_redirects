@@ -1,15 +1,255 @@
 # Permanent redirects — Cloudflare Pages
 # https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# Static rules come first. Dynamic rules are last.
+# Exact sources and :placeholders do not match a trailing slash, so a rule
+# from /path to /path/ cannot also match /path/ (that would loop with the
+# directory index Pages already serves). Pages' built-in 308 still covers any
+# HTML route not listed here; the 301s below are the canonical signal.
+# Unknown /areas/* URLs fall through to /locations/ after the town rules.
 
-# Keep /locations as canonical; preserve equity from old /areas URLs
+# --- Service-area hub ---
 /areas-we-serve /locations/ 301
 /areas-we-serve/ /locations/ 301
 /areas /locations/ 301
 /areas/ /locations/ 301
-/areas/:slug /locations/:slug/ 301
-/areas/:slug/ /locations/:slug/ 301
 
-# Consolidate per-city service pages into parent service hubs
+# --- Old /areas/<town> and unsuffixed /locations/<town> (those 404) ---
+# Current town pages are /locations/<town>-id/ or /locations/<town>-wa/.
+/areas/athol-id /locations/athol-id/ 301
+/areas/athol-id/ /locations/athol-id/ 301
+/areas/athol /locations/athol-id/ 301
+/areas/athol/ /locations/athol-id/ 301
+/locations/athol /locations/athol-id/ 301
+/locations/athol/ /locations/athol-id/ 301
+/areas/blanchard-id /locations/blanchard-id/ 301
+/areas/blanchard-id/ /locations/blanchard-id/ 301
+/areas/blanchard /locations/blanchard-id/ 301
+/areas/blanchard/ /locations/blanchard-id/ 301
+/locations/blanchard /locations/blanchard-id/ 301
+/locations/blanchard/ /locations/blanchard-id/ 301
+/areas/chattaroy-wa /locations/chattaroy-wa/ 301
+/areas/chattaroy-wa/ /locations/chattaroy-wa/ 301
+/areas/chattaroy /locations/chattaroy-wa/ 301
+/areas/chattaroy/ /locations/chattaroy-wa/ 301
+/locations/chattaroy /locations/chattaroy-wa/ 301
+/locations/chattaroy/ /locations/chattaroy-wa/ 301
+/areas/clark-fork-id /locations/clark-fork-id/ 301
+/areas/clark-fork-id/ /locations/clark-fork-id/ 301
+/areas/clark-fork /locations/clark-fork-id/ 301
+/areas/clark-fork/ /locations/clark-fork-id/ 301
+/locations/clark-fork /locations/clark-fork-id/ 301
+/locations/clark-fork/ /locations/clark-fork-id/ 301
+/areas/coeur-dalene-id /locations/coeur-dalene-id/ 301
+/areas/coeur-dalene-id/ /locations/coeur-dalene-id/ 301
+/areas/coeur-dalene /locations/coeur-dalene-id/ 301
+/areas/coeur-dalene/ /locations/coeur-dalene-id/ 301
+/locations/coeur-dalene /locations/coeur-dalene-id/ 301
+/locations/coeur-dalene/ /locations/coeur-dalene-id/ 301
+/areas/hayden-id /locations/hayden-id/ 301
+/areas/hayden-id/ /locations/hayden-id/ 301
+/areas/hayden /locations/hayden-id/ 301
+/areas/hayden/ /locations/hayden-id/ 301
+/locations/hayden /locations/hayden-id/ 301
+/locations/hayden/ /locations/hayden-id/ 301
+/areas/mead-wa /locations/mead-wa/ 301
+/areas/mead-wa/ /locations/mead-wa/ 301
+/areas/mead /locations/mead-wa/ 301
+/areas/mead/ /locations/mead-wa/ 301
+/locations/mead /locations/mead-wa/ 301
+/locations/mead/ /locations/mead-wa/ 301
+/areas/moscow-id /locations/moscow-id/ 301
+/areas/moscow-id/ /locations/moscow-id/ 301
+/areas/moscow /locations/moscow-id/ 301
+/areas/moscow/ /locations/moscow-id/ 301
+/locations/moscow /locations/moscow-id/ 301
+/locations/moscow/ /locations/moscow-id/ 301
+/areas/newport-wa /locations/newport-wa/ 301
+/areas/newport-wa/ /locations/newport-wa/ 301
+/areas/newport /locations/newport-wa/ 301
+/areas/newport/ /locations/newport-wa/ 301
+/locations/newport /locations/newport-wa/ 301
+/locations/newport/ /locations/newport-wa/ 301
+/areas/oldtown-id /locations/oldtown-id/ 301
+/areas/oldtown-id/ /locations/oldtown-id/ 301
+/areas/oldtown /locations/oldtown-id/ 301
+/areas/oldtown/ /locations/oldtown-id/ 301
+/locations/oldtown /locations/oldtown-id/ 301
+/locations/oldtown/ /locations/oldtown-id/ 301
+/areas/post-falls-id /locations/post-falls-id/ 301
+/areas/post-falls-id/ /locations/post-falls-id/ 301
+/areas/post-falls /locations/post-falls-id/ 301
+/areas/post-falls/ /locations/post-falls-id/ 301
+/locations/post-falls /locations/post-falls-id/ 301
+/locations/post-falls/ /locations/post-falls-id/ 301
+/areas/priest-river-id /locations/priest-river-id/ 301
+/areas/priest-river-id/ /locations/priest-river-id/ 301
+/areas/priest-river /locations/priest-river-id/ 301
+/areas/priest-river/ /locations/priest-river-id/ 301
+/locations/priest-river /locations/priest-river-id/ 301
+/locations/priest-river/ /locations/priest-river-id/ 301
+/areas/rathdrum-id /locations/rathdrum-id/ 301
+/areas/rathdrum-id/ /locations/rathdrum-id/ 301
+/areas/rathdrum /locations/rathdrum-id/ 301
+/areas/rathdrum/ /locations/rathdrum-id/ 301
+/locations/rathdrum /locations/rathdrum-id/ 301
+/locations/rathdrum/ /locations/rathdrum-id/ 301
+/areas/sandpoint-id /locations/sandpoint-id/ 301
+/areas/sandpoint-id/ /locations/sandpoint-id/ 301
+/areas/sandpoint /locations/sandpoint-id/ 301
+/areas/sandpoint/ /locations/sandpoint-id/ 301
+/locations/sandpoint /locations/sandpoint-id/ 301
+/locations/sandpoint/ /locations/sandpoint-id/ 301
+/areas/spirit-lake-id /locations/spirit-lake-id/ 301
+/areas/spirit-lake-id/ /locations/spirit-lake-id/ 301
+/areas/spirit-lake /locations/spirit-lake-id/ 301
+/areas/spirit-lake/ /locations/spirit-lake-id/ 301
+/locations/spirit-lake /locations/spirit-lake-id/ 301
+/locations/spirit-lake/ /locations/spirit-lake-id/ 301
+/areas/coeur-d-alene /locations/coeur-dalene-id/ 301
+/areas/coeur-d-alene/ /locations/coeur-dalene-id/ 301
+/locations/coeur-d-alene /locations/coeur-dalene-id/ 301
+/locations/coeur-d-alene/ /locations/coeur-dalene-id/ 301
+
+# --- Legacy paths from the old-domain worker and earlier site ---
+/residential-and-commercial-plumbing-solutions /services/ 301
+/residential-and-commercial-plumbing-solutions/ /services/ 301
+/commercial-projects /services/commercial/ 301
+/commercial-projects/ /services/commercial/ 301
+/new-construction-projects /services/new-construction/ 301
+/new-construction-projects/ /services/new-construction/ 301
+/new-construction-plumbing-services /services/new-construction/ 301
+/new-construction-plumbing-services/ /services/new-construction/ 301
+/water-heaters /services/water-heaters/ 301
+/water-heaters/ /services/water-heaters/ 301
+/radiant-heat /services/radiant-heat/ 301
+/radiant-heat/ /services/radiant-heat/ 301
+/radiant-heating-and-in-floor-systems /services/radiant-heat/ 301
+/radiant-heating-and-in-floor-systems/ /services/radiant-heat/ 301
+/water-softeners /services/water-softeners/ 301
+/water-softeners/ /services/water-softeners/ 301
+/toilets-and-faucets /services/toilets-faucets/ 301
+/toilets-and-faucets/ /services/toilets-faucets/ 301
+/bathtubs-and-showers /services/bathtubs-showers/ 301
+/bathtubs-and-showers/ /services/bathtubs-showers/ 301
+/dishwashers-and-disposals /services/dishwashers/ 301
+/dishwashers-and-disposals/ /services/dishwashers/ 301
+/dishwashers /services/dishwashers/ 301
+/dishwashers/ /services/dishwashers/ 301
+/sewer-line-replacement /services/sewer-line/ 301
+/sewer-line-replacement/ /services/sewer-line/ 301
+/septic-systems /services/septic-systems/ 301
+/septic-systems/ /services/septic-systems/ 301
+/drain-cleaning /services/drain-cleaning/ 301
+/drain-cleaning/ /services/drain-cleaning/ 301
+/emergency-plumbing /services/emergency/ 301
+/emergency-plumbing/ /services/emergency/ 301
+/emergency /services/emergency/ 301
+/emergency/ /services/emergency/ 301
+/plumbing-remodels-and-upgrades /services/remodels/ 301
+/plumbing-remodels-and-upgrades/ /services/remodels/ 301
+/kitchen-remodels /services/kitchen-remodels/ 301
+/kitchen-remodels/ /services/kitchen-remodels/ 301
+/bathroom-remodels /services/bathroom-remodels/ 301
+/bathroom-remodels/ /services/bathroom-remodels/ 301
+/plumbing-repairs-and-emergency-services /services/emergency/ 301
+/plumbing-repairs-and-emergency-services/ /services/emergency/ 301
+/portfolio /gallery/ 301
+/portfolio/ /gallery/ 301
+/about-us /about/ 301
+/about-us/ /about/ 301
+/privacy /privacy-policy/ 301
+/privacy/ /privacy-policy/ 301
+/services/hydronic-heating /services/radiant-heat/ 301
+/services/hydronic-heating/ /services/radiant-heat/ 301
+/services/boiler-service /services/radiant-heat/ 301
+/services/boiler-service/ /services/radiant-heat/ 301
+/index.php / 301
+
+# --- Trailing-slash canonicals for real pages (301, not Pages' 308) ---
+/about /about/ 301
+/blog /blog/ 301
+/blog/bathroom-remodel-plumbing-north-idaho /blog/bathroom-remodel-plumbing-north-idaho/ 301
+/blog/burst-pipe-winter-idaho-what-to-do /blog/burst-pipe-winter-idaho-what-to-do/ 301
+/blog/commercial-plumbing-contractor-north-idaho /blog/commercial-plumbing-contractor-north-idaho/ 301
+/blog/drain-cleaning-cost-north-idaho /blog/drain-cleaning-cost-north-idaho/ 301
+/blog/emergency-plumbing-when-to-call-spirit-lake /blog/emergency-plumbing-when-to-call-spirit-lake/ 301
+/blog/gas-line-installation-repair-north-idaho /blog/gas-line-installation-repair-north-idaho/ 301
+/blog/heated-driveway-cost-north-idaho /blog/heated-driveway-cost-north-idaho/ 301
+/blog/heated-driveway-snow-loads-spirit-lake /blog/heated-driveway-snow-loads-spirit-lake/ 301
+/blog/heated-driveway-worth-it-north-idaho /blog/heated-driveway-worth-it-north-idaho/ 301
+/blog/how-radiant-heat-works-idaho /blog/how-radiant-heat-works-idaho/ 301
+/blog/how-to-choose-plumber-spirit-lake-idaho /blog/how-to-choose-plumber-spirit-lake-idaho/ 301
+/blog/is-radiant-floor-heating-worth-it-idaho /blog/is-radiant-floor-heating-worth-it-idaho/ 301
+/blog/kitchen-remodel-plumbing-north-idaho /blog/kitchen-remodel-plumbing-north-idaho/ 301
+/blog/leak-detection-cost-north-idaho /blog/leak-detection-cost-north-idaho/ 301
+/blog/new-construction-plumbing-guide-idaho /blog/new-construction-plumbing-guide-idaho/ 301
+/blog/plumber-cost-spirit-lake-idaho /blog/plumber-cost-spirit-lake-idaho/ 301
+/blog/plumbing-permits-spirit-lake-idaho /blog/plumbing-permits-spirit-lake-idaho/ 301
+/blog/radiant-heat-cost-north-idaho /blog/radiant-heat-cost-north-idaho/ 301
+/blog/radiant-heat-new-construction-idaho /blog/radiant-heat-new-construction-idaho/ 301
+/blog/radiant-heat-vs-forced-air-idaho /blog/radiant-heat-vs-forced-air-idaho/ 301
+/blog/septic-system-bonner-county-idaho /blog/septic-system-bonner-county-idaho/ 301
+/blog/sewer-line-repair-cost-idaho /blog/sewer-line-repair-cost-idaho/ 301
+/blog/sewer-repair-vs-replacement-north-idaho /blog/sewer-repair-vs-replacement-north-idaho/ 301
+/blog/signs-hidden-plumbing-leak /blog/signs-hidden-plumbing-leak/ 301
+/blog/signs-sewer-line-replacement-north-idaho /blog/signs-sewer-line-replacement-north-idaho/ 301
+/blog/tankless-vs-tank-water-heaters-north-idaho /blog/tankless-vs-tank-water-heaters-north-idaho/ 301
+/blog/tankless-water-heater-cost-north-idaho /blog/tankless-water-heater-cost-north-idaho/ 301
+/blog/trenchless-sewer-repair-north-idaho /blog/trenchless-sewer-repair-north-idaho/ 301
+/blog/water-heater-installation-cost-idaho /blog/water-heater-installation-cost-idaho/ 301
+/blog/water-heater-repair-or-replace /blog/water-heater-repair-or-replace/ 301
+/blog/water-heater-winter-checklist-north-idaho /blog/water-heater-winter-checklist-north-idaho/ 301
+/blog/water-line-replacement-signs-north-idaho /blog/water-line-replacement-signs-north-idaho/ 301
+/blog/water-softeners-idaho-panhandle /blog/water-softeners-idaho-panhandle/ 301
+/blog/what-to-do-when-sewer-backs-up /blog/what-to-do-when-sewer-backs-up/ 301
+/blog/why-does-my-drain-keep-backing-up /blog/why-does-my-drain-keep-backing-up/ 301
+/blog/why-is-my-water-heater-leaking /blog/why-is-my-water-heater-leaking/ 301
+/contact /contact/ 301
+/faqs /faqs/ 301
+/gallery /gallery/ 301
+/learn /learn/ 301
+/locations /locations/ 301
+/locations/athol-id /locations/athol-id/ 301
+/locations/blanchard-id /locations/blanchard-id/ 301
+/locations/chattaroy-wa /locations/chattaroy-wa/ 301
+/locations/clark-fork-id /locations/clark-fork-id/ 301
+/locations/coeur-dalene-id /locations/coeur-dalene-id/ 301
+/locations/hayden-id /locations/hayden-id/ 301
+/locations/mead-wa /locations/mead-wa/ 301
+/locations/moscow-id /locations/moscow-id/ 301
+/locations/newport-wa /locations/newport-wa/ 301
+/locations/oldtown-id /locations/oldtown-id/ 301
+/locations/post-falls-id /locations/post-falls-id/ 301
+/locations/priest-river-id /locations/priest-river-id/ 301
+/locations/rathdrum-id /locations/rathdrum-id/ 301
+/locations/sandpoint-id /locations/sandpoint-id/ 301
+/locations/spirit-lake-id /locations/spirit-lake-id/ 301
+/privacy-policy /privacy-policy/ 301
+/services /services/ 301
+/services/bathroom-remodels /services/bathroom-remodels/ 301
+/services/bathtubs-showers /services/bathtubs-showers/ 301
+/services/commercial /services/commercial/ 301
+/services/dishwashers /services/dishwashers/ 301
+/services/drain-cleaning /services/drain-cleaning/ 301
+/services/emergency /services/emergency/ 301
+/services/gas-line /services/gas-line/ 301
+/services/heated-driveways /services/heated-driveways/ 301
+/services/kitchen-remodels /services/kitchen-remodels/ 301
+/services/leak-detection /services/leak-detection/ 301
+/services/new-construction /services/new-construction/ 301
+/services/radiant-heat /services/radiant-heat/ 301
+/services/remodels /services/remodels/ 301
+/services/septic-systems /services/septic-systems/ 301
+/services/sewer-line /services/sewer-line/ 301
+/services/tankless-water-heaters /services/tankless-water-heaters/ 301
+/services/toilets-faucets /services/toilets-faucets/ 301
+/services/water-heaters /services/water-heaters/ 301
+/services/water-line /services/water-line/ 301
+/services/water-softeners /services/water-softeners/ 301
+/terms-and-conditions /terms-and-conditions/ 301
+
+# --- Dynamic: retired city×service URLs, then unknown areas ---
 /services/emergency/:city /services/emergency/ 301
 /services/emergency/:city/ /services/emergency/ 301
 /services/water-heaters/:city /services/water-heaters/ 301
@@ -18,23 +258,4 @@
 /services/sewer-line/:city/ /services/sewer-line/ 301
 /services/drain-cleaning/:city /services/drain-cleaning/ 301
 /services/drain-cleaning/:city/ /services/drain-cleaning/ 301
-
-# Retired / mistyped service aliases
-/dishwashers-and-disposals /services/dishwashers/ 301
-/dishwashers-and-disposals/ /services/dishwashers/ 301
-/services/hydronic-heating /services/radiant-heat/ 301
-/services/hydronic-heating/ /services/radiant-heat/ 301
-/services/boiler-service /services/radiant-heat/ 301
-/services/boiler-service/ /services/radiant-heat/ 301
-
-# Legacy path aliases still targeted by preferredplumbingsolution.com redirects.
-# Keep these on the new host so old-domain hops do not end on soft 404s.
-/dishwashers /services/dishwashers/ 301
-/dishwashers/ /services/dishwashers/ 301
-/about-us /about/ 301
-/about-us/ /about/ 301
-/emergency-plumbing /services/emergency/ 301
-/emergency-plumbing/ /services/emergency/ 301
-/drain-cleaning /services/drain-cleaning/ 301
-/drain-cleaning/ /services/drain-cleaning/ 301
-/index.php / 301
+/areas/* /locations/ 301

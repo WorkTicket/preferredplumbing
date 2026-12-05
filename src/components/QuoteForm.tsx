@@ -19,18 +19,25 @@ const QUOTE_ISSUES = [
   { value: "other", label: "Something else" },
 ] as const;
 
+export type QuoteIssue = (typeof QUOTE_ISSUES)[number]["value"];
+
 type QuoteFormProps = {
   id?: string;
   heading?: string;
   defaultTown?: string;
+  defaultIssue?: QuoteIssue;
   formId?: string;
+  /** Wait to load Turnstile until the form is near the viewport. */
+  lazy?: boolean;
 };
 
 export function QuoteForm({
   id = "quote",
   heading = "Get a free quote",
   defaultTown = "",
+  defaultIssue,
   formId = "quote_form",
+  lazy = false,
 }: QuoteFormProps) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY;
   const useTurnstile = siteKey !== "off";
@@ -41,9 +48,37 @@ export function QuoteForm({
   const [ready, setReady] = useState(false);
   const widgetRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(!lazy);
+  const showChallenge = useTurnstile && inView;
 
   useEffect(() => {
-    if (!useTurnstile || !ready || !widgetRef.current || !window.turnstile) return;
+    if (!lazy || inView) return;
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "480px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [lazy, inView]);
+
+  useEffect(() => {
+    if (!showChallenge || !window.turnstile) return;
+    setReady(true);
+  }, [showChallenge]);
+
+  useEffect(() => {
+    if (!showChallenge || !ready || !widgetRef.current || !window.turnstile) return;
     widgetId.current = window.turnstile.render(widgetRef.current, {
       sitekey: siteKey,
       callback: setToken,
@@ -56,7 +91,7 @@ export function QuoteForm({
       }
       widgetId.current = null;
     };
-  }, [ready, siteKey, useTurnstile]);
+  }, [ready, siteKey, showChallenge]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -123,7 +158,7 @@ export function QuoteForm({
 
   if (state === "ok") {
     return (
-      <section id={id} className="quote-card" aria-live="polite">
+      <section ref={sectionRef} id={id} className="quote-card" aria-live="polite">
         <h3>Thanks, we got it.</h3>
         <p>
           We’ll call you back Sunday–Friday, 7am–5pm. Closed Saturday. Sooner? Call{" "}
@@ -134,8 +169,8 @@ export function QuoteForm({
   }
 
   return (
-    <section id={id} className="quote-card">
-      {useTurnstile ? (
+    <section ref={sectionRef} id={id} className="quote-card">
+      {showChallenge ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           strategy="afterInteractive"
@@ -185,7 +220,7 @@ export function QuoteForm({
           </label>
           <label>
             What’s going on?
-            <select name="issue" required defaultValue="">
+            <select name="issue" required defaultValue={defaultIssue ?? ""}>
               <option value="" disabled>
                 Choose one
               </option>
@@ -205,7 +240,7 @@ export function QuoteForm({
             />
           </label>
         </div>
-        {useTurnstile ? <div ref={widgetRef} className="mt-3" /> : null}
+        {showChallenge ? <div ref={widgetRef} className="mt-3" /> : null}
         <button
           className="btn"
           type="submit"

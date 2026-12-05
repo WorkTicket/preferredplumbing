@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
+import { QuoteBand } from "@/components/QuoteBand";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
 import { locations } from "@/data/locations";
 import { contactHref } from "@/lib/contact";
@@ -57,8 +58,8 @@ export default function Page() {
               }
             </p>
             <div className={"actions"}>
-              <a className={"btn"} href={"/contact/"}>
-                {"Get my free estimate "}
+              <a className={"btn"} href={"#quote"}>
+                {"Get my free quote "}
                 <span>{"↗"}</span>
               </a>
               <a
@@ -85,7 +86,13 @@ export default function Page() {
           </div>
         </div>
       </section>
-      {"\n"}
+      <QuoteBand
+        id="quote"
+        formId="quote_home"
+        title="Get a free quote."
+        lede="Name, phone, and town. We reply Sunday–Friday, 7am–5pm. Closed Saturday."
+        heading="Tell us what’s going on"
+      />
       <div className={"wrap trust"}>
         <div>
           <strong>{"38+ YEARS"}</strong>
@@ -599,21 +606,14 @@ export default function Page() {
         </div>
       </section>
       {"\n"}
-      <section className={"cta-band"}>
-        <div className={"wrap"}>
-          <div>
-            <div className={"eyebrow cyan"}>{"Let’s get it handled."}</div>
-            <h2>{"Your plumbing. Our family’s word."}</h2>
-            <p>
-              {"Tell us what you need. We’ll help you work out the next step."}
-            </p>
-          </div>
-          <a className={"btn"} href={"/contact/"}>
-            {"Request a free estimate "}
-            <Icon name="arrow" />
-          </a>
-        </div>
-      </section>
+      <QuoteBand
+        id="quote-end"
+        formId="quote_home_end"
+        title="Your plumbing. Our family’s word."
+        lede="Tell us what you need. We’ll help you work out the next step."
+        heading="Send the details"
+        lazy
+      />
       <ResponsiveImg
         className="mountain-foot"
         src="/assets/mountains.webp"
