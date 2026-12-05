@@ -10,9 +10,9 @@ import {
 } from "@/data/service-coverage";
 import { getPostsForService } from "@/data/blog";
 import { site } from "@/data/site";
-import { contactHref } from "@/lib/contact";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
+import { QuoteBand, QuoteCard, quoteIssueForService } from "./QuoteBand";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { ProjectGallery } from "./ProjectGallery";
@@ -63,16 +63,15 @@ export function ServicePage({ slug }: { slug: string }) {
   const h1 =
     seoH1(`/services/${slug}/`) || serviceH1[slug] || service.title;
   const ctaLabel = page.ctaLabel || "Request an estimate";
-  const estimateHref = contactHref({ service: slug });
-  const heroPrimaryHref = page.estimateFirst ? estimateHref : site.phoneHref;
+  const quoteHref = "#quote";
+  const quoteIssue = quoteIssueForService(slug);
+  const heroPrimaryHref = page.estimateFirst ? quoteHref : site.phoneHref;
   const heroPrimaryLabel = page.estimateFirst ? ctaLabel : `Call ${site.phone}`;
   const heroPrimaryIcon = page.estimateFirst ? "arrow" : "phone";
-  const heroSecondaryHref = page.estimateFirst
-    ? site.phoneHref
-    : estimateHref;
+  const heroSecondaryHref = page.estimateFirst ? site.phoneHref : quoteHref;
   const heroSecondaryLabel = page.estimateFirst
     ? `Call ${site.phone}`
-    : page.ctaLabel || "Get a free estimate";
+    : page.ctaLabel || "Get a free quote";
   const heroSecondaryIcon = page.estimateFirst ? "phone" : "arrow";
   const relatedPosts = getPostsForService(`/services/${slug}`, 3);
   const areaServed = coverage
@@ -145,8 +144,8 @@ export function ServicePage({ slug }: { slug: string }) {
             <Icon name="arrow" />
             <span>{service.title}</span>
           </div>
-          <div className="hero-grid">
-            <div>
+          <div className="svc-hero-layout">
+            <div className="svc-hero-copy">
               <h1 className="seo-h1">{h1}</h1>
               <p className="seo-kicker">
                 <span className="cyan">Done right.</span>
@@ -156,24 +155,17 @@ export function ServicePage({ slug }: { slug: string }) {
                 <a className="btn" href={heroPrimaryHref}>
                   {heroPrimaryLabel} <Icon name={heroPrimaryIcon} />
                 </a>
-                <a className="btn dark" href={heroSecondaryHref}>
+                <a className="btn white" href={heroSecondaryHref}>
                   {heroSecondaryLabel} <Icon name={heroSecondaryIcon} />
                 </a>
               </div>
-              {slug === "emergency" && (
-                <div className="svc-emergency-list">
-                  <h2 className="svc-label">What counts as an emergency</h2>
-                  <ul className="svc-checks">
-                    {emergencyChecklist.map((item) => (
-                      <li key={item}>
-                        <Icon name="check" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
+            <QuoteCard
+              id="quote"
+              formId={`quote_service_${slug}`}
+              heading="Get a free quote"
+              defaultIssue={quoteIssue}
+            />
             <img
               className="cutout"
               src={heroImage}
@@ -182,6 +174,19 @@ export function ServicePage({ slug }: { slug: string }) {
               width={heroWidth}
               height={heroHeight}
             />
+            {slug === "emergency" && (
+              <div className="svc-emergency-list svc-hero-emergency">
+                <h2 className="svc-label">What counts as an emergency</h2>
+                <ul className="svc-checks">
+                  {emergencyChecklist.map((item) => (
+                    <li key={item}>
+                      <Icon name="check" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -197,7 +202,7 @@ export function ServicePage({ slug }: { slug: string }) {
           <aside className="svc-aside" aria-label={ctaLabel}>
             <h3>{ctaLabel}</h3>
             <p>Describe the job and we’ll talk through the scope.</p>
-            <a className="btn" href={estimateHref}>
+            <a className="btn" href={quoteHref}>
               {ctaLabel} <Icon name="arrow" />
             </a>
             <a className="svc-aside-phone" href={site.phoneHref}>
@@ -395,19 +400,15 @@ export function ServicePage({ slug }: { slug: string }) {
         </section>
       )}
 
-      <section className="cta-band">
-        <div className="wrap">
-          <div>
-            <h2>Let’s talk about your project.</h2>
-            <p>
-              Tell us what you need. We’ll help you work out the next step.
-            </p>
-          </div>
-          <a className="btn" href={estimateHref}>
-            {page.ctaLabel || "Request a free estimate"} <Icon name="arrow" />
-          </a>
-        </div>
-      </section>
+      <QuoteBand
+        id="quote-end"
+        formId={`quote_service_${slug}_end`}
+        title="Let’s talk about your project."
+        lede="Tell us what you need. We’ll help you work out the next step."
+        heading="Send the details"
+        defaultIssue={quoteIssue}
+        lazy
+      />
     </>
   );
 }
