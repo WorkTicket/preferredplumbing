@@ -45,27 +45,6 @@ type QuoteFields = {
   lazy?: boolean;
 };
 
-export function QuoteCard({
-  id,
-  formId,
-  heading = "Get a free quote",
-  defaultIssue,
-  lazy = false,
-}: QuoteFields) {
-  return (
-    <div className="quote-card-stack" id={id} aria-label="Free quote">
-      <QuoteCall />
-      <QuoteForm
-        id={`${id}-form`}
-        formId={formId}
-        heading={heading}
-        defaultIssue={defaultIssue}
-        lazy={lazy}
-      />
-    </div>
-  );
-}
-
 export function QuoteBand({
   id,
   formId,

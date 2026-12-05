@@ -11,17 +11,19 @@ import { Icon } from "./Icon";
  */
 export function StickyMobileBar({ quoteHref }: { quoteHref?: string }) {
   const [status, setStatus] = useState<{ open: boolean; text: string } | null>(null);
-  const [hasLocalForm, setHasLocalForm] = useState(false);
+  const [localHref, setLocalHref] = useState<string | null>(null);
 
   useEffect(() => {
     const tick = () => setStatus(businessStatus());
     tick();
-    setHasLocalForm(Boolean(document.getElementById("quote")));
+    const local =
+      document.getElementById("quote") ?? document.getElementById("quote-end");
+    setLocalHref(local ? `#${local.id}` : null);
     const timer = window.setInterval(tick, 60_000);
     return () => window.clearInterval(timer);
   }, []);
 
-  const href = quoteHref ?? (hasLocalForm ? "#quote" : "/contact/#estimate");
+  const href = quoteHref ?? localHref ?? "/contact/#estimate";
 
   return (
     <div

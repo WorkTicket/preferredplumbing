@@ -58,7 +58,7 @@ export default function Page() {
               }
             </p>
             <div className={"actions"}>
-              <a className={"btn"} href={"#quote"}>
+              <a className={"btn"} href={"#quote-end"}>
                 {"Get my free quote "}
                 <span>{"↗"}</span>
               </a>
@@ -86,13 +86,6 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <QuoteBand
-        id="quote"
-        formId="quote_home"
-        title="Get a free quote."
-        lede="Name, phone, and town. We reply Sunday–Friday, 7am–5pm. Closed Saturday."
-        heading="Tell us what’s going on"
-      />
       <div className={"wrap trust"}>
         <div>
           <strong>{"38+ YEARS"}</strong>
@@ -612,7 +605,6 @@ export default function Page() {
         title="Your plumbing. Our family’s word."
         lede="Tell us what you need. We’ll help you work out the next step."
         heading="Send the details"
-        lazy
       />
       <ResponsiveImg
         className="mountain-foot"
