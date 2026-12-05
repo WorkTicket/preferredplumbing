@@ -6175,8 +6175,7 @@ main > section.quote-band {
   margin-bottom: 0;
 }
 
-.quote-band-form,
-.quote-card-stack {
+.quote-band-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -6227,86 +6226,25 @@ main > section.quote-band {
   color: white;
 }
 
-.pagehero .quote-call {
-  background: white;
-  color: var(--navy);
-}
-
-.pagehero .quote-call:hover {
-  background: var(--ice);
-  color: var(--navy);
-}
-
-.pagehero .quote-call small {
-  color: #086ca5;
-}
-
-.pagehero .quote-call .icon {
-  color: var(--blue);
-}
-
-.pagehero .quote-call strong {
-  color: var(--navy);
-}
-
-.quote-band .quote-card > p,
-.quote-card-stack .quote-card > p {
+.quote-band .quote-card > p {
   margin: 6px 0 12px;
   font-size: 14px;
 }
 
-.quote-band .quote-card h3,
-.quote-card-stack .quote-card h3 {
+.quote-band .quote-card h3 {
   font-size: 28px;
 }
 
-.quote-band .form,
-.quote-card-stack .form {
+.quote-band .form {
   margin-top: 0;
 }
 
-.quote-band-form .fields > label:nth-child(4),
-.quote-card-stack .fields > label:nth-child(4) {
+.quote-band-form .fields > label:nth-child(4) {
   grid-column: 1 / -1;
-}
-
-.svc-hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-  column-gap: 40px;
-  row-gap: 24px;
-  align-items: start;
-}
-
-.svc-hero-copy {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.svc-hero-layout > .quote-card-stack {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-
-.svc-hero-layout > .cutout {
-  grid-column: 1;
-  grid-row: 2;
-  height: 220px;
-  width: auto;
-  max-width: 100%;
-  justify-self: start;
-  align-self: end;
-}
-
-.svc-hero-layout > .svc-hero-emergency {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  margin-top: 8px;
 }
 
 @media (max-width: 860px) {
-  .quote-band-grid,
-  .svc-hero-layout {
+  .quote-band-grid {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -6331,24 +6269,6 @@ main > section.quote-band {
 
   .quote-call {
     width: 100%;
-  }
-
-  .svc-hero-copy {
-    order: 1;
-  }
-
-  .svc-hero-layout > .quote-card-stack {
-    order: 2;
-  }
-
-  .svc-hero-layout > .cutout {
-    order: 3;
-    height: 180px;
-    width: 100%;
-  }
-
-  .svc-hero-layout > .svc-hero-emergency {
-    order: 4;
   }
 }
 

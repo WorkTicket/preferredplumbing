@@ -12,7 +12,7 @@ import { getPostsForService } from "@/data/blog";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
-import { QuoteBand, QuoteCard, quoteIssueForService } from "./QuoteBand";
+import { QuoteBand, quoteIssueForService } from "./QuoteBand";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { ProjectGallery } from "./ProjectGallery";
@@ -63,7 +63,7 @@ export function ServicePage({ slug }: { slug: string }) {
   const h1 =
     seoH1(`/services/${slug}/`) || serviceH1[slug] || service.title;
   const ctaLabel = page.ctaLabel || "Request an estimate";
-  const quoteHref = "#quote";
+  const quoteHref = "#quote-end";
   const quoteIssue = quoteIssueForService(slug);
   const heroPrimaryHref = page.estimateFirst ? quoteHref : site.phoneHref;
   const heroPrimaryLabel = page.estimateFirst ? ctaLabel : `Call ${site.phone}`;
@@ -144,8 +144,8 @@ export function ServicePage({ slug }: { slug: string }) {
             <Icon name="arrow" />
             <span>{service.title}</span>
           </div>
-          <div className="svc-hero-layout">
-            <div className="svc-hero-copy">
+          <div className="hero-grid">
+            <div>
               <h1 className="seo-h1">{h1}</h1>
               <p className="seo-kicker">
                 <span className="cyan">Done right.</span>
@@ -159,13 +159,20 @@ export function ServicePage({ slug }: { slug: string }) {
                   {heroSecondaryLabel} <Icon name={heroSecondaryIcon} />
                 </a>
               </div>
+              {slug === "emergency" && (
+                <div className="svc-emergency-list">
+                  <h2 className="svc-label">What counts as an emergency</h2>
+                  <ul className="svc-checks">
+                    {emergencyChecklist.map((item) => (
+                      <li key={item}>
+                        <Icon name="check" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-            <QuoteCard
-              id="quote"
-              formId={`quote_service_${slug}`}
-              heading="Get a free quote"
-              defaultIssue={quoteIssue}
-            />
             <img
               className="cutout"
               src={heroImage}
@@ -174,19 +181,6 @@ export function ServicePage({ slug }: { slug: string }) {
               width={heroWidth}
               height={heroHeight}
             />
-            {slug === "emergency" && (
-              <div className="svc-emergency-list svc-hero-emergency">
-                <h2 className="svc-label">What counts as an emergency</h2>
-                <ul className="svc-checks">
-                  {emergencyChecklist.map((item) => (
-                    <li key={item}>
-                      <Icon name="check" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -407,7 +401,6 @@ export function ServicePage({ slug }: { slug: string }) {
         lede="Tell us what you need. We’ll help you work out the next step."
         heading="Send the details"
         defaultIssue={quoteIssue}
-        lazy
       />
     </>
   );
