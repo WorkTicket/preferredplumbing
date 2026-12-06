@@ -65,6 +65,10 @@ export const coeurDalene: TownContent = {
               "licenseSlot": false
             }
           ]
+        },
+        {
+          "t": "p",
+          "html": "North of Coeur d'Alene, the same crew covers the prairie. For a burst pipe, a dead water heater, or a backup in Rathdrum, see <a href=\"/locations/rathdrum-id/\">emergency plumbing in Rathdrum</a> on our <a href=\"/locations/rathdrum-id/\">Rathdrum plumber</a> page."
         }
       ]
     },

@@ -20,6 +20,14 @@ export type Fillin = {
 export const FILLINS: Record<string, Fillin> = {
   "post-falls-id": {},
   "coeur-dalene-id": {},
-  "rathdrum-id": {},
+  "rathdrum-id": {
+    // Real Google review only. Leave this commented until the quote is pasted
+    // word for word from the Maps profile. Do not invent a testimonial.
+    // review: {
+    //   quote: "",
+    //   author: "",
+    //   month: "",
+    // },
+  },
   "hayden-id": {},
 };

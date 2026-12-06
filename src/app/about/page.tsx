@@ -74,7 +74,7 @@ export default function Page() {
             </h2>
             <p>
               {
-                "Between them, Ron and Hunter have more than 38 years in the trade. The company started with Ron taking jobs one at a time in Spirit Lake. Today the same family crew works across North Idaho and into eastern Washington."
+                "Preferred Plumbing Solutions of Spirit Lake, Idaho is the owner-operated company Ron and Hunter Norris run from Kootenai County. Between them, Ron and Hunter have more than 38 years in the trade. The company started with Ron taking jobs one at a time in Spirit Lake. Today the same family crew works across North Idaho and into eastern Washington."
               }
             </p>
             <p>

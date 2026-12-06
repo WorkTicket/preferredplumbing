@@ -53,10 +53,14 @@ export const hayden: TownContent = {
               "licenseSlot": false
             },
             {
-              "html": "<strong>Nearby Dalton Gardens</strong> and the rural parcels between Hayden and Rathdrum",
+              "html": "<strong>Nearby Dalton Gardens</strong> and the rural parcels between Hayden and <a href=\"/locations/rathdrum-id/\">Rathdrum</a>",
               "licenseSlot": false
             }
           ]
+        },
+        {
+          "t": "p",
+          "html": "The prairie between Hayden and Rathdrum is a regular run. If the house is on the Rathdrum side, our <a href=\"/locations/rathdrum-id/\">Rathdrum plumber</a> page covers <a href=\"/locations/rathdrum-id/\">emergency plumbing in Rathdrum</a> during the same Sunday–Friday hours."
         }
       ]
     },

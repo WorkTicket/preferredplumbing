@@ -156,9 +156,9 @@ const locationSeo: Record<
       "Plumber in Hayden for plumbing repair, water heaters, and same-week service. Free estimates — call 208-290-3889.",
   },
   "rathdrum-id": {
-    title: "Plumber in Rathdrum, ID",
+    title: "Rathdrum Plumber | Emergency Plumbing in Rathdrum",
     description:
-      "Plumber in Rathdrum — short dispatch from Spirit Lake. Emergency, water heaters, new construction. Call 208-290-3889.",
+      "Rathdrum plumber for emergency plumbing in Rathdrum, ID. Same-day urgent service Sun–Fri, 7am–5pm. Closed Saturday. Call 208-290-3889.",
   },
   "sandpoint-id": {
     title: "Plumber in Sandpoint, ID",

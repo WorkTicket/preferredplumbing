@@ -4,6 +4,7 @@ import { BlogPostCard } from "@/components/BlogPostCard";
 import { BlogRichText } from "@/components/BlogRichText";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { QuoteForm } from "@/components/QuoteForm";
 import {
   blogPosts,
   getBlogPost,
@@ -82,6 +83,7 @@ export default async function BlogPostPage({
   const related = getRelatedPosts(slug, 3);
   const minutes = getReadTimeMinutes(post.content);
   const url = `${site.url}/blog/${slug}/`;
+  const organizationId = `${site.url}/#organization`;
   const serviceHref = post.relatedService
     ? `${post.relatedService.href.replace(/\/+$/, "")}/`
     : null;
@@ -104,9 +106,14 @@ export default async function BlogPostPage({
             wordCount: getContentWordCount(post.content),
             timeRequired: `PT${minutes}M`,
             mainEntityOfPage: url,
-            author: { "@type": "Organization", name: site.name },
+            author: {
+              "@type": "Organization",
+              "@id": organizationId,
+              name: site.name,
+            },
             publisher: {
               "@type": "Organization",
+              "@id": organizationId,
               name: site.name,
               logo: {
                 "@type": "ImageObject",
@@ -114,6 +121,20 @@ export default async function BlogPostPage({
               },
             },
           },
+          ...(post.faqs?.length
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  "@id": `${url}#faq`,
+                  mainEntity: post.faqs.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.q,
+                    acceptedAnswer: { "@type": "Answer", text: faq.a },
+                  })),
+                },
+              ]
+            : []),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
@@ -252,6 +273,53 @@ export default async function BlogPostPage({
           </aside>
         </div>
       </section>
+
+      {post.faqs && post.faqs.length > 0 && (
+        <section className="section wrap" id="faq">
+          <div className="faq-grid">
+            <div>
+              <div className="eyebrow">Common questions</div>
+              <h2>
+                Questions,
+                <br />
+                answered.
+              </h2>
+            </div>
+            <div>
+              {post.faqs.map((faq) => (
+                <details key={faq.q}>
+                  <summary>{faq.q}</summary>
+                  <p>{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {post.showQuoteForm && (
+        <section className="section tint">
+          <div className="wrap">
+            <div className="local-story-grid">
+              <div>
+                <div className="eyebrow">Free estimate</div>
+                <h2>Call or send the details.</h2>
+                <p>
+                  Call{" "}
+                  <a href={site.phoneHref}>{site.phone}</a> Sunday through
+                  Friday, 7am–5pm, or send the form. We are closed Saturday.
+                </p>
+              </div>
+              <QuoteForm
+                id="quote"
+                heading={post.quoteHeading || "Get a free quote"}
+                defaultIssue="drain-sewer"
+                formId={`quote_blog_${slug}`}
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="cta-band">
         <div className="wrap">

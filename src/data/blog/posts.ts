@@ -2,8 +2,10 @@ import type { BlogPost } from './types'
 import { blogCovers } from './covers'
 import { authorityPosts } from './posts-authority'
 import { commercialPosts } from './posts-commercial'
+import { drainsBackingUpPost } from './posts-drains-backing-up'
 
 export const blogPosts: BlogPost[] = [
+  drainsBackingUpPost,
   ...commercialPosts,
   ...authorityPosts,
   {

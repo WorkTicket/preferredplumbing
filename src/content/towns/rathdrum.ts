@@ -6,14 +6,14 @@ export const rathdrum: TownContent = {
   "name": "Rathdrum",
   "state": "ID",
   "seo": {
-    "title": "Rathdrum Plumber - Emergency Plumbing & New Construction",
-    "description": "Local plumber 20-30 min from Rathdrum, ID. Emergency plumbing, water heaters, wells & septic, new construction. Owner-operated. Free estimates: 208-290-3889.",
-    "h1": "Rathdrum Plumber: Emergency Repairs, Water Heaters & New Construction"
+    "title": "Rathdrum Plumber | Emergency Plumbing in Rathdrum",
+    "description": "Rathdrum plumber for emergency plumbing in Rathdrum, ID. Same-day urgent service Sun–Fri, 7am–5pm. Closed Saturday. Call 208-290-3889.",
+    "h1": "Rathdrum Plumber: Emergency Plumbing in Rathdrum"
   },
   "intro": [
     {
       "t": "p",
-      "html": "Rathdrum is close to home for us. Preferred Plumbing Solutions is an owner-operated plumbing company in Spirit Lake, just up Highway 41 and usually <strong>20–30 minutes from Rathdrum</strong>. Ron and Hunter Norris, father and son, handle emergency plumbing, water heaters, wells and septic, routine plumbing maintenance, and complete new-construction plumbing across Rathdrum and the prairie."
+      "html": "Need a Rathdrum plumber for emergency plumbing in Rathdrum? Preferred Plumbing Solutions is the owner-operated shop in Spirit Lake, about <strong>20–30 minutes north</strong> on Highway 41. Ron and Hunter Norris, father and son, handle urgent repairs during business hours, plus water heaters, wells and septic, routine maintenance, and new-construction plumbing across Rathdrum and the prairie."
     },
     {
       "t": "p",
@@ -49,7 +49,46 @@ export const rathdrum: TownContent = {
               "licenseSlot": false
             },
             {
+              "html": "<strong>Rathdrum Mountain</strong> and the higher lots around it, where frost depth matters for buried lines",
+              "licenseSlot": false
+            },
+            {
               "html": "<strong>Rural acreage across the Rathdrum Prairie</strong>, including shops, outbuildings and homes on private wells and septic",
+              "licenseSlot": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nearby-towns-around-rathdrum",
+      "heading": "Nearby areas served with Rathdrum",
+      "blocks": [
+        {
+          "t": "p",
+          "html": "Rathdrum sits on Highway 41 between our Spirit Lake shop and Hayden. The same crew covers these nearby towns during the same Sunday–Friday hours:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            {
+              "html": "<a href=\"/locations/spirit-lake-id/\">Spirit Lake</a>, where the shop is, usually 20–30 minutes north",
+              "licenseSlot": false
+            },
+            {
+              "html": "<a href=\"/locations/athol-id/\">Athol</a>, farther north toward Farragut",
+              "licenseSlot": false
+            },
+            {
+              "html": "<a href=\"/locations/hayden-id/\">Hayden</a> and the prairie parcels between Hayden and Rathdrum",
+              "licenseSlot": false
+            },
+            {
+              "html": "<a href=\"/locations/post-falls-id/\">Post Falls</a>, south on Highway 41",
+              "licenseSlot": false
+            },
+            {
+              "html": "<a href=\"/locations/coeur-dalene-id/\">Coeur d'Alene</a>, including the north side toward the prairie",
               "licenseSlot": false
             }
           ]
@@ -62,36 +101,27 @@ export const rathdrum: TownContent = {
       "blocks": [
         {
           "t": "p",
-          "html": "Our shop is just north of Rathdrum, so the truck isn't coming from Spokane or across I-90. When a pipe bursts, a water heater lets go, or a sewer line backs up into the house, a short drive matters. Our <a href=\"/services/emergency/\">emergency plumbing</a> hours are <strong>Sunday through Friday, 7am–5pm</strong>. Call as early in the day as you can, and we'll tell you honestly how soon we can be there."
+          "html": "If you searched for emergency plumbing in Rathdrum, here is the honest version. Preferred Plumbing Solutions dispatches from Spirit Lake, usually <strong>20–30 minutes</strong> south on Highway 41 — not from Spokane and not from across I-90. Urgent and same-day plumbing runs <strong>Sunday through Friday, 7am–5pm</strong>. We are closed Saturday. We are not a 24/7 or overnight service. Call as early in the day as you can at <a href=\"tel:+12082903889\">208-290-3889</a>, and we will tell you how soon a truck can actually be there."
         },
         {
           "t": "p",
-          "html": "<strong>While you wait:</strong>"
-        },
-        {
-          "t": "ol",
-          "items": [
-            {
-              "html": "Shut off the main water valve. On a well system, turn off the breaker for the well pump.",
-              "licenseSlot": false
-            },
-            {
-              "html": "Turn off the water heater (gas to \"pilot,\" or the breaker for an electric heater).",
-              "licenseSlot": false
-            },
-            {
-              "html": "Open a faucet at the lowest point in the house to drain the pressure.",
-              "licenseSlot": false
-            },
-            {
-              "html": "Move belongings away from the water and take photos for insurance.",
-              "licenseSlot": false
-            }
-          ]
+          "html": "<strong>Frozen and burst pipes.</strong> The open prairie gets cold, windy winters. The lines that fail first are well houses, pressure tanks in unheated shops, hose bibs on the windward side, and pipes to outbuildings. Shut off the main water valve. On a well, turn off the breaker for the well pump, then shut the water heater down (gas to pilot, or the breaker on an electric heater). Open a faucet at the lowest point to bleed pressure, move belongings, and take photos for insurance. We <a href=\"/services/water-line/\">repair or replace the water line</a> and, when a line freezes every winter, fix the cause instead of only thawing it. More detail: <a href=\"/blog/burst-pipe-winter-idaho-what-to-do/\">what to do when a pipe bursts in an Idaho winter</a>."
         },
         {
           "t": "p",
-          "html": "More detail: <a href=\"/blog/burst-pipe-winter-idaho-what-to-do/\">what to do when a pipe bursts in an Idaho winter</a> and <a href=\"/blog/emergency-plumbing-when-to-call-spirit-lake/\">when to call for emergency plumbing</a>."
+          "html": "<strong>Water heater failure.</strong> A tank that is leaking, rumbling, or has no hot water is a common Rathdrum call. Aquifer water here runs hard, usually in the 7–10 grains-per-gallon range, and scale shortens heater life. If water is actively leaking from the tank, shut the cold-water valve on top of the heater if it will turn, or shut the main if that valve is stuck, and kill the gas or the breaker. We <a href=\"/services/water-heaters/\">repair and replace tank and tankless water heaters</a> and check whether sediment caused the failure. Because the shop is just north of town, a same-day visit during business hours is often realistic. It depends on that day's schedule, so call early."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Sewer and drain backups.</strong> One slow sink is usually a local clog and can be scheduled. When several fixtures gurgle, a tub fills while the washer drains, or sewage comes up a floor drain, the problem is farther down: the building drain, the sewer lateral, or, on a prairie or Twin Lakes property, the line to the septic tank. Stop running water. Do not pour chemical drain cleaner into a line that is already full. We <a href=\"/services/drain-cleaning/\">clean drains</a>, camera the line, and <a href=\"/services/sewer-line/\">repair sewer lines</a> when the pipe itself has failed. The guide <a href=\"/blog/drains-backing-up/\">drains backing up: one fixture or the main line</a> walks through how to tell the difference. Inside city limits, most Rathdrum homes are on city sewer. Out on the prairie and around Twin Lakes, many are on septic. Tell us which when you call."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Well-pump and pressure problems.</strong> Homes on private wells, common on the Rathdrum Prairie and around Twin Lakes, lose water differently than a city-water house. A pump that short-cycles, a pressure tank that will not hold, or no water at any faucet can be a pressure-system problem, a frozen well house, or a supply line. We work on the house side: pressure tanks, shutoffs, and the plumbing that brings well water into the home. There is a <a href=\"/services/leak-detection/\">leak detection</a> visit when the water is going somewhere it should not. Tell us you are on a well so the truck shows up with the right parts. If the well-pump breaker is tripping, leave it off instead of resetting it over and over."
+        },
+        {
+          "t": "p",
+          "html": "Our <a href=\"/services/emergency/\">emergency plumbing</a> page lists what we treat as urgent across North Idaho, and <a href=\"/blog/emergency-plumbing-when-to-call-spirit-lake/\">when to call for emergency plumbing</a> covers the same hours. For Rathdrum, active water, sewage in the house, no water, or no hot water during a cold snap are same-day priorities while we are open. A single slow drain can wait for a scheduled visit."
         }
       ]
     },
@@ -233,6 +263,18 @@ export const rathdrum: TownContent = {
   ],
   "faqs": [
     {
+      "q": "Are you a local plumber in Rathdrum?",
+      "a": "Yes. Preferred Plumbing Solutions is based in Spirit Lake, usually 20–30 minutes from Rathdrum, Twin Lakes, and the prairie. You talk to the owner-operated crew. Hours are Sunday through Friday, 7am–5pm, and we are closed Saturday."
+    },
+    {
+      "q": "Do you offer emergency plumbing in Rathdrum?",
+      "a": "Yes, during business hours. Same-day and urgent plumbing in Rathdrum runs Sunday through Friday, 7am–5pm. We are not a 24/7 service and we are closed Saturday. Call early and we will tell you the soonest we can be there. The drive from Spirit Lake is usually 20–30 minutes."
+    },
+    {
+      "q": "What Rathdrum problems do you treat as urgent?",
+      "a": "Frozen or burst pipes, a water heater that is leaking or has no hot water, a sewer or drain backup when more than one fixture is affected or sewage is in the house, and a well or pressure problem that leaves the house with no water. A single slow sink can be scheduled."
+    },
+    {
       "q": "How fast can you get to Rathdrum for an emergency?",
       "a": "Our shop in Spirit Lake is usually 20–30 minutes from Rathdrum. Emergency service runs Sunday through Friday, 7am–5pm. Call early and we'll give you an honest arrival time."
     },
@@ -273,6 +315,12 @@ export const rathdrum: TownContent = {
     "The Highway 41 and Highway 53 corridors",
     "Lancaster Road",
     "Boekel Road",
-    "Rural acreage across the Rathdrum Prairie"
+    "Rathdrum Mountain",
+    "Rural acreage across the Rathdrum Prairie",
+    "Spirit Lake",
+    "Athol",
+    "Hayden",
+    "Post Falls",
+    "Coeur d'Alene"
   ]
 };

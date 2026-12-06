@@ -20,8 +20,14 @@ export interface BlogPost extends BlogPostMeta {
     href: string
     label: string
   }
+  /** Other service hubs that should list this guide, besides relatedService. */
+  extraServiceHrefs?: string[]
   relatedArea?: {
     href: string
     label: string
   }
+  faqs?: { q: string; a: string }[]
+  /** Renders the quote form under the article. */
+  showQuoteForm?: boolean
+  quoteHeading?: string
 }

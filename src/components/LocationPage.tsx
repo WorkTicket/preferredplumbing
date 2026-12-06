@@ -4,6 +4,7 @@ import { locations } from "@/data/locations";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
+import { BlogRichText } from "./BlogRichText";
 import { EstimateForm } from "./EstimateForm";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
@@ -159,7 +160,7 @@ export function LocationPage({ slug }: { slug: string }) {
             </div>
             <div>
               {location.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <BlogRichText key={paragraph} text={paragraph} />
               ))}
             </div>
           </div>

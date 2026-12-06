@@ -85,35 +85,18 @@ export const metadata: Metadata = {
   },
 };
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": ["Plumber", "LocalBusiness", "HomeAndConstructionBusiness"],
-  "@id": `${site.url}/#business`,
-  name: site.name,
-  alternateName: [
-    "Preferred Plumbing",
-    "Call Preferred Plumbing",
-    "Preferred Plumbing Spirit Lake",
-  ],
-  description,
-  url: site.url,
-  logo: `${site.url}/assets/preferred-logo-truck.webp`,
-  image: `${site.url}/og-image.webp`,
-  telephone: `+1-${site.phone}`,
-  priceRange: "$$",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Spirit Lake",
-    addressRegion: "ID",
-    postalCode: "83869",
-    addressCountry: "US",
+const businessId = `${site.url}/#business`;
+const organizationId = `${site.url}/#organization`;
+const websiteId = `${site.url}/#website`;
+const logoUrl = `${site.url}/assets/preferred-logo-truck.webp`;
+const sameAs = [site.facebook, site.tiktok, site.googleReview];
+const areaServed = [
+  {
+    "@type": "AdministrativeArea",
+    name: "Kootenai County",
+    containedInPlace: { "@type": "State", name: "Idaho" },
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 47.9627,
-    longitude: -116.8685,
-  },
-  areaServed: serviceAreaTowns.map((town) => ({
+  ...serviceAreaTowns.map((town) => ({
     "@type": "City",
     name: town.city,
     containedInPlace: {
@@ -121,54 +104,106 @@ const localBusinessSchema = {
       name: town.state,
     },
   })),
-  openingHoursSpecification: [
+];
+const openingHoursSpecification = [
+  {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+    ],
+    opens: "07:00",
+    closes: "17:00",
+  },
+];
+const postalAddress = {
+  "@type": "PostalAddress",
+  addressLocality: "Spirit Lake",
+  addressRegion: "ID",
+  postalCode: "83869",
+  addressCountry: "US",
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
+      "@type": ["Plumber", "LocalBusiness", "HomeAndConstructionBusiness"],
+      "@id": businessId,
+      name: site.name,
+      alternateName: [
+        "Preferred Plumbing",
+        "Preferred Plumbing Solutions of Spirit Lake, Idaho",
+        "Call Preferred Plumbing",
+        "Preferred Plumbing Spirit Lake",
       ],
-      opens: "07:00",
-      closes: "17:00",
+      description,
+      url: site.url,
+      logo: logoUrl,
+      image: `${site.url}/og-image.webp`,
+      telephone: `+1-${site.phone}`,
+      priceRange: "$$",
+      address: postalAddress,
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 47.9627,
+        longitude: -116.8685,
+      },
+      areaServed,
+      openingHoursSpecification,
+      parentOrganization: { "@id": organizationId },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: `+1-${site.phone}`,
+        areaServed: "US",
+        availableLanguage: "English",
+        hoursAvailable: openingHoursSpecification[0],
+      },
+      sameAs,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Plumbing services",
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            url: `${site.url}/services/${service.slug}/`,
+          },
+        })),
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: site.name,
+      alternateName: "Preferred Plumbing Solutions of Spirit Lake, Idaho",
+      url: site.url,
+      logo: {
+        "@type": "ImageObject",
+        url: logoUrl,
+      },
+      image: `${site.url}/og-image.webp`,
+      telephone: `+1-${site.phone}`,
+      address: postalAddress,
+      areaServed,
+      sameAs,
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: site.name,
+      url: site.url,
+      inLanguage: "en-US",
+      publisher: { "@id": organizationId },
+      mainEntity: { "@id": businessId },
     },
   ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer service",
-    telephone: `+1-${site.phone}`,
-    areaServed: "US",
-    availableLanguage: "English",
-    hoursAvailable: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-      ],
-      opens: "07:00",
-      closes: "17:00",
-    },
-  },
-  sameAs: [site.facebook, site.tiktok, site.googleReview],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Plumbing services",
-    itemListElement: services.map((service) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.title,
-        url: `${site.url}/services/${service.slug}/`,
-      },
-    })),
-  },
 };
 
 export default function RootLayout({

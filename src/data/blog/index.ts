@@ -75,11 +75,13 @@ function normalizePath(path: string): string {
 export function getPostsForService(serviceHref: string, count = 3): BlogPostSummary[] {
   const target = normalizePath(serviceHref)
   return getPostsByDate()
-    .filter((post) =>
-      post.relatedService
-        ? normalizePath(post.relatedService.href) === target
-        : false,
-    )
+    .filter((post) => {
+      const hrefs = [
+        post.relatedService?.href,
+        ...(post.extraServiceHrefs ?? []),
+      ].filter((href): href is string => Boolean(href))
+      return hrefs.some((href) => normalizePath(href) === target)
+    })
     .slice(0, count)
     .map(toBlogSummary)
 }
