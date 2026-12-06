@@ -82,7 +82,7 @@ export const hayden: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Established and brand-new homes.</strong> Hayden has golf-course homes from earlier decades next to brand-new subdivisions. Older houses bring worn <a href=\"/services/water-heaters/\">water heaters</a>, aging supply lines and <a href=\"/services/sewer-line/\">sewer lines</a> that need a camera inspection. New ones need full <a href=\"/services/new-construction/\">new construction plumbing</a>, from rough-in to final, plus warranty and punch-list work."
+          "html": "<strong>Established and brand-new homes.</strong> Hayden has golf-course homes from earlier decades next to brand-new subdivisions. Older houses bring worn <a href=\"/services/water-heaters/\">water heaters</a>, aging supply lines and <a href=\"/services/sewer-line/\">sewer lines</a> that need a camera inspection. <a href=\"/blog/sewer-line-repair-cost-idaho/\">Sewer line repair cost in North Idaho</a> is what to budget after that inspection, for a spot repair or a full lateral. New ones need full <a href=\"/services/new-construction/\">new construction plumbing</a>, from rough-in to final, plus warranty and punch-list work."
         },
         {
           "t": "slot",

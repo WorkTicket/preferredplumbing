@@ -78,7 +78,7 @@ export const postFalls: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Hard aquifer water.</strong> Post Falls water comes from the Rathdrum Prairie Aquifer. The water is clean, but it's hard, usually around 7–10 grains per gallon. You see it as white crust on faucets and showerheads, spotty dishes, and tank water heaters that fill with sediment and start to rumble or leak years early. In houses with several bathrooms, a properly sized <a href=\"/services/water-softeners/\">water softener</a> protects the water heater, fixtures and appliances. Not every home is on City of Post Falls water. Some neighborhoods are served by smaller water districts, so check your utility's annual water quality report for your actual numbers. Or ask us to test hardness while we're on site."
+          "html": "<strong>Hard aquifer water.</strong> Post Falls water comes from the Rathdrum Prairie Aquifer. The water is clean, but it's hard, usually around 7–10 grains per gallon. You see it as white crust on faucets and showerheads, spotty dishes, and tank water heaters that fill with sediment and start to rumble or leak years early. If there is already a puddle at the base, <a href=\"/blog/why-is-my-water-heater-leaking/\">why a water heater is leaking</a> walks through a fitting, the relief valve, condensation, and a tank that needs replacement. In houses with several bathrooms, a properly sized <a href=\"/services/water-softeners/\">water softener</a> protects the water heater, fixtures and appliances. Not every home is on City of Post Falls water. Some neighborhoods are served by smaller water districts, so check your utility's annual water quality report for your actual numbers. Or ask us to test hardness while we're on site."
         },
         {
           "t": "p",
@@ -86,7 +86,7 @@ export const postFalls: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Older lines in established neighborhoods.</strong> The city has been replacing aging water mains in Westwood, and older homes across town often still have galvanized supply pipe or aging sewer laterals. Those houses tend to have slow drains, low water pressure, rusty water, or a sewer line that backs up every few months. We use <a href=\"/services/sewer-line/\">sewer camera inspection</a> to show you the actual condition before you approve any digging."
+          "html": "<strong>Older lines in established neighborhoods.</strong> The city has been replacing aging water mains in Westwood, and older homes across town often still have galvanized supply pipe or aging sewer laterals. Those houses tend to have slow drains, low water pressure, rusty water, or a sewer line that backs up every few months. We use <a href=\"/services/sewer-line/\">sewer camera inspection</a> to show you the actual condition before you approve any digging. <a href=\"/blog/sewer-line-repair-cost-idaho/\">Sewer line repair cost in North Idaho</a> is the planning range after that camera."
         },
         {
           "t": "p",

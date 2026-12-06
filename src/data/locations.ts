@@ -441,7 +441,7 @@ export const locations: Location[] = [
     state: "Idaho",
     intro: [
       "Sandpoint and the Lake Pend Oreille shoreline ask a lot of plumbing systems: cold winters, vacation rentals with heavy use, and cabins that sit empty between seasons. Preferred Plumbing Solutions makes the trip north for work that needs to hold up.",
-      "Radiant heat, boiler rooms, sewer replacements, and freeze-damage repairs are frequent Sandpoint calls. We also support Schweitzer-area properties when access and season allow.",
+      "Radiant heat, boiler rooms, sewer replacements, and freeze-damage repairs are frequent Sandpoint calls. [Sewer line repair cost in North Idaho](/blog/sewer-line-repair-cost-idaho/) is the planning range for a lateral once a camera shows a spot repair or a full replacement. We also support Schweitzer-area properties when access and season allow.",
       "Typically 50\u201370 minutes north from Spirit Lake, longer in winter on US-95. We schedule Sandpoint as a dedicated trip so parts are on the truck before we leave the shop.",
     ],
     faqs: [
@@ -475,6 +475,7 @@ export const locations: Location[] = [
       "Preferred Plumbing Solutions is the Spirit Lake plumber \u2014 father and son, Ron and Hunter Norris, running the shop in the same town they serve. When you call, you are not routed through a call center in another state. You talk to a local crew that already knows Twin Lakes freeze patterns, Farragut-area well houses, and which suppliers actually stock the fittings we use on Maine Street remodels.",
       "A lot of Spirit Lake plumbing is not city-connected the way Coeur d'Alene is. Private wells, pressure tanks, and septic systems are common on acreage off Blanchard Road, around Twin Lakes, and toward Cape Horn. We treat those as one system: if a toilet backs up, it might be a clog, a lateral, or a tank that is due. That diagnosis is the difference between a real repair and a second service call.",
       "From lake cabins to new subdivisions, we handle water heaters, radiant heat, sewer and water lines, remodels, and emergency repairs Sunday through Friday, 7am to 5pm. Same-day slots are often available because we are already in town.",
+      "Pricing a repair before you call? [How much a plumber costs in Spirit Lake](/blog/plumber-cost-spirit-lake-idaho/) covers service-call, hourly, and project ranges for this town and nearby Kootenai County. Those figures are planning numbers, and the bid for your house comes after we see the job.",
       "Highway 41 runs south into Rathdrum. The same crew is the [Rathdrum plumber](/locations/rathdrum-id) homeowners call for [emergency plumbing in Rathdrum](/locations/rathdrum-id), Sunday through Friday, 7am to 5pm.",
     ],
     faqs: [
