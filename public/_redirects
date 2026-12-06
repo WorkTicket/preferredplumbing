@@ -249,6 +249,20 @@
 /services/water-softeners /services/water-softeners/ 301
 /terms-and-conditions /terms-and-conditions/ 301
 
+# --- Five city×service URLs with a matching town page (single hop) ---
+# More specific than the :city rules below, so these match first.
+# Destinations are the live town pages and are not redirected again.
+/services/drain-cleaning/coeur-dalene-id /locations/coeur-dalene-id/ 301
+/services/drain-cleaning/coeur-dalene-id/ /locations/coeur-dalene-id/ 301
+/services/emergency/post-falls-id /locations/post-falls-id/ 301
+/services/emergency/post-falls-id/ /locations/post-falls-id/ 301
+/services/emergency/rathdrum-id /locations/rathdrum-id/ 301
+/services/emergency/rathdrum-id/ /locations/rathdrum-id/ 301
+/services/sewer-line/hayden-id /locations/hayden-id/ 301
+/services/sewer-line/hayden-id/ /locations/hayden-id/ 301
+/services/sewer-line/sandpoint-id /locations/sandpoint-id/ 301
+/services/sewer-line/sandpoint-id/ /locations/sandpoint-id/ 301
+
 # --- Dynamic: retired city×service URLs, then unknown areas ---
 /services/emergency/:city /services/emergency/ 301
 /services/emergency/:city/ /services/emergency/ 301

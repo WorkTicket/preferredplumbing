@@ -737,6 +737,9 @@
   .faq {
     padding: 85px 0;
   }
+  .home-latest {
+    padding: 85px 0 90px;
+  }
   .faq-grid {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
@@ -989,7 +992,8 @@
     }
     .intro,
     .work,
-    .faq {
+    .faq,
+    .home-latest {
       padding: 60px 0;
     }
     .sectionhead {

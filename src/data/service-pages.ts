@@ -387,7 +387,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "Burst pipe, sewage backup, or a water heater that just died: we respond during business hours to stop the damage and get things back online. We are not a 24/7 call center — you reach the same owner-operated crew that works Spirit Lake every week.",
       "Trucks leave from Spirit Lake for [emergency plumbing in Rathdrum](/locations/rathdrum-id), Hayden, Post Falls, Coeur d'Alene, Athol, and Sandpoint (northern runs staged when called early). A [Rathdrum plumber](/locations/rathdrum-id) call is a short run, usually 20–30 minutes, during Sunday–Friday business hours. We show up stocked and ready to stabilize the failure.",
-      "Emergency service is available Sunday through Friday, 7am to 5pm. We are closed on Saturday."
+      "Emergency service is available Sunday through Friday, 7am to 5pm. We are closed on Saturday.",
+      "A scheduled visit and a same-day emergency call are priced differently. [How much a plumber costs in Spirit Lake](/blog/plumber-cost-spirit-lake-idaho/) covers service-call, hourly, and project ranges for Spirit Lake and nearby Kootenai County. Those are planning numbers, and the estimate for your house comes after we see the job."
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -1052,7 +1053,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       "A failed sewer line is not something you can put off. Older pipes and seasonal soil movement in North Idaho make these jobs urgent. We replace sewer lines in Rathdrum, Coeur d'Alene, Post Falls, Spirit Lake, and nearby towns, and we do the job carefully.",
       "When every drain in the house is backing up, start with [drains backing up: one fixture or the main line](/blog/drains-backing-up). For Rathdrum laterals, see the [Rathdrum plumber](/locations/rathdrum-id) page, including [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
       "Every job starts with a camera inspection so we can see what is going on. Then we recommend the best approach, including trenchless methods when they fit. Residential or commercial, we work to limit disruption to your property.",
-      "Estimates are honest, work is guaranteed, and we leave the site clean and safe when we are done."
+      "Estimates are honest, work is guaranteed, and we leave the site clean and safe when we are done. [Sewer line repair cost in North Idaho](/blog/sewer-line-repair-cost-idaho/) is the planning range for a spot repair, trenchless work, or a full replacement. The camera is what picks the number."
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -1271,7 +1272,8 @@ export const servicePages: Record<string, ServicePageContent> = {
       "You do not think about hot water until it is gone. Cold showers and a dishwasher that will not clean right are no fun. We install, repair, and replace tank water heaters in Spirit Lake, Sandpoint, Coeur d'Alene, Post Falls, Hayden, Rathdrum, Athol, and Oldtown.",
       "A water heater that fails in Rathdrum is often a same-day call during business hours, Sunday through Friday. See [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
       "North Idaho winters are hard on heaters. We focus on performance, safety, and value. Traditional tanks and tankless units both have a place, and we help you pick what fits your space, usage, and budget.",
-      "Efficiency and longevity matter here. Every unit we install or service gets checked against state and local code. We know what this climate asks of a water heater."
+      "Efficiency and longevity matter here. Every unit we install or service gets checked against state and local code. We know what this climate asks of a water heater.",
+      "A puddle at the base of the tank can be a fitting, the relief valve, condensation, or the tank itself. [Why a water heater is leaking](/blog/why-is-my-water-heater-leaking/) walks through which of those is a repair and which means the tank is finished."
     ],
     "featuresHeading": "How we can help.",
     "features": [

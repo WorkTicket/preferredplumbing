@@ -109,7 +109,7 @@ export const rathdrum: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Water heater failure.</strong> A tank that is leaking, rumbling, or has no hot water is a common Rathdrum call. Aquifer water here runs hard, usually in the 7–10 grains-per-gallon range, and scale shortens heater life. If water is actively leaking from the tank, shut the cold-water valve on top of the heater if it will turn, or shut the main if that valve is stuck, and kill the gas or the breaker. We <a href=\"/services/water-heaters/\">repair and replace tank and tankless water heaters</a> and check whether sediment caused the failure. Because the shop is just north of town, a same-day visit during business hours is often realistic. It depends on that day's schedule, so call early."
+          "html": "<strong>Water heater failure.</strong> A tank that is leaking, rumbling, or has no hot water is a common Rathdrum call. Aquifer water here runs hard, usually in the 7–10 grains-per-gallon range, and scale shortens heater life. If water is actively leaking from the tank, shut the cold-water valve on top of the heater if it will turn, or shut the main if that valve is stuck, and kill the gas or the breaker. We <a href=\"/services/water-heaters/\">repair and replace tank and tankless water heaters</a> and check whether sediment caused the failure. <a href=\"/blog/why-is-my-water-heater-leaking/\">Why a water heater is leaking</a> separates a fitting, the relief valve, or condensation from a tank that has to be replaced. Because the shop is just north of town, a same-day visit during business hours is often realistic. It depends on that day's schedule, so call early."
         },
         {
           "t": "p",

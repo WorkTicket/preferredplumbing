@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
+import { BlogPostCard } from "@/components/BlogPostCard";
 import { Icon } from "@/components/Icon";
 import { QuoteBand } from "@/components/QuoteBand";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
+import { getLatestPosts } from "@/data/blog";
 import { locations } from "@/data/locations";
 import { contactHref } from "@/lib/contact";
 
@@ -22,6 +24,8 @@ export const metadata: Metadata = seoMetadata(
 );
 
 export default function Page() {
+  const latestPosts = getLatestPosts(3);
+
   return (
     <>
       <section className={"hero home-hero"}>
@@ -533,6 +537,31 @@ export default function Page() {
             widths={[640, 1280]}
             sizes="(max-width: 720px) 92vw, 560px"
           />
+        </div>
+      </section>
+      {"\n"}
+      <section className={"home-latest"} id={"latest-articles"}>
+        <div className={"wrap"}>
+          <div className={"sectionhead"}>
+            <div>
+              <div className={"eyebrow"}>{"From the Spirit Lake shop"}</div>
+              <h2>{"Latest articles"}</h2>
+            </div>
+            <p>
+              {
+                "New guides on backed-up drains, water heaters, sewer lines, and what a plumbing job costs in North Idaho."
+              }
+            </p>
+          </div>
+          <div className={"blog-grid"}>
+            {latestPosts.map((post) => (
+              <BlogPostCard key={post.slug} post={post} />
+            ))}
+          </div>
+          <div className={"linkline"}>
+            <span>{"More plumbing guides from jobs around Spirit Lake."}</span>
+            <a href={"/blog/"}>{"Read all articles ↗"}</a>
+          </div>
         </div>
       </section>
       {"\n"}
