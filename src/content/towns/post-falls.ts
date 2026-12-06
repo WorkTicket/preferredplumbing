@@ -177,7 +177,7 @@ export const postFalls: TownContent = {
       "blocks": [
         {
           "t": "p",
-          "html": "Our shop is in Spirit Lake. Post Falls is usually <strong>35–45 minutes away</strong>, south on Highway 41 through Rathdrum, and it's a regular run for us. We plan each visit so the truck shows up stocked for the likely fix. That way the first trip is a work visit, not just a look. Same-day service depends on that day's schedule. Call early in the day for the best chance."
+          "html": "Our shop is in Spirit Lake. Post Falls is usually <strong>35–45 minutes away</strong>, south on Highway 41 through <a href=\"/locations/rathdrum-id/\">Rathdrum</a>, and it's a regular run for us. If the job is in Rathdrum itself, the <a href=\"/locations/rathdrum-id/\">Rathdrum plumber</a> page has <a href=\"/locations/rathdrum-id/\">emergency plumbing in Rathdrum</a> hours and what to shut off while you wait. We plan each visit so the truck shows up stocked for the likely fix. That way the first trip is a work visit, not just a look. Same-day service depends on that day's schedule. Call early in the day for the best chance."
         }
       ]
     },

@@ -14,6 +14,7 @@ export const locations: Location[] = [
       "Athol is practically next door to Spirit Lake, so Preferred Plumbing Solutions can often get a truck there the same day during business hours. Homes near Silverwood, Farragut, and the highway corridor rely on us for fast repairs and solid installs.",
       "We see a lot of well systems, septic ties, water heater failures, and new construction as Athol continues to grow between the lakes.",
       "Athol is next door \u2014 typically 10\u201320 minutes from the Spirit Lake shop. Same-day service during business hours is often available because we are already on this side of Farragut, not dispatching up from the valley.",
+      "South of Athol, Rathdrum is the next Kootenai County town on the way toward Hayden. See the [Rathdrum plumber](/locations/rathdrum-id) page for [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
     ],
     faqs: [
       {
@@ -474,6 +475,7 @@ export const locations: Location[] = [
       "Preferred Plumbing Solutions is the Spirit Lake plumber \u2014 father and son, Ron and Hunter Norris, running the shop in the same town they serve. When you call, you are not routed through a call center in another state. You talk to a local crew that already knows Twin Lakes freeze patterns, Farragut-area well houses, and which suppliers actually stock the fittings we use on Maine Street remodels.",
       "A lot of Spirit Lake plumbing is not city-connected the way Coeur d'Alene is. Private wells, pressure tanks, and septic systems are common on acreage off Blanchard Road, around Twin Lakes, and toward Cape Horn. We treat those as one system: if a toilet backs up, it might be a clog, a lateral, or a tank that is due. That diagnosis is the difference between a real repair and a second service call.",
       "From lake cabins to new subdivisions, we handle water heaters, radiant heat, sewer and water lines, remodels, and emergency repairs Sunday through Friday, 7am to 5pm. Same-day slots are often available because we are already in town.",
+      "Highway 41 runs south into Rathdrum. The same crew is the [Rathdrum plumber](/locations/rathdrum-id) homeowners call for [emergency plumbing in Rathdrum](/locations/rathdrum-id), Sunday through Friday, 7am to 5pm.",
     ],
     faqs: [
       {

@@ -15,9 +15,9 @@
     "h1": "Plumber in Hayden, ID: Plumbing Repair, Leak Detection & Water Heaters"
   },
   "/locations/rathdrum-id/": {
-    "title": "Rathdrum Plumber - Emergency Plumbing & New Construction",
-    "description": "Local plumber 20-30 min from Rathdrum, ID. Emergency plumbing, water heaters, wells & septic, new construction. Owner-operated. Free estimates: 208-290-3889.",
-    "h1": "Rathdrum Plumber: Emergency Repairs, Water Heaters & New Construction"
+    "title": "Rathdrum Plumber | Emergency Plumbing in Rathdrum",
+    "description": "Rathdrum plumber for emergency plumbing in Rathdrum, ID. Same-day urgent service Sun–Fri, 7am–5pm. Closed Saturday. Call 208-290-3889.",
+    "h1": "Rathdrum Plumber: Emergency Plumbing in Rathdrum"
   },
   "/services/emergency/": {
     "title": "Emergency Plumber in Rathdrum, Spirit Lake & Hayden, ID",
@@ -237,6 +237,11 @@
   "/blog/why-does-my-drain-keep-backing-up/": {
     "title": "Why Does My Drain Keep Backing Up? Causes & Fixes",
     "description": "Why drains keep backing up, what you can try safely, and when it's a main-line problem. Stuck in North Idaho? Call 208-290-3889.",
+    "h1": null
+  },
+  "/blog/drains-backing-up/": {
+    "title": "Drains Backing Up? One Drain vs. the Main Line",
+    "description": "One drain, several drains, or all drains backing up point to different problems. Safe steps for Kootenai County sewer and septic homes. Call 208-290-3889.",
     "h1": null
   },
   "/services/remodels/": {

@@ -54,7 +54,7 @@ export default function Page() {
             <p className="cyan home-hero-tagline">Built for North Idaho.</p>
             <p>
               {
-                "Local plumbing repairs, water heaters, drains, radiant heat, remodels, and new construction from the Spirit Lake family behind Preferred."
+                "Preferred Plumbing Solutions of Spirit Lake, Idaho handles plumbing repairs, water heaters, drains, radiant heat, remodels, and new construction across Kootenai County."
               }
             </p>
             <div className={"actions"}>
@@ -477,9 +477,13 @@ export default function Page() {
               {"North Idaho reach."}
             </h2>
             <p>
-              {
-                "Based in Spirit Lake and serving North Idaho and nearby Eastern Washington communities."
-              }
+              Based in Spirit Lake and serving North Idaho and nearby Eastern
+              Washington. For a{" "}
+              <a href="/locations/rathdrum-id/">Rathdrum plumber</a>, including{" "}
+              <a href="/locations/rathdrum-id/">
+                emergency plumbing in Rathdrum
+              </a>{" "}
+              during business hours, Sunday through Friday, 7am–5pm.
             </p>
             <div className={"towns"}>
               {[
@@ -495,8 +499,8 @@ export default function Page() {
                 const town = locations.find((l) => l.slug === slug);
                 return town ? (
                   <span key={slug}>
-                    {slug === "spirit-lake-id" ? (
-                      <a href="/locations/spirit-lake-id/">{town.city}</a>
+                    {slug === "spirit-lake-id" || slug === "rathdrum-id" ? (
+                      <a href={`/locations/${slug}/`}>{town.city}</a>
                     ) : (
                       town.city
                     )}

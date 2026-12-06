@@ -313,6 +313,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "introHeading": "Drain Cleaning That Clears the Cause, Not Just the Symptom",
     "intro": [
       "A slow shower or a kitchen sink that backs up is a plumbing problem, not a plunger contest. We clear clogged drains in Spirit Lake, Coeur d'Alene, Post Falls, Hayden, Rathdrum, and Sandpoint — and we check whether the blockage is in the fixture, the branch, or the main.",
+      "If you are trying to tell a single clog from a main-line backup, read [what to do when drains are backing up](/blog/drains-backing-up). Prairie and Twin Lakes homes can be on city sewer or septic — the [Rathdrum plumber](/locations/rathdrum-id) page covers both, including [emergency plumbing in Rathdrum](/locations/rathdrum-id) during business hours.",
       "North Idaho water is hard. Grease, hair, soap scum, and mineral scale stack up faster here than a lot of homeowners expect. Wipes and roots make it worse. A cable can poke a hole through a clog. Hydro jetting and a camera tell you if the pipe is actually clear, or if the main is failing.",
       "We do this work during business hours, Sunday through Friday. If sewage is coming up a floor drain or several fixtures are backing up at once, treat it as an emergency and call."
     ],
@@ -385,7 +386,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "introHeading": "Emergency Plumbing Across North Idaho",
     "intro": [
       "Burst pipe, sewage backup, or a water heater that just died: we respond during business hours to stop the damage and get things back online. We are not a 24/7 call center — you reach the same owner-operated crew that works Spirit Lake every week.",
-      "Trucks leave from Spirit Lake for Rathdrum, Hayden, Post Falls, Coeur d'Alene, Athol, and Sandpoint (northern runs staged when called early). We show up stocked and ready to stabilize the failure.",
+      "Trucks leave from Spirit Lake for [emergency plumbing in Rathdrum](/locations/rathdrum-id), Hayden, Post Falls, Coeur d'Alene, Athol, and Sandpoint (northern runs staged when called early). A [Rathdrum plumber](/locations/rathdrum-id) call is a short run, usually 20–30 minutes, during Sunday–Friday business hours. We show up stocked and ready to stabilize the failure.",
       "Emergency service is available Sunday through Friday, 7am to 5pm. We are closed on Saturday."
     ],
     "featuresHeading": "How we can help.",
@@ -681,7 +682,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "Hidden plumbing leaks rarely announce themselves with a geyser. They show up as a water bill that jumped, a meter that spins when everything is off, warm spots in a slab, or damp insulation in a crawlspace. We locate those leaks in Spirit Lake and across North Idaho before the repair turns into a remodel.",
       "Hard water, freeze-thaw, and mixed pipe materials (copper, galvanized, PEX, poly) are common here. A pinhole in a supply line or a failed fitting under a tub can run for weeks. Guessing which wall to open is expensive. Detection first is cheaper.",
-      "If water is actively spraying or a ceiling is failing, shut the main off and call. Slow, unexplained usage can wait for a scheduled visit Sunday through Friday, 7am to 5pm."
+      "If water is actively spraying or a ceiling is failing, shut the main off and call. Slow, unexplained usage can wait for a scheduled visit Sunday through Friday, 7am to 5pm.",
+      "Hidden leaks in Rathdrum, including prairie homes on wells, are covered with hours and shutoff steps on our [Rathdrum plumber](/locations/rathdrum-id) page.",
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -974,6 +976,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "introHeading": "Septic Work for Rural North Idaho Properties",
     "intro": [
       "If you live outside city limits in North Idaho, a good septic system is essential. Climate, soil types, and rural development put real demands on these systems. It pays to work with someone who knows the territory.",
+      "On a septic system, several drains backing up can be a full tank or a blocked line to the tank, not a sink clog. Read [drains backing up on sewer and septic](/blog/drains-backing-up). Rural Rathdrum and Twin Lakes properties are a regular call — details are on the [Rathdrum plumber](/locations/rathdrum-id) page.",
       "We have decades of hands-on experience with septic systems of all sizes. Rural property near Spirit Lake or a lakeside cabin, we help you meet county code, avoid costly repairs, and protect groundwater.",
       "A neglected system can contaminate drinking water, leave soggy spots in the yard, or put you on the wrong side of environmental rules. Our installs are built to hold up through the seasons."
     ],
@@ -1047,6 +1050,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "introHeading": "Sewer Line Replacement When the Old Line Gives Out",
     "intro": [
       "A failed sewer line is not something you can put off. Older pipes and seasonal soil movement in North Idaho make these jobs urgent. We replace sewer lines in Rathdrum, Coeur d'Alene, Post Falls, Spirit Lake, and nearby towns, and we do the job carefully.",
+      "When every drain in the house is backing up, start with [drains backing up: one fixture or the main line](/blog/drains-backing-up). For Rathdrum laterals, see the [Rathdrum plumber](/locations/rathdrum-id) page, including [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
       "Every job starts with a camera inspection so we can see what is going on. Then we recommend the best approach, including trenchless methods when they fit. Residential or commercial, we work to limit disruption to your property.",
       "Estimates are honest, work is guaranteed, and we leave the site clean and safe when we are done."
     ],
@@ -1265,6 +1269,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "introHeading": "Hot Water You Can Count On",
     "intro": [
       "You do not think about hot water until it is gone. Cold showers and a dishwasher that will not clean right are no fun. We install, repair, and replace tank water heaters in Spirit Lake, Sandpoint, Coeur d'Alene, Post Falls, Hayden, Rathdrum, Athol, and Oldtown.",
+      "A water heater that fails in Rathdrum is often a same-day call during business hours, Sunday through Friday. See [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
       "North Idaho winters are hard on heaters. We focus on performance, safety, and value. Traditional tanks and tankless units both have a place, and we help you pick what fits your space, usage, and budget.",
       "Efficiency and longevity matter here. Every unit we install or service gets checked against state and local code. We know what this climate asks of a water heater."
     ],
@@ -1339,7 +1344,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "Your water service line runs from the meter to the house. When it leaks, corrodes, or fails, you lose pressure, waste water, and risk damage to the yard and foundation.",
       "We repair and replace underground water lines across Spirit Lake, Coeur d'Alene, Post Falls, Sandpoint, and nearby North Idaho communities. From leak detection to full service replacement, we get clean water flowing again.",
-      "Soil movement, freeze-thaw cycles, and aging galvanized or poly lines are common failure points here. We size the replacement correctly, meet code, and restore the site when we are done."
+      "Soil movement, freeze-thaw cycles, and aging galvanized or poly lines are common failure points here. We size the replacement correctly, meet code, and restore the site when we are done.",
+      "Frozen or burst lines on the Rathdrum Prairie are a short run from Spirit Lake. See [emergency plumbing in Rathdrum](/locations/rathdrum-id) for hours and what to shut off while you wait.",
     ],
     "featuresHeading": "How we can help.",
     "features": [

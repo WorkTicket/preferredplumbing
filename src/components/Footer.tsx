@@ -65,6 +65,18 @@ export function Footer() {
                   </a>
                 ))}
               </div>
+              <p className="sf-social-names">
+                <a
+                  href={site.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Facebook
+                </a>
+                <a href={site.tiktok} target="_blank" rel="noopener noreferrer">
+                  TikTok
+                </a>
+              </p>
               <a
                 className="sf-review"
                 href={site.googleReview}

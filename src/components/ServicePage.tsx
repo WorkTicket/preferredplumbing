@@ -12,6 +12,7 @@ import { getPostsForService } from "@/data/blog";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
+import { BlogRichText } from "./BlogRichText";
 import { QuoteBand, quoteIssueForService } from "./QuoteBand";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
@@ -190,7 +191,7 @@ export function ServicePage({ slug }: { slug: string }) {
           <div>
             <h2 className="svc-h2">{page.introHeading}</h2>
             {page.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <BlogRichText key={paragraph} text={paragraph} />
             ))}
           </div>
           <aside className="svc-aside" aria-label={ctaLabel}>
