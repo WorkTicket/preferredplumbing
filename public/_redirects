@@ -263,19 +263,47 @@
 /services/sewer-line/sandpoint-id /locations/sandpoint-id/ 301
 /services/sewer-line/sandpoint-id/ /locations/sandpoint-id/ 301
 
-# Rathdrum water heaters is a real page. These rules are more specific than
-# the :city catch-all below, so they match first. The unsuffixed path 301s
-# once to the slash URL. The slash path is a 200 proxy to the exported
-# index.html: Pages follows _redirects even when that file exists, and a 200
-# does not chain, so this is not a redirect loop.
+# Rathdrum water heaters is a real page. A 200 rewrite to its own index.html
+# is dropped as an infinite loop, and a :city catch-all would then 301 the
+# page to the hub. The unsuffixed path 301s once to the slash URL. The slash
+# URL is not listed, so Pages serves the exported file (200).
 /services/water-heaters/rathdrum-id /services/water-heaters/rathdrum-id/ 301
-/services/water-heaters/rathdrum-id/ /services/water-heaters/rathdrum-id/index.html 200
+
+# Retired /services/water-heaters/<city> URLs. rathdrum-id is a real page
+# and is not listed. Each form 301s straight to the hub (one hop).
+/services/water-heaters/athol-id /services/water-heaters/ 301
+/services/water-heaters/athol-id/ /services/water-heaters/ 301
+/services/water-heaters/blanchard-id /services/water-heaters/ 301
+/services/water-heaters/blanchard-id/ /services/water-heaters/ 301
+/services/water-heaters/chattaroy-wa /services/water-heaters/ 301
+/services/water-heaters/chattaroy-wa/ /services/water-heaters/ 301
+/services/water-heaters/clark-fork-id /services/water-heaters/ 301
+/services/water-heaters/clark-fork-id/ /services/water-heaters/ 301
+/services/water-heaters/coeur-dalene-id /services/water-heaters/ 301
+/services/water-heaters/coeur-dalene-id/ /services/water-heaters/ 301
+/services/water-heaters/hayden-id /services/water-heaters/ 301
+/services/water-heaters/hayden-id/ /services/water-heaters/ 301
+/services/water-heaters/mead-wa /services/water-heaters/ 301
+/services/water-heaters/mead-wa/ /services/water-heaters/ 301
+/services/water-heaters/moscow-id /services/water-heaters/ 301
+/services/water-heaters/moscow-id/ /services/water-heaters/ 301
+/services/water-heaters/newport-wa /services/water-heaters/ 301
+/services/water-heaters/newport-wa/ /services/water-heaters/ 301
+/services/water-heaters/oldtown-id /services/water-heaters/ 301
+/services/water-heaters/oldtown-id/ /services/water-heaters/ 301
+/services/water-heaters/post-falls-id /services/water-heaters/ 301
+/services/water-heaters/post-falls-id/ /services/water-heaters/ 301
+/services/water-heaters/priest-river-id /services/water-heaters/ 301
+/services/water-heaters/priest-river-id/ /services/water-heaters/ 301
+/services/water-heaters/sandpoint-id /services/water-heaters/ 301
+/services/water-heaters/sandpoint-id/ /services/water-heaters/ 301
+/services/water-heaters/spirit-lake-id /services/water-heaters/ 301
+/services/water-heaters/spirit-lake-id/ /services/water-heaters/ 301
 
 # --- Dynamic: retired city×service URLs, then unknown areas ---
+# Water heaters are listed above. A :city rule would also match rathdrum-id.
 /services/emergency/:city /services/emergency/ 301
 /services/emergency/:city/ /services/emergency/ 301
-/services/water-heaters/:city /services/water-heaters/ 301
-/services/water-heaters/:city/ /services/water-heaters/ 301
 /services/sewer-line/:city /services/sewer-line/ 301
 /services/sewer-line/:city/ /services/sewer-line/ 301
 /services/drain-cleaning/:city /services/drain-cleaning/ 301
