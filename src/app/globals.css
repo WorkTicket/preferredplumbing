@@ -83,6 +83,11 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 800px;
   }
+  /* Beat the :not() rule above (two classes). Placeholder heights make
+     the first #quote jump on this page land past the form. */
+  main > section.rathdrum-wh ~ section:not(.hero):not(.pagehero) {
+    content-visibility: visible;
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

@@ -1270,7 +1270,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "introHeading": "Hot Water You Can Count On",
     "intro": [
       "You do not think about hot water until it is gone. Cold showers and a dishwasher that will not clean right are no fun. We install, repair, and replace tank water heaters in Spirit Lake, Sandpoint, Coeur d'Alene, Post Falls, Hayden, Rathdrum, Athol, and Oldtown.",
-      "A water heater that fails in Rathdrum is often a same-day call during business hours, Sunday through Friday. See [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
+      "A water heater that fails in Rathdrum is often a same-day call during business hours, Sunday through Friday. See [water heater repair in Rathdrum](/services/water-heaters/rathdrum-id) and [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
       "North Idaho winters are hard on heaters. We focus on performance, safety, and value. Traditional tanks and tankless units both have a place, and we help you pick what fits your space, usage, and budget.",
       "Efficiency and longevity matter here. Every unit we install or service gets checked against state and local code. We know what this climate asks of a water heater.",
       "A puddle at the base of the tank can be a fitting, the relief valve, condensation, or the tank itself. [Why a water heater is leaking](/blog/why-is-my-water-heater-leaking/) walks through which of those is a repair and which means the tank is finished."
