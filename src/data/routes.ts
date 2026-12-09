@@ -28,6 +28,7 @@ export const routes = [
   "/services/tankless-water-heaters",
   "/services/toilets-faucets",
   "/services/water-heaters",
+  "/services/water-heaters/rathdrum-id",
   "/services/water-line",
   "/services/water-softeners",
   "/terms-and-conditions",

@@ -263,6 +263,14 @@
 /services/sewer-line/sandpoint-id /locations/sandpoint-id/ 301
 /services/sewer-line/sandpoint-id/ /locations/sandpoint-id/ 301
 
+# Rathdrum water heaters is a real page. These rules are more specific than
+# the :city catch-all below, so they match first. The unsuffixed path 301s
+# once to the slash URL. The slash path is a 200 proxy to the exported
+# index.html: Pages follows _redirects even when that file exists, and a 200
+# does not chain, so this is not a redirect loop.
+/services/water-heaters/rathdrum-id /services/water-heaters/rathdrum-id/ 301
+/services/water-heaters/rathdrum-id/ /services/water-heaters/rathdrum-id/index.html 200
+
 # --- Dynamic: retired city×service URLs, then unknown areas ---
 /services/emergency/:city /services/emergency/ 301
 /services/emergency/:city/ /services/emergency/ 301
