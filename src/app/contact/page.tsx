@@ -124,7 +124,14 @@ export default function Page() {
               </div>
             </div>
           </div>
-          <EstimateForm />
+          <div>
+            <p className="contact-form-hours">
+              {"Call "}
+              <a href={"tel:2082903889"}>{"208-290-3889"}</a>
+              {". Sun–Fri 7am–5pm, closed Saturday."}
+            </p>
+            <EstimateForm />
+          </div>
         </div>
         <div className={"area-panel"}>
           <div className={"split"}>

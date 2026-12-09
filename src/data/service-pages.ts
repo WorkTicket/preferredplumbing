@@ -172,7 +172,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "Commercial plumbing has to keep up with daily use, inspections, and tight schedules. Preferred Plumbing Solutions builds and services systems for businesses in Post Falls, Hayden, Coeur d'Alene, Spirit Lake, Rathdrum, and the rest of our service towns.",
       "We handle restaurants and food service, retail spaces, offices, tenant improvements, backflow prevention, grease traps, and light industrial work. Every job is planned around how the building actually operates — including North Idaho freeze risk and hard water.",
-      "We stay code-compliant, coordinate with general contractors and property managers, and give a clear quote before work starts. From design through final inspection, we own the plumbing scope."
+      "We stay code-compliant, coordinate with general contractors and property managers, and give a clear quote before work starts. From design through final inspection, we own the plumbing scope.",
+      "Coeur d'Alene businesses can start on our [Coeur d'Alene plumber](/locations/coeur-dalene-id/) page. Post Falls shops and offices are on our [Post Falls plumber](/locations/post-falls-id/) page."
     ],
     "featuresHeading": "Commercial plumbing we handle.",
     "features": [
@@ -537,7 +538,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "The same hydronic know-how we use under floors can go under a driveway, walkway, or entry pad. Tubing connects to a boiler or dedicated heat source so snow and ice can melt instead of relying on rock salt and constant shoveling.",
       "New driveway builds are the cleanest path — tubing goes in with the pour. Replacement projects and phased upgrades need a surface plan, drainage review, and clear coordination with the concrete or paving crew. Feasibility inquiries are welcome when you are still deciding whether snow-melt belongs in the budget.",
-      "We quote heated driveway work across every Preferred service town in North Idaho and Eastern Washington. Bring dimensions, photos of the approach, whether the surface is new or existing, and the heat source you already have — or expect to install."
+      "We quote heated driveway work across every Preferred service town in North Idaho and Eastern Washington. Bring dimensions, photos of the approach, whether the surface is new or existing, and the heat source you already have — or expect to install.",
+      "Guides: [heated driveway cost in North Idaho](/blog/heated-driveway-cost-north-idaho/), [is a heated driveway worth it in North Idaho](/blog/heated-driveway-worth-it-north-idaho/), and [how heated driveways handle Spirit Lake snow](/blog/heated-driveway-snow-loads-spirit-lake/). Town pages: [heated driveways in Coeur d'Alene](/locations/coeur-dalene-id/), [heated driveways in Post Falls](/locations/post-falls-id/), and [heated driveways in Moscow](/locations/moscow-id/)."
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -594,6 +596,18 @@ export const servicePages: Record<string, ServicePageContent> = {
       {
         "q": "Will a heated driveway keep the surface clear in every storm?",
         "a": "Performance depends on design, heated area, controls, and storm conditions. We size systems for your site rather than promising ice-free results in every weather event."
+      },
+      {
+        "q": "Can a heated driveway be installed in winter?",
+        "a": "Sometimes. Tubing goes in with a concrete pour or a paving job, and frozen ground or a closed paving schedule can push the work to a warmer window. We look at the site, the surface plan, and the heat source before saying whether this season is realistic. Call 208-290-3889, Sunday through Friday, 7am–5pm. We are closed Saturday, and this is not a 24/7 service."
+      },
+      {
+        "q": "Hydronic vs electric snow melt?",
+        "a": "Hydronic snow melt circulates warm fluid through tubing under the driveway, usually from a boiler or a dedicated heat source. Electric snow melt uses cables or mats under the surface. We install hydronic systems for driveways in Coeur d'Alene, Post Falls, Hayden, and Sandpoint. Electric is more often a fit for a short walkway than a full driveway. The better choice depends on the area, whether the job is a new pour or a retrofit, and the heat source already on site. Call 208-290-3889 for a free estimate."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It depends on the size of the area, whether the driveway is a new pour or a retrofit, and the heat source. We do not publish a flat price. Call 208-290-3889 for a free estimate, Sunday through Friday, 7am–5pm. We are closed Saturday."
       }
     ],
     "related": [
@@ -1273,7 +1287,8 @@ export const servicePages: Record<string, ServicePageContent> = {
       "A water heater that fails in Rathdrum is often a same-day call during business hours, Sunday through Friday. See [water heater repair in Rathdrum](/services/water-heaters/rathdrum-id) and [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
       "North Idaho winters are hard on heaters. We focus on performance, safety, and value. Traditional tanks and tankless units both have a place, and we help you pick what fits your space, usage, and budget.",
       "Efficiency and longevity matter here. Every unit we install or service gets checked against state and local code. We know what this climate asks of a water heater.",
-      "A puddle at the base of the tank can be a fitting, the relief valve, condensation, or the tank itself. [Why a water heater is leaking](/blog/why-is-my-water-heater-leaking/) walks through which of those is a repair and which means the tank is finished."
+      "A puddle at the base of the tank can be a fitting, the relief valve, condensation, or the tank itself. [Why a water heater is leaking](/blog/why-is-my-water-heater-leaking/) walks through which of those is a repair and which means the tank is finished.",
+      "For the budget conversation, read [what a water heater replacement costs in Idaho](/blog/water-heater-installation-cost-idaho/). Rathdrum jobs are on [water heater repair in Rathdrum](/services/water-heaters/rathdrum-id/)."
     ],
     "featuresHeading": "How we can help.",
     "features": [

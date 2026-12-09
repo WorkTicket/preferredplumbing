@@ -745,6 +745,50 @@
   .home-latest {
     padding: 85px 0 90px;
   }
+  .home-cold-strip {
+    background: #e7f6fc;
+    border-bottom: 1px solid #d3e8f2;
+    color: var(--navy);
+  }
+  .home-cold-strip p {
+    margin: 0;
+    padding: 14px 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .home-cold-strip a {
+    color: #0874a9;
+    font-weight: 800;
+  }
+  .home-resources {
+    margin: 28px 0 0;
+    font-size: 15px;
+  }
+  .home-resources a {
+    color: #0874a9;
+    font-weight: 800;
+  }
+  .contact-form-hours {
+    margin: 0 0 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .contact-form-hours a {
+    color: #0874a9;
+  }
+  .blog-cta {
+    margin: 0 0 22px;
+    padding: 16px 18px;
+    background: var(--ice);
+    border: 1px solid #c5e0ee;
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+  }
+  .blog-cta p {
+    margin: 0;
+    font-weight: 700;
+    color: var(--navy);
+  }
   .faq-grid {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;

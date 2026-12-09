@@ -440,7 +440,7 @@ export const locations: Location[] = [
     city: "Sandpoint",
     state: "Idaho",
     intro: [
-      "Sandpoint and the Lake Pend Oreille shoreline ask a lot of plumbing systems: cold winters, vacation rentals with heavy use, and cabins that sit empty between seasons. Preferred Plumbing Solutions makes the trip north for work that needs to hold up.",
+      "Sandpoint and the Lake Pend Oreille shoreline ask a lot of plumbing systems: cold winters, vacation rentals with heavy use, and cabins that sit empty between seasons. Preferred Plumbing Solutions makes the trip north for work that needs to hold up. If you searched for a plumber near you in Sandpoint, call 208-290-3889 and we will tell you how soon we can be there.",
       "Radiant heat, boiler rooms, sewer replacements, and freeze-damage repairs are frequent Sandpoint calls. [Sewer line repair cost in North Idaho](/blog/sewer-line-repair-cost-idaho/) is the planning range for a lateral once a camera shows a spot repair or a full replacement. We also support Schweitzer-area properties when access and season allow.",
       "Typically 50\u201370 minutes north from Spirit Lake, longer in winter on US-95. We schedule Sandpoint as a dedicated trip so parts are on the truck before we leave the shop.",
     ],

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { BlogPostCard } from "@/components/BlogPostCard";
 import { BlogRichText } from "@/components/BlogRichText";
@@ -214,13 +215,30 @@ export default async function BlogPostPage({
       <section className="section blog-post-body">
         <div className="wrap blog-post-layout">
           <article className="blog-prose">
-            {post.content.map((block, index) =>
-              block.startsWith("## ") ? (
-                <h2 key={index}>{block.slice(3)}</h2>
-              ) : (
-                <BlogRichText key={index} text={block} />
-              ),
-            )}
+            {post.content.map((block, index) => {
+              const showCallout =
+                post.callout &&
+                (index === 0 || index === post.content.length - 1);
+              return (
+                <Fragment key={index}>
+                  {block.startsWith("## ") ? (
+                    <h2>{block.slice(3)}</h2>
+                  ) : (
+                    <BlogRichText text={block} />
+                  )}
+                  {showCallout && post.callout ? (
+                    <aside className="blog-cta">
+                      <p>
+                        <a href={post.callout.href}>{post.callout.linkText}</a>
+                        {" Call "}
+                        <a href="tel:2082903889">{post.callout.phone}</a>
+                        {post.callout.suffix}
+                      </p>
+                    </aside>
+                  ) : null}
+                </Fragment>
+              );
+            })}
 
             {(serviceHref || areaHref) && (
               <div className="blog-inline-links">

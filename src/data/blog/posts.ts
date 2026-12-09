@@ -304,7 +304,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'water-heater-installation-cost-idaho',
     ...blogCovers['water-heater-installation-cost-idaho'],
-    title: 'How Much Does a Water Heater Cost to Install in Idaho?',
+    title: 'Water Heater Replacement Cost in Idaho: What to Expect',
     seoTitle: 'Water Heater Cost in Idaho',
     excerpt:
       'Tank vs. tankless, labor costs, and what North Idaho homeowners should budget for a new water heater.',
@@ -313,6 +313,12 @@ export const blogPosts: BlogPost[] = [
     relatedService: {
       href: '/services/water-heaters',
       label: 'Water heater installation & replacement',
+    },
+    callout: {
+      href: '/services/water-heaters/',
+      linkText: 'Need a water heater replaced?',
+      phone: '208-290-3889',
+      suffix: ', Sun–Fri 7–5',
     },
     content: [
       'Looking for water heater repair near me in North Idaho? Replacing a water heater is one of the most common plumbing jobs we handle in Spirit Lake, Coeur d\'Alene, Post Falls, and Rathdrum. Cost depends on the type of unit, your home setup, and whether permits are required.',
@@ -323,7 +329,7 @@ export const blogPosts: BlogPost[] = [
       '## Extra costs to budget for',
       'Extra costs may include permit fees ($50 to $150), upgraded venting, gas line extensions, or electrical panel work for electric units. We give you a detailed quote before any work begins.',
       'Hard water in the Idaho Panhandle can shorten water heater life. Annual flushing and a water softener can stretch your investment. We help you pick the right model for your household size and budget.',
-      'Call Preferred Plumbing Solutions for a free estimate on water heater installation in Spirit Lake, Coeur d\'Alene, Post Falls, and surrounding areas.',
+      'Call Preferred Plumbing Solutions for a free estimate on water heater installation in Spirit Lake, Coeur d\'Alene, Post Falls, and surrounding areas. If you are in Rathdrum, start with [water heater repair in Rathdrum](/services/water-heaters/rathdrum-id/).',
     ],
   },
   {

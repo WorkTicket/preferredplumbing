@@ -6,14 +6,14 @@ export const hayden: TownContent = {
   "name": "Hayden",
   "state": "ID",
   "seo": {
-    "title": "Plumber in Hayden, ID - Plumbing Repair & Leak Detection",
-    "description": "Hayden, ID plumbing repair service: leaks, water heaters, softeners, commercial & new construction. Owner-operated, free estimates. Call 208-290-3889.",
+    "title": "Hayden, ID Plumber | Plumbing Repair Service",
+    "description": "Hayden plumber for leaks, water heaters, softeners & new construction. Owner-operated, free estimates. Call 208-290-3889, Sun–Fri 7–5.",
     "h1": "Plumber in Hayden, ID: Plumbing Repair, Leak Detection & Water Heaters"
   },
   "intro": [
     {
       "t": "p",
-      "html": "Looking for a Hayden plumbing repair service that explains the problem before charging for it? Preferred Plumbing Solutions is an owner-operated plumbing company in Spirit Lake, run by father and son Ron and Hunter Norris. We serve Hayden homes, lake properties and businesses for leaks, water heaters, water softeners, drains, remodels, commercial plumbing and new construction."
+      "html": "Looking for a Hayden plumbing repair service that explains the problem before charging for it? Preferred Plumbing Solutions is an owner-operated plumbing company in Spirit Lake, run by father and son Ron and Hunter Norris. We serve Hayden homes, lake properties and businesses for leaks, water heaters, water softeners, drains, remodels, commercial plumbing and new construction. If you searched for a plumber near you in Hayden, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -229,6 +229,10 @@ export const hayden: TownContent = {
     }
   ],
   "faqs": [
+    {
+      "q": "Do you do plumbing repair in Hayden?",
+      "a": "Yes. Hayden plumbing repair service covers leaks, water heaters, softeners, drains, and new construction. Call 208-290-3889, Sunday through Friday, 7am–5pm. We are closed Saturday."
+    },
     {
       "q": "Do you offer leak detection in Hayden?",
       "a": "Yes. We find hidden leaks in supply lines, under floors and in walls before we open anything up, then make a targeted repair."

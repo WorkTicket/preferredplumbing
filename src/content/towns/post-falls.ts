@@ -6,14 +6,14 @@ export const postFalls: TownContent = {
   "name": "Post Falls",
   "state": "ID",
   "seo": {
-    "title": "Plumber in Post Falls, ID - Plumbing Company & Repairs",
-    "description": "Owner-operated plumber serving Post Falls, ID. Repairs, water heaters, emergency calls, heated driveways & new builds. Free estimates. Call 208-290-3889.",
+    "title": "Plumber in Post Falls, ID | Repairs & Water Heaters",
+    "description": "Post Falls plumber for leaks, drains, water heaters & new builds. Owner-operated from Spirit Lake, free estimates. Call 208-290-3889, Sun–Fri 7–5.",
     "h1": "Plumber in Post Falls, ID: Repairs, Water Heaters & New Construction"
   },
   "intro": [
     {
       "t": "p",
-      "html": "Need a plumber in Post Falls who answers the phone and shows up with a plan? Preferred Plumbing Solutions is a father-and-son, owner-operated plumbing company based in Spirit Lake. We serve Post Falls homeowners, builders and businesses for everyday repairs, water heater replacement, drain and sewer problems, heated driveways and complete new-construction plumbing."
+      "html": "Need a plumber in Post Falls who answers the phone and shows up with a plan? Preferred Plumbing Solutions is a father-and-son, owner-operated plumbing company based in Spirit Lake. We serve Post Falls homeowners, builders and businesses for everyday repairs, water heater replacement, drain and sewer problems, heated driveways and complete new-construction plumbing. If you searched for a plumber near you in Post Falls, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -25,6 +25,16 @@ export const postFalls: TownContent = {
     }
   ],
   "sections": [
+    {
+      "id": "emergency-plumbing-in-post-falls",
+      "heading": "Emergency plumbing in Post Falls (Sun–Fri 7am–5pm)",
+      "blocks": [
+        {
+          "t": "p",
+          "html": "An active leak, a burst pipe, a sewage backup, or no hot water in a cold snap counts as urgent in Post Falls. Those calls are handled during business hours from our Spirit Lake shop, Sunday through Friday, 7am–5pm. We are closed Saturday, and this is not a 24/7 service. Call early at <a href=\"tel:+12082903889\">208-290-3889</a> for the soonest slot. See <a href=\"/services/emergency/\">emergency plumbing</a> for what to shut off while you wait."
+        }
+      ]
+    },
     {
       "id": "post-falls-neighborhoods-we-serve",
       "heading": "Post Falls neighborhoods we serve",
@@ -93,8 +103,8 @@ export const postFalls: TownContent = {
           "html": "<strong>New construction everywhere.</strong> Builders are filling Post Falls with production and custom homes. We handle <a href=\"/services/new-construction/\">new construction plumbing</a> from underground through top-out and final, and we schedule around the builder's inspections and the other trades. We also do warranty and punch-list fixes on homes that are only a year or two old."
         },
         {
-          "t": "p",
-          "html": ", a [age]-year-old 50-gallon tank was leaking at the base. We…\"]"
+          "t": "slot",
+          "slot": "job"
         }
       ]
     },
@@ -154,6 +164,10 @@ export const postFalls: TownContent = {
               "licenseSlot": false
             }
           ]
+        },
+        {
+          "t": "p",
+          "html": "Planning a <a href=\"/services/water-heaters/\">water heater replacement</a>? Read about <a href=\"/blog/water-heater-installation-cost-idaho/\">water heater replacement cost in Idaho</a> before you call."
         }
       ]
     },
@@ -214,6 +228,14 @@ export const postFalls: TownContent = {
     }
   ],
   "faqs": [
+    {
+      "q": "Do you offer emergency plumbing in Post Falls?",
+      "a": "Yes. An active leak, a burst pipe, a sewage backup, or no hot water in a cold snap counts as urgent. Post Falls calls are handled during business hours from our Spirit Lake shop, Sunday–Friday, 7am–5pm. We are closed Saturday, and this is not a 24/7 service. Call early at 208-290-3889 for the soonest slot."
+    },
+    {
+      "q": "Are you open on Saturdays or 24/7?",
+      "a": "No. Sunday–Friday, 7am–5pm; closed Saturday."
+    },
     {
       "q": "Do you charge to come out and give a Post Falls plumbing estimate?",
       "a": "No. Estimates are free. You hear the scope and price before any work starts, and then you decide."
