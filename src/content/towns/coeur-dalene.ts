@@ -6,14 +6,14 @@ export const coeurDalene: TownContent = {
   "name": "Coeur d'Alene",
   "state": "ID",
   "seo": {
-    "title": "Coeur d'Alene Plumber - Plumbing Repair & New Construction",
-    "description": "Coeur d'Alene plumbing company for repairs, water heaters, commercial work, heated driveways & new construction. Owner-operated. Free estimates: 208-290-3889.",
+    "title": "Coeur d'Alene Plumber | Repairs & New Construction",
+    "description": "Coeur d'Alene plumbing repair, water heaters, commercial & new construction. Owner-operated, free estimates. Call 208-290-3889, Sun–Fri 7–5.",
     "h1": "Plumber in Coeur d'Alene, ID: Repairs, Commercial & New Construction Plumbing"
   },
   "intro": [
     {
       "t": "p",
-      "html": "Preferred Plumbing Solutions is an owner-operated plumbing company based in Spirit Lake, serving Coeur d'Alene. Ron and Hunter Norris, a father-and-son team, handle CDA plumbing repairs, water heaters, sewer and drain problems, and commercial work. They also do full new-construction plumbing, plus heated driveways and radiant floor heat. Every job starts with a clear scope and a free estimate."
+      "html": "Preferred Plumbing Solutions is an owner-operated plumbing company based in Spirit Lake, serving Coeur d'Alene. Ron and Hunter Norris, a father-and-son team, handle CDA plumbing repairs, water heaters, sewer and drain problems, and commercial work. They also do full new-construction plumbing, plus heated driveways and radiant floor heat. Every job starts with a clear scope and a free estimate. If you searched for a plumber near you in Coeur d'Alene, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -90,7 +90,7 @@ export const coeurDalene: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Growth and new construction.</strong> CDA keeps building: custom homes on the hillsides, infill downtown, and subdivisions on the north side and along the river. We do <a href=\"/services/new-construction/\">new construction plumbing</a> from underground and rough-in through top-out, gas, water heater and finish. We coordinate with general contractors and schedule around their inspections. Owner-builders are welcome. Our <a href=\"/blog/new-construction-plumbing-guide-idaho/\">new construction plumbing guide for Idaho</a> explains the sequence."
+          "html": "<strong>Growth and new construction.</strong> CDA keeps building: custom homes on the hillsides, infill downtown, and subdivisions on the north side and along the river. We do <a href=\"/services/new-construction/\">new construction plumbing in Coeur d'Alene</a> from underground and rough-in through top-out, gas, water heater and finish. We coordinate with general contractors and schedule around their inspections. Owner-builders are welcome. Our <a href=\"/blog/new-construction-plumbing-guide-idaho/\">new construction plumbing guide for Idaho</a> explains the sequence."
         },
         {
           "t": "slot",
@@ -104,7 +104,28 @@ export const coeurDalene: TownContent = {
       "blocks": [
         {
           "t": "p",
-          "html": "Business owners and property managers call us for <a href=\"/services/commercial/\">commercial plumbing</a>: fixture repairs, water heaters, backed-up drains, gas lines, and tenant-improvement plumbing when a downtown or Highway 95 space changes hands. We give a clear scope up front and schedule work around your business hours where we can. See <a href=\"/blog/commercial-plumbing-contractor-north-idaho/\">what to look for in a commercial plumbing contractor in North Idaho</a>."
+          "html": "Restaurants, retail spaces, and offices in Coeur d'Alene call us for fixture repairs, water heaters, backed-up drains, gas lines, tenant improvements, backflow prevention, and grease traps. We give a clear scope up front and schedule the work around business hours when we can. The full list is on our <a href=\"/services/commercial/\">commercial plumber in Coeur d'Alene</a> page. See <a href=\"/blog/commercial-plumbing-contractor-north-idaho/\">what to look for in a commercial plumbing contractor in North Idaho</a>."
+        },
+        {
+          "t": "ul",
+          "items": [
+            {
+              "html": "<strong>Restaurants and food service.</strong> Kitchen drains, grease traps, and high-demand hot water.",
+              "licenseSlot": false
+            },
+            {
+              "html": "<strong>Retail and offices.</strong> Restrooms, break rooms, and remodel work planned around open hours.",
+              "licenseSlot": false
+            },
+            {
+              "html": "<strong>Tenant improvements.</strong> Rough-in and finish plumbing coordinated with the general contractor.",
+              "licenseSlot": false
+            },
+            {
+              "html": "<strong>Backflow and grease traps.</strong> Install and service so inspections and kitchens stay on schedule.",
+              "licenseSlot": false
+            }
+          ]
         },
         {
           "t": "slot",

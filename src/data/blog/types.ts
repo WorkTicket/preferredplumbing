@@ -27,6 +27,13 @@ export interface BlogPost extends BlogPostMeta {
     label: string
   }
   faqs?: { q: string; a: string }[]
+  /** Visible callout inserted after the intro and again after the conclusion. */
+  callout?: {
+    href: string
+    linkText: string
+    phone: string
+    suffix: string
+  }
   /** Renders the quote form under the article. */
   showQuoteForm?: boolean
   quoteHeading?: string

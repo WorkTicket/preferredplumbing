@@ -6,14 +6,14 @@ export const rathdrum: TownContent = {
   "name": "Rathdrum",
   "state": "ID",
   "seo": {
-    "title": "Rathdrum Plumber | Emergency Plumbing in Rathdrum",
-    "description": "Rathdrum plumber for emergency plumbing in Rathdrum, ID. Same-day urgent service Sun–Fri, 7am–5pm. Closed Saturday. Call 208-290-3889.",
+    "title": "Rathdrum Plumber | Emergency Plumbing Sun–Fri 7–5",
+    "description": "Rathdrum plumber for leaks, water heaters & urgent repairs. Urgent calls handled Sun–Fri 7–5, closed Saturday. Call 208-290-3889 for a free estimate.",
     "h1": "Rathdrum Plumber: Emergency Plumbing in Rathdrum"
   },
   "intro": [
     {
       "t": "p",
-      "html": "Need a Rathdrum plumber for emergency plumbing in Rathdrum? Preferred Plumbing Solutions is the owner-operated shop in Spirit Lake, about <strong>20–30 minutes north</strong> on Highway 41. Ron and Hunter Norris, father and son, handle urgent repairs during business hours, plus water heaters, wells and septic, routine maintenance, and new-construction plumbing across Rathdrum and the prairie."
+      "html": "Need a Rathdrum plumber for emergency plumbing in Rathdrum? Preferred Plumbing Solutions is the owner-operated shop in Spirit Lake, about <strong>20–30 minutes north</strong> on Highway 41. Ron and Hunter Norris, father and son, handle urgent repairs during business hours, plus water heaters, wells and septic, routine maintenance, and new-construction plumbing across Rathdrum and the prairie. If you searched for a plumber near you in Rathdrum, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -109,7 +109,7 @@ export const rathdrum: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Water heater failure.</strong> A tank that is leaking, rumbling, or has no hot water is a common Rathdrum call. Aquifer water here runs hard, usually in the 7–10 grains-per-gallon range, and scale shortens heater life. If water is actively leaking from the tank, shut the cold-water valve on top of the heater if it will turn, or shut the main if that valve is stuck, and kill the gas or the breaker. We <a href=\"/services/water-heaters/rathdrum-id/\">repair and replace tank and tankless water heaters in Rathdrum</a> and check whether sediment caused the failure. The same work across North Idaho is on the <a href=\"/services/water-heaters/\">water heater</a> page. <a href=\"/blog/why-is-my-water-heater-leaking/\">Why a water heater is leaking</a> separates a fitting, the relief valve, or condensation from a tank that has to be replaced. Because the shop is just north of town, a same-day visit during business hours is often realistic. It depends on that day's schedule, so call early."
+          "html": "<strong>Water heater failure.</strong> A tank that is leaking, rumbling, or has no hot water is a common Rathdrum call. Aquifer water here runs hard, usually in the 7–10 grains-per-gallon range, and scale shortens heater life. If water is actively leaking from the tank, shut the cold-water valve on top of the heater if it will turn, or shut the main if that valve is stuck, and kill the gas or the breaker. We <a href=\"/services/water-heaters/rathdrum-id/\">repair and replace tank and tankless water heaters in Rathdrum</a>, including <a href=\"/services/water-heaters/rathdrum-id/\">water heater repair in Rathdrum</a>, and check whether sediment caused the failure. The same work across North Idaho is on the <a href=\"/services/water-heaters/\">water heater</a> page. <a href=\"/blog/why-is-my-water-heater-leaking/\">Why a water heater is leaking</a> separates a fitting, the relief valve, or condensation from a tank that has to be replaced. Because the shop is just north of town, a same-day visit during business hours is often realistic. It depends on that day's schedule, so call early."
         },
         {
           "t": "p",

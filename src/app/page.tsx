@@ -5,7 +5,7 @@ import { BlogPostCard } from "@/components/BlogPostCard";
 import { Icon } from "@/components/Icon";
 import { QuoteBand } from "@/components/QuoteBand";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
-import { getLatestPosts } from "@/data/blog";
+import { getBlogPost, toBlogSummary } from "@/data/blog";
 import { locations } from "@/data/locations";
 import { contactHref } from "@/lib/contact";
 
@@ -23,8 +23,24 @@ export const metadata: Metadata = seoMetadata(
   }),
 );
 
+const indexedArticleSlugs = [
+  "drains-backing-up",
+  "leak-detection-cost-north-idaho",
+  "heated-driveway-snow-loads-spirit-lake",
+] as const;
+
+/** Dec–Feb only. Baked in at static export, so a rebuild outside winter drops the strip. */
+function showColdSnapStrip(date = new Date()): boolean {
+  const month = date.getMonth();
+  return month === 11 || month === 0 || month === 1;
+}
+
 export default function Page() {
-  const latestPosts = getLatestPosts(3);
+  const latestPosts = indexedArticleSlugs.flatMap((slug) => {
+    const post = getBlogPost(slug);
+    return post ? [toBlogSummary(post)] : [];
+  });
+  const coldSnap = showColdSnapStrip();
 
   return (
     <>
@@ -70,7 +86,7 @@ export default function Page() {
                 href={"tel:2082903889"}
                 style={{ fontWeight: "700", fontSize: "14px" }}
               >
-                {"208-290-3889 ↗"}
+                {"208-290-3889"}
               </a>
             </div>
             <div className={"pillrow"}>
@@ -90,6 +106,20 @@ export default function Page() {
           </div>
         </div>
       </section>
+      {coldSnap ? (
+        <aside className="home-cold-strip" aria-label="Winter plumbing help">
+          <div className="wrap">
+            <p>
+              <a href="/blog/burst-pipe-winter-idaho-what-to-do/">
+                Cold snap? Burst pipe and frozen line help
+              </a>
+              {", Sun–Fri 7am–5pm. Call "}
+              <a href="tel:2082903889">208-290-3889</a>
+              {"."}
+            </p>
+          </div>
+        </aside>
+      ) : null}
       <div className={"wrap trust"}>
         <div>
           <strong>{"38+ YEARS"}</strong>
@@ -253,11 +283,13 @@ export default function Page() {
         </div>
         <div className={"linkline"}>
           <span>
-            {
-              "Also here for remodels, commercial plumbing, and heated driveways."
-            }
+            {"Also here for remodels, commercial plumbing, and "}
+            <a href={"/services/heated-driveways/"}>
+              {"heated driveways in Coeur d'Alene and North Idaho"}
+            </a>
+            {"."}
           </span>
-          <a href={"tel:2082903889"}>{"Not sure? Talk to a plumber ↗"}</a>
+          <a href={"tel:2082903889"}>{"Not sure? Talk to a plumber"}</a>
         </div>
       </section>
       {"\n"}
@@ -354,7 +386,7 @@ export default function Page() {
               <div className={"signature"}>{"Ron & Hunter Norris"}</div>
               <div className={"home-family-actions"}>
                 <a className={"btn dark"} href={"tel:2082903889"}>
-                  {"Talk with our team ↗"}
+                  {"Talk with our team"}
                 </a>
                 <a className={"btn home-about-link"} href={"/about/"}>
                   {"About us →"}
@@ -558,6 +590,21 @@ export default function Page() {
               <BlogPostCard key={post.slug} post={post} />
             ))}
           </div>
+          <p className="home-resources">
+            <strong>{"Resources. "}</strong>
+            <a href="/blog/plumber-cost-spirit-lake-idaho/">
+              {"What a plumber costs in Spirit Lake"}
+            </a>
+            {", "}
+            <a href="/blog/why-is-my-water-heater-leaking/">
+              {"why a water heater is leaking"}
+            </a>
+            {", and "}
+            <a href="/blog/sewer-line-repair-cost-idaho/">
+              {"sewer line repair cost in Idaho"}
+            </a>
+            {"."}
+          </p>
           <div className={"linkline"}>
             <span>{"More plumbing guides from jobs around Spirit Lake."}</span>
             <a href={"/blog/"}>{"Read all articles ↗"}</a>
@@ -581,7 +628,7 @@ export default function Page() {
                 href={"tel:2082903889"}
                 style={{ color: "#087aaa", fontWeight: "800" }}
               >
-                {"208-290-3889 ↗"}
+                {"208-290-3889"}
               </a>
             </p>
           </div>
