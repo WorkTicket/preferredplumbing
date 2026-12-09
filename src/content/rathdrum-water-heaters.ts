@@ -8,7 +8,7 @@ export const rathdrumWaterHeatersSeo = {
 
 export const rathdrumWaterHeaterFaqs = [
   {
-    q: "Do you offer 24/7 water heater repair in Rathdrum?",
+    q: "Do you repair water heaters in Rathdrum outside business hours?",
     a: "No. We work Sunday through Friday, 7am–5pm, and we're closed Saturday. Call as early in the day as you can and we'll give you an honest arrival window.",
   },
   {

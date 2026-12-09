@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-09",
+  "rows": [
+    {
+      "town": "Coeur d'Alene",
+      "slug": "coeur-dalene-id",
+      "system": "City of Coeur d'Alene",
+      "hardnessMgL": 141.1,
+      "reportYear": "2025",
+      "sourceUrl": "https://www.cdaid.org/media/qi1fcbzg/ccr2025.pdf",
+      "sourceLabel": "City of Coeur d'Alene 2025 Water Quality Report (PDF)"
+    },
+    {
+      "town": "Hayden",
+      "slug": "hayden-id",
+      "system": "Hayden Lake Irrigation District, Well 1",
+      "hardnessMgL": 70.1,
+      "reportYear": "2025",
+      "sourceUrl": "https://www.haydenirrigation.com/wp-content/uploads/2026/05/2025-Consumer-Confidence-Report.pdf",
+      "sourceLabel": "Hayden Lake Irrigation District 2025 Drinking Water Quality Report (PDF)"
+    },
+    {
+      "town": "Hayden",
+      "slug": "hayden-id",
+      "system": "Hayden Lake Irrigation District, Larix Well 4",
+      "hardnessMgL": 221,
+      "reportYear": "2025",
+      "sourceUrl": "https://www.haydenirrigation.com/wp-content/uploads/2026/05/2025-Consumer-Confidence-Report.pdf",
+      "sourceLabel": "Hayden Lake Irrigation District 2025 Drinking Water Quality Report (PDF)"
+    }
+  ]
+}

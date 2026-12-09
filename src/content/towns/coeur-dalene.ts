@@ -13,7 +13,7 @@ export const coeurDalene: TownContent = {
   "intro": [
     {
       "t": "p",
-      "html": "Preferred Plumbing Solutions is an owner-operated plumbing company based in Spirit Lake, serving Coeur d'Alene. Ron and Hunter Norris, a father-and-son team, handle CDA plumbing repairs, water heaters, sewer and drain problems, and commercial work. They also do full new-construction plumbing, plus heated driveways and radiant floor heat. Every job starts with a clear scope and a free estimate. If you searched for a plumber near you in Coeur d'Alene, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
+      "html": "Preferred Plumbing Solutions is an owner-operated plumbing company based in Spirit Lake, serving Coeur d'Alene. Hunter Norris, the owner, handles CDA plumbing repairs, water heaters, sewer and drain problems, and commercial work. They also do full new-construction plumbing, plus heated driveways and radiant floor heat. Every job starts with a clear scope and a free estimate. If you searched for a plumber near you in Coeur d'Alene, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -82,7 +82,7 @@ export const coeurDalene: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Hard water from the Rathdrum Prairie Aquifer.</strong> The City of Coeur d'Alene pumps its water from the aquifer. Its 2026 water quality report lists hardness at an <strong>average of about 8.25 grains per gallon</strong>, which counts as hard. That scale cuts tank water heater life, clogs tankless heat exchangers, and crusts up fixtures. A <a href=\"/services/water-softeners/\">water softener</a> and regular <a href=\"/services/tankless-water-heaters/\">tankless descaling</a> pay off here."
+          "html": "<strong>Hard water from the Rathdrum Prairie Aquifer.</strong> The City of Coeur d'Alene pumps its water from the aquifer. Its <a href=\"https://www.cdaid.org/media/qi1fcbzg/ccr2025.pdf\">2025 water quality report</a> lists an average of 8.25 grains per gallon (hardness line dated May 19, 2026), which counts as hard. The <a href=\"/guides/hard-water-north-idaho/\">hard water guide</a> shows how that converts to milligrams per liter. That scale cuts tank water heater life, clogs tankless heat exchangers, and crusts up fixtures. A <a href=\"/services/water-softeners/\">water softener</a> and regular <a href=\"/services/tankless-water-heaters/\">tankless descaling</a> pay off here."
         },
         {
           "t": "p",
@@ -238,7 +238,7 @@ export const coeurDalene: TownContent = {
       "a": "Yes. We plumb new homes and additions in CDA from underground and rough-in through top-out and final. We work with general contractors and owner-builders and schedule around their inspections."
     },
     {
-      "q": "Are you a 24-hour plumber in Coeur d'Alene?",
+      "q": "Do you take emergency calls outside business hours in Coeur d'Alene?",
       "a": "No. Emergency service runs Sunday through Friday, 7am–5pm, and we're closed Saturday. After hours, shut off the main water valve, turn off the water heater, and call us when we open."
     },
     {
@@ -247,7 +247,7 @@ export const coeurDalene: TownContent = {
     },
     {
       "q": "Is Coeur d'Alene water hard?",
-      "a": "Yes. The City's 2026 water quality report lists an average of about 8.25 grains per gallon, which counts as hard. A softener protects your water heater, fixtures and appliances."
+      "a": "Yes. The City of Coeur d'Alene 2025 water quality report lists an average of 8.25 grains per gallon. A softener protects your water heater, fixtures and appliances. The hard water guide explains the conversion and which other towns published a number."
     },
     {
       "q": "Do you handle commercial plumbing in Coeur d'Alene?",

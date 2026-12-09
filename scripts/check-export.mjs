@@ -90,11 +90,12 @@ for (const file of files) {
   if (description.length < 110 || description.length > 160) {
     errors.push(`${sourceRoute}: description length is ${description.length} (expected 110-160)`);
   }
+  const noindex = /<meta name="robots" content="[^"]*noindex/i.test(text);
   if (!canonical) {
     errors.push(`${sourceRoute}: missing canonical URL`);
   } else {
     const canonicalRoute = canonicalPath(canonical);
-    canonicalByRoute.set(sourceRoute, canonicalRoute);
+    if (!noindex) canonicalByRoute.set(sourceRoute, canonicalRoute);
     if (canonicalRoute !== sourceRoute) {
       errors.push(`${sourceRoute}: canonical points to ${canonicalRoute}`);
     }

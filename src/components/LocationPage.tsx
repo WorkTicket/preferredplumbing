@@ -8,6 +8,7 @@ import { BlogRichText } from "./BlogRichText";
 import { EstimateForm } from "./EstimateForm";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
+import { CustomerReviews, LocalResources } from "./Authority";
 import { ServiceCards } from "./ServiceCards";
 
 const featuredServices = [
@@ -176,6 +177,8 @@ export function LocationPage({ slug }: { slug: string }) {
         </div>
       </section>
 
+      <LocalResources />
+      <CustomerReviews place={location.city} />
       <section className="section tint">
         <div className="wrap">
           <div className="sectionhead">

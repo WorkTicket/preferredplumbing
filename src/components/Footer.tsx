@@ -1,6 +1,7 @@
 import { Icon } from "./Icon";
 import { services } from "@/data/services";
 import { publishedLocations } from "@/data/locations";
+import { reviewsIndexable } from "@/data/reviews";
 import { site } from "@/data/site";
 import { SafeEmail } from "./SafeEmail";
 import { StickyMobileBar } from "./StickyMobileBar";
@@ -100,6 +101,13 @@ export function Footer() {
               <a className="sf-more" href="/services/">
                 All services →
               </a>
+            </nav>
+
+            <nav aria-label="Resources">
+              <h3>Resources</h3>
+              <a href="/guides/">Guides</a>
+              {reviewsIndexable ? <a href="/reviews/">Reviews</a> : null}
+              <a href="/about/">About</a>
             </nav>
 
             <nav aria-label="Company">

@@ -13,7 +13,7 @@ export const rathdrum: TownContent = {
   "intro": [
     {
       "t": "p",
-      "html": "Need a Rathdrum plumber for emergency plumbing in Rathdrum? Preferred Plumbing Solutions is the owner-operated shop in Spirit Lake, about <strong>20–30 minutes north</strong> on Highway 41. Ron and Hunter Norris, father and son, handle urgent repairs during business hours, plus water heaters, wells and septic, routine maintenance, and new-construction plumbing across Rathdrum and the prairie. If you searched for a plumber near you in Rathdrum, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
+      "html": "Need a Rathdrum plumber for emergency plumbing in Rathdrum? Preferred Plumbing Solutions is the owner-operated shop in Spirit Lake, about <strong>20–30 minutes north</strong> on Highway 41. Hunter Norris, the owner, handles urgent repairs during business hours, plus water heaters, wells and septic, routine maintenance, and new-construction plumbing across Rathdrum and the prairie. If you searched for a plumber near you in Rathdrum, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -101,7 +101,7 @@ export const rathdrum: TownContent = {
       "blocks": [
         {
           "t": "p",
-          "html": "If you searched for emergency plumbing in Rathdrum, here is the honest version. Preferred Plumbing Solutions dispatches from Spirit Lake, usually <strong>20–30 minutes</strong> south on Highway 41 — not from Spokane and not from across I-90. Urgent and same-day plumbing runs <strong>Sunday through Friday, 7am–5pm</strong>. We are closed Saturday. We are not a 24/7 or overnight service. Call as early in the day as you can at <a href=\"tel:+12082903889\">208-290-3889</a>, and we will tell you how soon a truck can actually be there."
+          "html": "If you searched for emergency plumbing in Rathdrum, here is the honest version. Preferred Plumbing Solutions dispatches from Spirit Lake, usually <strong>20–30 minutes</strong> south on Highway 41 — not from Spokane and not from across I-90. Urgent and same-day plumbing runs <strong>Sunday through Friday, 7am–5pm</strong>. We are closed Saturday. We do not stay open overnight. Call as early in the day as you can at <a href=\"tel:+12082903889\">208-290-3889</a>, and we will tell you how soon a truck can actually be there."
         },
         {
           "t": "p",
@@ -109,7 +109,7 @@ export const rathdrum: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Water heater failure.</strong> A tank that is leaking, rumbling, or has no hot water is a common Rathdrum call. Aquifer water here runs hard, usually in the 7–10 grains-per-gallon range, and scale shortens heater life. If water is actively leaking from the tank, shut the cold-water valve on top of the heater if it will turn, or shut the main if that valve is stuck, and kill the gas or the breaker. We <a href=\"/services/water-heaters/rathdrum-id/\">repair and replace tank and tankless water heaters in Rathdrum</a>, including <a href=\"/services/water-heaters/rathdrum-id/\">water heater repair in Rathdrum</a>, and check whether sediment caused the failure. The same work across North Idaho is on the <a href=\"/services/water-heaters/\">water heater</a> page. <a href=\"/blog/why-is-my-water-heater-leaking/\">Why a water heater is leaking</a> separates a fitting, the relief valve, or condensation from a tank that has to be replaced. Because the shop is just north of town, a same-day visit during business hours is often realistic. It depends on that day's schedule, so call early."
+          "html": "<strong>Water heater failure.</strong> A tank that is leaking, rumbling, or has no hot water is a common Rathdrum call. Aquifer water here runs hard, and scale can shorten heater life. See the <a href=\"/guides/hard-water-north-idaho/\">hard water guide</a> for figures a utility actually published. If water is actively leaking from the tank, shut the cold-water valve on top of the heater if it will turn, or shut the main if that valve is stuck, and kill the gas or the breaker. We <a href=\"/services/water-heaters/rathdrum-id/\">repair and replace tank and tankless water heaters in Rathdrum</a>, including <a href=\"/services/water-heaters/rathdrum-id/\">water heater repair in Rathdrum</a>, and check whether sediment caused the failure. The same work across North Idaho is on the <a href=\"/services/water-heaters/\">water heater</a> page. <a href=\"/blog/why-is-my-water-heater-leaking/\">Why a water heater is leaking</a> separates a fitting, the relief valve, or condensation from a tank that has to be replaced. Because the shop is just north of town, a same-day visit during business hours is often realistic. It depends on that day's schedule, so call early."
         },
         {
           "t": "p",
@@ -135,7 +135,7 @@ export const rathdrum: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Hard water.</strong> Aquifer water runs hard, usually in the 7–10 grains-per-gallon range across the region. Private wells can test differently. Hard water scales up <a href=\"/services/water-heaters/\">water heaters</a>, clogs fixtures, and shortens appliance life. A <a href=\"/services/water-softeners/\">water softener</a> sized to your household is one of the best maintenance moves in Rathdrum. We can test hardness on site."
+          "html": "<strong>Hard water.</strong> Aquifer water is often hard, and private wells can test differently. The <a href=\"/guides/hard-water-north-idaho/\">hard water guide</a> lists only figures a utility report published. Hard water scales up <a href=\"/services/water-heaters/\">water heaters</a>, clogs fixtures, and shortens appliance life. A <a href=\"/services/water-softeners/\">water softener</a> sized to your household is one of the best maintenance moves in Rathdrum. We can test hardness on site."
         },
         {
           "t": "p",
@@ -268,7 +268,7 @@ export const rathdrum: TownContent = {
     },
     {
       "q": "Do you offer emergency plumbing in Rathdrum?",
-      "a": "Yes, during business hours. Same-day and urgent plumbing in Rathdrum runs Sunday through Friday, 7am–5pm. We are not a 24/7 service and we are closed Saturday. Call early and we will tell you the soonest we can be there. The drive from Spirit Lake is usually 20–30 minutes."
+      "a": "Yes, during business hours. Same-day and urgent plumbing in Rathdrum runs Sunday through Friday, 7am–5pm. We are closed Saturday and do not stay open overnight. Call early and we will tell you the soonest we can be there. The drive from Spirit Lake is usually 20–30 minutes."
     },
     {
       "q": "What Rathdrum problems do you treat as urgent?",
@@ -291,7 +291,7 @@ export const rathdrum: TownContent = {
       "a": "Yes. We repair and replace tank and tankless water heaters. Because aquifer water is hard, we'll also check whether sediment or scale caused the failure."
     },
     {
-      "q": "Are you open on Saturdays or 24/7?",
+      "q": "Are you open on Saturdays?",
       "a": "No. We're open Sunday through Friday, 7am–5pm, and closed Saturday. After hours, shut off the main (and the well pump breaker if you have one), turn off the water heater, and call us when we open."
     },
     {

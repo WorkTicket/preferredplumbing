@@ -13,7 +13,7 @@ export const hayden: TownContent = {
   "intro": [
     {
       "t": "p",
-      "html": "Looking for a Hayden plumbing repair service that explains the problem before charging for it? Preferred Plumbing Solutions is an owner-operated plumbing company in Spirit Lake, run by father and son Ron and Hunter Norris. We serve Hayden homes, lake properties and businesses for leaks, water heaters, water softeners, drains, remodels, commercial plumbing and new construction. If you searched for a plumber near you in Hayden, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
+      "html": "Looking for a Hayden plumbing repair service that explains the problem before charging for it? Preferred Plumbing Solutions is an owner-operated plumbing company in Spirit Lake. Hunter Norris is the owner. We serve Hayden homes, lake properties and businesses for leaks, water heaters, water softeners, drains, remodels, commercial plumbing and new construction. If you searched for a plumber near you in Hayden, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -70,7 +70,7 @@ export const hayden: TownContent = {
       "blocks": [
         {
           "t": "p",
-          "html": "<strong>Different water sources, all of them hard.</strong> Depending on where you live, Hayden water might come from the City of Hayden, the Hayden Lake Irrigation District, the North Kootenai Water &amp; Sewer District, or a private well. Nearly all of it comes from the Rathdrum Prairie Aquifer, which runs hard across the region (usually around 7–10 grains per gallon). Your utility's annual water quality report has your exact number. Hard water scales up water heaters, shortens the life of fixtures and appliances, and leaves spots on glass and tile. A <a href=\"/services/water-softeners/\">water softener</a> sized to your household fixes it at the source. That goes for homes and for businesses with heavy hot-water use. Our guide to <a href=\"/blog/water-softeners-idaho-panhandle/\">water softeners in the Idaho Panhandle</a> covers sizing."
+          "html": "<strong>Different water sources, all of them hard.</strong> Depending on where you live, Hayden water might come from the City of Hayden, the Hayden Lake Irrigation District, the North Kootenai Water &amp; Sewer District, or a private well. Nearly all of it comes from the Rathdrum Prairie Aquifer, which is often hard, though the number depends on the system. The <a href=\"/guides/hard-water-north-idaho/\">hard water guide</a> publishes only figures from a utility report. Your utility's annual water quality report has your exact number. Hard water scales up water heaters, shortens the life of fixtures and appliances, and leaves spots on glass and tile. A <a href=\"/services/water-softeners/\">water softener</a> sized to your household fixes it at the source. That goes for homes and for businesses with heavy hot-water use. Our guide to <a href=\"/blog/water-softeners-idaho-panhandle/\">water softeners in the Idaho Panhandle</a> covers sizing."
         },
         {
           "t": "p",
@@ -204,7 +204,7 @@ export const hayden: TownContent = {
           "t": "ul",
           "items": [
             {
-              "html": "<strong>Owner-operated.</strong> You deal directly with Ron and Hunter",
+              "html": "<strong>Owner-operated.</strong> You deal directly with the owner",
               "licenseSlot": false
             },
             {
@@ -239,7 +239,7 @@ export const hayden: TownContent = {
     },
     {
       "q": "Is there an emergency plumber in Hayden on weekends or overnight?",
-      "a": "Our emergency service runs Sunday through Friday, 7am–5pm. We're closed Saturday and don't offer 24/7 service. After hours, shut off the main water valve and the water heater, and call us when we open."
+      "a": "Our emergency service runs Sunday through Friday, 7am–5pm. We're closed Saturday and do not stay open overnight. After hours, shut off the main water valve and the water heater, and call us when we open."
     },
     {
       "q": "Do I need a water softener in Hayden?",

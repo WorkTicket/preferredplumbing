@@ -472,7 +472,7 @@ export const locations: Location[] = [
     city: "Spirit Lake",
     state: "Idaho",
     intro: [
-      "Preferred Plumbing Solutions is the Spirit Lake plumber \u2014 father and son, Ron and Hunter Norris, running the shop in the same town they serve. When you call, you are not routed through a call center in another state. You talk to a local crew that already knows Twin Lakes freeze patterns, Farragut-area well houses, and which suppliers actually stock the fittings we use on Maine Street remodels.",
+      "Preferred Plumbing Solutions is the Spirit Lake plumber. Hunter Norris owns the shop in the same town it serves. When you call, you are not routed through a call center in another state. You talk to a local crew that already knows Twin Lakes freeze patterns, Farragut-area well houses, and the fittings used on remodels in town.",
       "A lot of Spirit Lake plumbing is not city-connected the way Coeur d'Alene is. Private wells, pressure tanks, and septic systems are common on acreage off Blanchard Road, around Twin Lakes, and toward Cape Horn. We treat those as one system: if a toilet backs up, it might be a clog, a lateral, or a tank that is due. That diagnosis is the difference between a real repair and a second service call.",
       "From lake cabins to new subdivisions, we handle water heaters, radiant heat, sewer and water lines, remodels, and emergency repairs Sunday through Friday, 7am to 5pm. Same-day slots are often available because we are already in town.",
       "Pricing a repair before you call? [How much a plumber costs in Spirit Lake](/blog/plumber-cost-spirit-lake-idaho/) covers service-call, hourly, and project ranges for this town and nearby Kootenai County. Those figures are planning numbers, and the bid for your house comes after we see the job.",
@@ -481,7 +481,7 @@ export const locations: Location[] = [
     faqs: [
       {
         q: "Who is the local plumber in Spirit Lake?",
-        a: "Preferred Plumbing Solutions is based in Spirit Lake. Ron and Hunter Norris run a family-owned shop with decades of combined experience serving Twin Lakes, Farragut, and all of Kootenai County.",
+        a: "Preferred Plumbing Solutions is based in Spirit Lake. Hunter Norris owns the shop serving Twin Lakes, Farragut, and the rest of Kootenai County.",
       },
       {
         q: "Do Spirit Lake homes usually have wells and septic systems?",
@@ -497,7 +497,7 @@ export const locations: Location[] = [
       },
       {
         q: "Do you serve Spirit Lake, Idaho?",
-        a: "Yes. Preferred Plumbing Solutions is based in Spirit Lake. Preferred Plumbing Solutions is the Spirit Lake plumber \u2014 father and son, Ron and Hunter Norris, running the shop in the same town they serve. When you call, you are not routed through a call center in another state. You talk to a local crew that already knows Twin Lakes freeze patterns, Farragut-area well houses, and which suppliers actually stock the fittings we use on Maine Street remodels.",
+        a: "Yes. Preferred Plumbing Solutions is based in Spirit Lake. Preferred Plumbing Solutions is the Spirit Lake plumber \u2014 Hunter Norris owns the shop in the same town it serves. When you call, you are not routed through a call center in another state. You talk to a local crew that already knows Twin Lakes freeze patterns, Farragut-area well houses, and the fittings used on remodels in town.",
       },
       {
         q: "How soon can a plumber get to Spirit Lake?",

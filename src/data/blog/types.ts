@@ -3,7 +3,11 @@ interface BlogPostMeta {
   title: string
   excerpt: string
   date: string
+  /** Set only when the article is actually revised. Do not backdate. */
+  updated?: string
   category: string
+  /** Extra internal links rendered under the article. */
+  relatedLinks?: { href: string; label: string; group: "area" | "guide" }[]
   coverImage: string
   coverImageAlt: string
 }

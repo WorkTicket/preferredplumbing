@@ -1,12 +1,19 @@
 /** Adult reading speed for instructional non-fiction. 200 wpm is the common honest estimate. */
 export const WORDS_PER_MINUTE = 200
 
-export function countWords(text: string): number {
+/** Words a reader sees: link labels, not URLs, and no markup. */
+export function visibleText(text: string): string {
   return text
-    .replace(/##\s+/g, '')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "and")
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/^##\s+/gm, "")
+}
+
+export function countWords(text: string): number {
+  return visibleText(text).trim().split(/\s+/).filter(Boolean).length
 }
 
 export function getContentWordCount(content: readonly string[]): number {

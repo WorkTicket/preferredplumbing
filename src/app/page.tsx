@@ -3,6 +3,7 @@ import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { BlogPostCard } from "@/components/BlogPostCard";
 import { Icon } from "@/components/Icon";
+import { CustomerReviews } from "@/components/Authority";
 import { QuoteBand } from "@/components/QuoteBand";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
 import { getBlogPost, toBlogSummary } from "@/data/blog";
@@ -110,10 +111,14 @@ export default function Page() {
         <aside className="home-cold-strip" aria-label="Winter plumbing help">
           <div className="wrap">
             <p>
-              <a href="/blog/burst-pipe-winter-idaho-what-to-do/">
-                Cold snap? Burst pipe and frozen line help
+              <a href="/guides/frozen-pipes-north-idaho/">
+                Cold snap? North Idaho frozen-pipe guide
               </a>
-              {", Sun–Fri 7am–5pm. Call "}
+              {" · "}
+              <a href="/blog/burst-pipe-winter-idaho-what-to-do/">
+                If a pipe bursts
+              </a>
+              {". Sun–Fri 7am–5pm. Call "}
               <a href="tel:2082903889">208-290-3889</a>
               {"."}
             </p>
@@ -122,8 +127,8 @@ export default function Page() {
       ) : null}
       <div className={"wrap trust"}>
         <div>
-          <strong>{"38+ YEARS"}</strong>
-          <span>{"Experience in the trade"}</span>
+          <strong>{"LOCALLY OWNED"}</strong>
+          <span>{"Spirit Lake shop"}</span>
         </div>
         <div>
           <strong>{"OWNER-OPERATED"}</strong>
@@ -358,7 +363,7 @@ export default function Page() {
             </div>
           </div>
           <div className={"story-copy"}>
-            <div className={"eyebrow"}>{"Our family. Your home."}</div>
+            <div className={"eyebrow"}>{"Locally owned. Your home."}</div>
             <h2>
               {"Locally owned."}
               <br />
@@ -368,7 +373,7 @@ export default function Page() {
             </h2>
             <p>
               {
-                "Preferred Plumbing Solutions is locally owned, run by Ron and Hunter Norris out of Spirit Lake. You get owners on the tools for new construction, radiant heat, remodels, and everyday repairs."
+                "Preferred Plumbing Solutions is locally owned and owner-operated out of Spirit Lake. Hunter Norris is the owner. You get the owner on the tools for new construction, radiant heat, remodels, and everyday repairs."
               }
             </p>
             <p>
@@ -383,7 +388,7 @@ export default function Page() {
               <div>{"✓ Free estimates"}</div>
             </div>
             <div className={"home-family-footer"}>
-              <div className={"signature"}>{"Ron & Hunter Norris"}</div>
+              <div className={"signature"}>{"Hunter Norris, owner"}</div>
               <div className={"home-family-actions"}>
                 <a className={"btn dark"} href={"tel:2082903889"}>
                   {"Talk with our team"}
@@ -612,6 +617,21 @@ export default function Page() {
         </div>
       </section>
       {"\n"}
+      <section className="section wrap">
+        <div className="eyebrow">Guides</div>
+        <h2>Two references worth keeping.</h2>
+        <p>
+          <a href="/guides/frozen-pipes-north-idaho/">
+            Frozen pipes and winterizing in North Idaho
+          </a>
+          {" and "}
+          <a href="/guides/hard-water-north-idaho/">
+            hard water by town, from utility reports
+          </a>
+          {"."}
+        </p>
+      </section>
+      <CustomerReviews />
       <section className={"faq wrap"}>
         <div className={"faq-grid"}>
           <div>
@@ -682,7 +702,7 @@ export default function Page() {
       <QuoteBand
         id="quote-end"
         formId="quote_home_end"
-        title="Your plumbing. Our family’s word."
+        title="Your plumbing. Let's get it handled."
         lede="Tell us what you need. We’ll help you work out the next step."
         heading="Send the details"
       />

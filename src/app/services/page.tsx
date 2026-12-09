@@ -66,7 +66,7 @@ export default function Page() {
         <div className={"wrap"}>
           <div>
             <div className={"eyebrow cyan"}>{"Let’s get it handled."}</div>
-            <h2>{"Your plumbing. Our family’s word."}</h2>
+            <h2>{"Your plumbing. Let's get it handled."}</h2>
             <p>
               {"Tell us what you need. We’ll help you work out the next step."}
             </p>

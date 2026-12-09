@@ -3755,7 +3755,7 @@
 
   .sf-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 0.9fr 1.1fr 1.3fr;
+    grid-template-columns: 1.3fr 0.9fr 0.75fr 0.8fr 1fr 1.15fr;
     gap: 44px;
     padding: 64px 0 52px;
   }
@@ -6342,5 +6342,53 @@ main > section.quote-band {
   .quote-call {
     width: 100%;
   }
+}
+
+.guide-prose {
+  max-width: 46rem;
+}
+.guide-prose h2 {
+  margin: 1.6rem 0 0.6rem;
+}
+.guide-prose p,
+.guide-prose li {
+  line-height: 1.6;
+}
+.guide-prose ol,
+.guide-prose ul,
+.resource-links,
+.blog-related-block ul,
+.review-list {
+  margin: 0.4rem 0 1rem 1.2rem;
+}
+.guide-byline {
+  font-weight: 700;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.95rem;
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid #d5e2ec;
+  vertical-align: top;
+}
+.data-table caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.cite-box {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  background: #f4f8fb;
+  border: 1px solid #d5e2ec;
+}
+.blog-related-block h2 {
+  font-size: 1.25rem;
 }
 

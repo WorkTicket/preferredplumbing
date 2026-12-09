@@ -61,7 +61,7 @@ export const faqs = [
   },
   {
     q: "View Service How quickly can you respond to a plumbing emergency?",
-    a: "We aim to arrive within the hour for urgent calls in the Spirit Lake area during business hours. Our trucks are stocked for most emergencies.",
+    a: "Call during business hours and we will tell you the soonest we can be there. Our trucks are stocked for most emergencies. We do not promise a fixed arrival time.",
     category: "Working with Preferred",
   },
   {

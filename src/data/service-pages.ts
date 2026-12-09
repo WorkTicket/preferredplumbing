@@ -386,7 +386,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "lead": "Emergency plumber for North Idaho — Sunday through Friday, 7am to 5pm. Call 208-290-3889 and we will tell you the soonest truck we can send.",
     "introHeading": "Emergency Plumbing Across North Idaho",
     "intro": [
-      "Burst pipe, sewage backup, or a water heater that just died: we respond during business hours to stop the damage and get things back online. We are not a 24/7 call center — you reach the same owner-operated crew that works Spirit Lake every week.",
+      "Burst pipe, sewage backup, or a water heater that just died: we respond during business hours to stop the damage and get things back online. You reach the same owner-operated crew that works Spirit Lake every week. For a freeze before it becomes a flood, read the [North Idaho frozen-pipe guide](/guides/frozen-pipes-north-idaho/).",
       "Trucks leave from Spirit Lake for [emergency plumbing in Rathdrum](/locations/rathdrum-id), Hayden, Post Falls, Coeur d'Alene, Athol, and Sandpoint (northern runs staged when called early). A [Rathdrum plumber](/locations/rathdrum-id) call is a short run, usually 20–30 minutes, during Sunday–Friday business hours. We show up stocked and ready to stabilize the failure.",
       "Emergency service is available Sunday through Friday, 7am to 5pm. We are closed on Saturday.",
       "A scheduled visit and a same-day emergency call are priced differently. [How much a plumber costs in Spirit Lake](/blog/plumber-cost-spirit-lake-idaho/) covers service-call, hourly, and project ranges for Spirit Lake and nearby Kootenai County. Those are planning numbers, and the estimate for your house comes after we see the job."
@@ -421,7 +421,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "faqs": [
       {
         "q": "How quickly can you respond to a plumbing emergency?",
-        "a": "We aim to arrive within the hour for urgent calls in the Spirit Lake area during business hours. Our trucks are stocked for most emergencies."
+        "a": "Call during business hours and we will tell you the soonest we can be there. Our trucks are stocked for most emergencies. We do not promise a fixed arrival time."
       },
       {
         "q": "What constitutes a plumbing emergency?",
@@ -441,7 +441,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       },
       {
         "q": "What are your emergency service hours?",
-        "a": "Sunday through Friday, 7am to 5pm. We are closed Saturday and we do not offer overnight 24/7 emergency service."
+        "a": "Sunday through Friday, 7am to 5pm. We are closed Saturday and we do not offer overnight service."
       },
       {
         "q": "Do after-hours rates apply during business-hour emergencies?",
@@ -599,7 +599,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       },
       {
         "q": "Can a heated driveway be installed in winter?",
-        "a": "Sometimes. Tubing goes in with a concrete pour or a paving job, and frozen ground or a closed paving schedule can push the work to a warmer window. We look at the site, the surface plan, and the heat source before saying whether this season is realistic. Call 208-290-3889, Sunday through Friday, 7am–5pm. We are closed Saturday, and this is not a 24/7 service."
+        "a": "Sometimes. Tubing goes in with a concrete pour or a paving job, and frozen ground or a closed paving schedule can push the work to a warmer window. We look at the site, the surface plan, and the heat source before saying whether this season is realistic. Call 208-290-3889, Sunday through Friday, 7am–5pm. We are closed Saturday, and we do not stay open overnight."
       },
       {
         "q": "Hydronic vs electric snow melt?",

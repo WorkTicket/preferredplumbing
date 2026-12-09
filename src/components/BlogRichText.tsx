@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 function withTrailingSlash(href: string): string {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
   if (href === "/" || href.includes("?") || href.includes("#")) return href;
+  if (/\.[a-z0-9]+$/i.test(href)) return href;
   return href.endsWith("/") ? href : `${href}/`;
 }
 

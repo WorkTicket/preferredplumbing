@@ -13,7 +13,7 @@ export const postFalls: TownContent = {
   "intro": [
     {
       "t": "p",
-      "html": "Need a plumber in Post Falls who answers the phone and shows up with a plan? Preferred Plumbing Solutions is a father-and-son, owner-operated plumbing company based in Spirit Lake. We serve Post Falls homeowners, builders and businesses for everyday repairs, water heater replacement, drain and sewer problems, heated driveways and complete new-construction plumbing. If you searched for a plumber near you in Post Falls, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
+      "html": "Need a plumber in Post Falls who answers the phone and shows up with a plan? Preferred Plumbing Solutions is an owner-operated plumbing company based in Spirit Lake. Hunter Norris is the owner. We serve Post Falls homeowners, builders and businesses for everyday repairs, water heater replacement, drain and sewer problems, heated driveways and complete new-construction plumbing. If you searched for a plumber near you in Post Falls, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -31,7 +31,7 @@ export const postFalls: TownContent = {
       "blocks": [
         {
           "t": "p",
-          "html": "An active leak, a burst pipe, a sewage backup, or no hot water in a cold snap counts as urgent in Post Falls. Those calls are handled during business hours from our Spirit Lake shop, Sunday through Friday, 7am–5pm. We are closed Saturday, and this is not a 24/7 service. Call early at <a href=\"tel:+12082903889\">208-290-3889</a> for the soonest slot. See <a href=\"/services/emergency/\">emergency plumbing</a> for what to shut off while you wait."
+          "html": "An active leak, a burst pipe, a sewage backup, or no hot water in a cold snap counts as urgent in Post Falls. Those calls are handled during business hours from our Spirit Lake shop, Sunday through Friday, 7am–5pm. We are closed Saturday, and we do not stay open overnight. Call early at <a href=\"tel:+12082903889\">208-290-3889</a> for the soonest slot. See <a href=\"/services/emergency/\">emergency plumbing</a> for what to shut off while you wait."
         }
       ]
     },
@@ -88,7 +88,7 @@ export const postFalls: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Hard aquifer water.</strong> Post Falls water comes from the Rathdrum Prairie Aquifer. The water is clean, but it's hard, usually around 7–10 grains per gallon. You see it as white crust on faucets and showerheads, spotty dishes, and tank water heaters that fill with sediment and start to rumble or leak years early. If there is already a puddle at the base, <a href=\"/blog/why-is-my-water-heater-leaking/\">why a water heater is leaking</a> walks through a fitting, the relief valve, condensation, and a tank that needs replacement. In houses with several bathrooms, a properly sized <a href=\"/services/water-softeners/\">water softener</a> protects the water heater, fixtures and appliances. Not every home is on City of Post Falls water. Some neighborhoods are served by smaller water districts, so check your utility's annual water quality report for your actual numbers. Or ask us to test hardness while we're on site."
+          "html": "<strong>Hard aquifer water.</strong> Post Falls water comes from the Rathdrum Prairie Aquifer. The water is clean, but it is often hard enough to scale heaters and fixtures. The <a href=\"/guides/hard-water-north-idaho/\">hard water guide</a> explains which towns have a published number and which do not. You see it as white crust on faucets and showerheads, spotty dishes, and tank water heaters that fill with sediment and start to rumble or leak years early. If there is already a puddle at the base, <a href=\"/blog/why-is-my-water-heater-leaking/\">why a water heater is leaking</a> walks through a fitting, the relief valve, condensation, and a tank that needs replacement. In houses with several bathrooms, a properly sized <a href=\"/services/water-softeners/\">water softener</a> protects the water heater, fixtures and appliances. Not every home is on City of Post Falls water. Some neighborhoods are served by smaller water districts, so check your utility's annual water quality report for your actual numbers. Or ask us to test hardness while we're on site."
         },
         {
           "t": "p",
@@ -203,7 +203,7 @@ export const postFalls: TownContent = {
           "t": "ul",
           "items": [
             {
-              "html": "<strong>Owner-operated.</strong> Ron and Hunter Norris run the company and stand behind the work.",
+              "html": "<strong>Owner-operated.</strong> Hunter Norris owns the company and stands behind the work.",
               "licenseSlot": false
             },
             {
@@ -230,10 +230,10 @@ export const postFalls: TownContent = {
   "faqs": [
     {
       "q": "Do you offer emergency plumbing in Post Falls?",
-      "a": "Yes. An active leak, a burst pipe, a sewage backup, or no hot water in a cold snap counts as urgent. Post Falls calls are handled during business hours from our Spirit Lake shop, Sunday–Friday, 7am–5pm. We are closed Saturday, and this is not a 24/7 service. Call early at 208-290-3889 for the soonest slot."
+      "a": "Yes. An active leak, a burst pipe, a sewage backup, or no hot water in a cold snap counts as urgent. Post Falls calls are handled during business hours from our Spirit Lake shop, Sunday–Friday, 7am–5pm. We are closed Saturday, and we do not stay open overnight. Call early at 208-290-3889 for the soonest slot."
     },
     {
-      "q": "Are you open on Saturdays or 24/7?",
+      "q": "Are you open on Saturdays?",
       "a": "No. Sunday–Friday, 7am–5pm; closed Saturday."
     },
     {
@@ -241,12 +241,12 @@ export const postFalls: TownContent = {
       "a": "No. Estimates are free. You hear the scope and price before any work starts, and then you decide."
     },
     {
-      "q": "Are you a 24-hour emergency plumber in Post Falls?",
+      "q": "Do you take emergency calls outside business hours in Post Falls?",
       "a": "No. We handle emergency calls Sunday through Friday, 7am–5pm, and we're closed Saturday. If a pipe bursts outside those hours, shut off your main water valve, turn off the water heater, and call us as soon as we open."
     },
     {
       "q": "Is Post Falls water hard enough to need a softener?",
-      "a": "Usually, yes. The Rathdrum Prairie Aquifer typically runs around 7–10 grains per gallon, which counts as hard. A softener protects water heaters, fixtures and appliances. Check your water utility's annual report, or we can test while we're on site."
+      "a": "Usually, yes. Hardness depends on which system serves the house. The hard water guide lists only published utility figures. A softener protects water heaters, fixtures and appliances. Check your water utility's annual report, or we can test while we're on site."
     },
     {
       "q": "Do you work with builders on new construction in Post Falls?",

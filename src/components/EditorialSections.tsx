@@ -21,11 +21,11 @@ export function FamilyStandard() {
               fetchPriority="low"
             />
             <div className="experience-mark">
-              <b>38+</b>
+              <b>LOCAL</b>
               <span>
-                COMBINED YEARS
+                SPIRIT LAKE
                 <br />
-                IN THE TRADE
+                OWNER-OPERATED
               </span>
             </div>
           </div>
@@ -38,8 +38,8 @@ export function FamilyStandard() {
             <span className="cyan">on the work.</span>
           </h2>
           <p className="family-intro">
-            Preferred Plumbing Solutions is locally owned, run by Ron and
-            Hunter Norris out of Spirit Lake. You get owners on the tools for
+            Preferred Plumbing Solutions is locally owned and owner-operated
+            out of Spirit Lake. Hunter Norris is the owner on the tools for
             new construction, radiant heat, remodels, and everyday repairs.
           </p>
           <div className="family-principles">
@@ -73,7 +73,7 @@ export function FamilyStandard() {
             <span>✓ Local to Spirit Lake</span>
           </div>
           <div className="family-footer">
-            <div className="signature">Ron &amp; Hunter Norris</div>
+            <div className="signature">Hunter Norris, owner</div>
             <a href="/contact/" className="btn dark">
               Talk with our team <Icon name="arrow" />
             </a>

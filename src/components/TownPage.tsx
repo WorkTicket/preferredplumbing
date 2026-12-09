@@ -5,6 +5,7 @@ import type { Block } from "@/content/towns/types";
 import { site } from "@/data/site";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
+import { CustomerReviews, LocalResources } from "./Authority";
 import { QuoteForm } from "./QuoteForm";
 
 const ALSO_SERVING = [
@@ -225,6 +226,8 @@ export function TownPage({ town }: { town: TownContent }) {
         );
       })}
 
+      <LocalResources />
+      <CustomerReviews place={town.name} />
       <section className="section wrap" id="faq">
         <div className="faq-grid">
           <div>

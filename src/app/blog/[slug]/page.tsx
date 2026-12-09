@@ -13,9 +13,11 @@ import {
   getReadTimeMinutes,
   getRelatedPosts,
 } from "@/data/blog";
+import { relatedLinksBySlug } from "@/data/blog/related-links";
 import { site } from "@/data/site";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
+import { articleAuthorNode, ORGANIZATION_ID } from "@/lib/schema";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -84,7 +86,10 @@ export default async function BlogPostPage({
   const related = getRelatedPosts(slug, 3);
   const minutes = getReadTimeMinutes(post.content);
   const url = `${site.url}/blog/${slug}/`;
-  const organizationId = `${site.url}/#organization`;
+  const organizationId = ORGANIZATION_ID;
+  const links = post.relatedLinks ?? relatedLinksBySlug[slug] ?? [];
+  const areaLinks = links.filter((link) => link.group === "area");
+  const guideLinks = links.filter((link) => link.group === "guide");
   const serviceHref = post.relatedService
     ? `${post.relatedService.href.replace(/\/+$/, "")}/`
     : null;
@@ -103,17 +108,12 @@ export default async function BlogPostPage({
             description: post.excerpt,
             image: new URL(post.coverImage, site.url).toString(),
             datePublished: post.date,
-            dateModified: post.date,
+            dateModified: post.updated ?? post.date,
             wordCount: getContentWordCount(post.content),
             timeRequired: `PT${minutes}M`,
             mainEntityOfPage: url,
-            author: {
-              "@type": "Organization",
-              "@id": organizationId,
-              name: site.name,
-            },
+            author: articleAuthorNode(),
             publisher: {
-              "@type": "Organization",
               "@id": organizationId,
               name: site.name,
               logo: {
@@ -183,17 +183,14 @@ export default async function BlogPostPage({
               <h1>{post.title}</h1>
               <p className="blog-post-deck">{post.excerpt}</p>
               <div className="blog-byline">
-                <img
-                  src="/assets/preferred-logo-truck-520.webp"
-                  alt=""
-                  width={72}
-                  height={26}
-                  loading="lazy"
-                  decoding="async"
-                />
                 <div>
-                  <strong>{site.name}</strong>
-                  <small>Spirit Lake, Idaho · Owner-operated</small>
+                  <strong>
+                    By <a href="/about/">Hunter Norris</a>
+                  </strong>
+                  <small>
+                    {formatDate(post.date)} · Last reviewed{" "}
+                    {formatDate(post.updated ?? post.date)}
+                  </small>
                 </div>
               </div>
             </div>
@@ -240,6 +237,31 @@ export default async function BlogPostPage({
               );
             })}
 
+            {areaLinks.length > 0 && (
+              <nav className="blog-related-block" aria-label="Serving your area">
+                <h2>Serving your area</h2>
+                <ul>
+                  {areaLinks.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {guideLinks.length > 0 && (
+              <nav className="blog-related-block" aria-label="Related guides">
+                <h2>Related guides</h2>
+                <ul>
+                  {guideLinks.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+
             {(serviceHref || areaHref) && (
               <div className="blog-inline-links">
                 {serviceHref && post.relatedService && (
@@ -275,7 +297,7 @@ export default async function BlogPostPage({
                   <Icon name="shield" /> Licensed &amp; insured
                 </li>
                 <li>
-                  <Icon name="users" /> Family-owned crew
+                  <Icon name="users" /> Owner-operated
                 </li>
                 <li>
                   <Icon name="pin" /> North Idaho &amp; nearby WA
@@ -357,7 +379,7 @@ export default async function BlogPostPage({
             <div className="sectionhead">
               <div>
                 <div className="eyebrow">Keep reading</div>
-                <h2>Related guides.</h2>
+                <h2>More from the blog.</h2>
               </div>
               <a href="/blog/" className="btn dark">
                 All guides <Icon name="arrow" />

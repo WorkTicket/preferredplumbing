@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbList } from "@/lib/schema";
 
 const projectResources = [
   {
@@ -70,6 +72,12 @@ export const metadata: Metadata = seoMetadata(
 export default function Page() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Learn", path: "/learn/" },
+        ])}
+      />
       <section className={"pagehero"}>
         <div className={"wrap"}>
           <div className={"bread"}>
@@ -111,6 +119,26 @@ export default function Page() {
         </div>
       </section>
       <section className={"section wrap"}>
+        <div className="eyebrow">Guides</div>
+        <h2>Start with these two.</h2>
+        <div className={"grid3"}>
+          <a className={"article-card"} href={"/guides/frozen-pipes-north-idaho/"}>
+            <div>
+              <h3>{"Frozen pipes and winterizing"}</h3>
+              <p>
+                {"Crawlspaces, cabins, well houses, and what to do if a line bursts."}
+              </p>
+            </div>
+          </a>
+          <a className={"article-card"} href={"/guides/hard-water-north-idaho/"}>
+            <div>
+              <h3>{"Hard water by town"}</h3>
+              <p>
+                {"Utility-report hardness figures, and what they do to a water heater."}
+              </p>
+            </div>
+          </a>
+        </div>
         <div className={"grid3"}>
           <a className={"article-card"} href={"/services/"}>
             <div>
@@ -204,7 +232,7 @@ export default function Page() {
         <div className={"wrap"}>
           <div>
             <div className={"eyebrow cyan"}>{"Let’s get it handled."}</div>
-            <h2>{"Your plumbing. Our family’s word."}</h2>
+            <h2>{"Your plumbing. Let's get it handled."}</h2>
             <p>
               {"Tell us what you need. We’ll help you work out the next step."}
             </p>

@@ -3,7 +3,14 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
+import { sameAs as profileLinks } from "@/data/profiles";
 import { serviceAreaTowns, site } from "@/data/site";
+import {
+  hunterPersonNode,
+  HUNTER_ID,
+  ORGANIZATION_ID,
+  ronPersonNode,
+} from "@/lib/schema";
 import { services } from "@/data/services";
 import { Barlow_Condensed } from "next/font/google";
 import "./globals.css";
@@ -86,10 +93,11 @@ export const metadata: Metadata = {
 };
 
 const businessId = `${site.url}/#business`;
-const organizationId = `${site.url}/#organization`;
+const organizationId = ORGANIZATION_ID;
 const websiteId = `${site.url}/#website`;
 const logoUrl = `${site.url}/assets/preferred-logo-truck.webp`;
-const sameAs = [site.facebook, site.tiktok, site.googleReview];
+const sameAs = profileLinks;
+const ron = ronPersonNode();
 const areaServed = [
   {
     "@type": "AdministrativeArea",
@@ -104,6 +112,14 @@ const areaServed = [
       name: town.state,
     },
   })),
+  {
+    "@type": "City",
+    name: "Bayview",
+    containedInPlace: {
+      "@type": "AdministrativeArea",
+      name: "Idaho",
+    },
+  },
 ];
 const openingHoursSpecification = [
   {
@@ -179,10 +195,15 @@ const localBusinessSchema = {
       },
     },
     {
-      "@type": "Organization",
+      "@type": ["Plumber", "LocalBusiness", "Organization"],
       "@id": organizationId,
       name: site.name,
-      alternateName: "Preferred Plumbing Solutions of Spirit Lake, Idaho",
+      alternateName: [
+        "Preferred Plumbing",
+        "Preferred Plumbing Solutions of Spirit Lake, Idaho",
+        "Call Preferred Plumbing",
+        "Preferred Plumbing Spirit Lake",
+      ],
       url: site.url,
       logo: {
         "@type": "ImageObject",
@@ -192,8 +213,13 @@ const localBusinessSchema = {
       telephone: `+1-${site.phone}`,
       address: postalAddress,
       areaServed,
+      openingHoursSpecification,
       sameAs,
+      founder: { "@id": HUNTER_ID },
+      employee: [{ "@id": HUNTER_ID }, ...(ron ? [{ "@id": ron["@id"] }] : [])],
     },
+    hunterPersonNode(),
+    ...(ron ? [ron] : []),
     {
       "@type": "WebSite",
       "@id": websiteId,
