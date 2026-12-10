@@ -7,7 +7,8 @@ import { CustomerReviews } from "@/components/Authority";
 import { QuoteBand } from "@/components/QuoteBand";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
 import { getBlogPost, toBlogSummary } from "@/data/blog";
-import { credentialBadge, facts } from "@/data/facts";
+import { credentialBadge, facts, textHref } from "@/data/facts";
+import { site } from "@/data/site";
 import { locations } from "@/data/locations";
 import { contactHref } from "@/lib/contact";
 
@@ -38,6 +39,7 @@ function showColdSnapStrip(date = new Date()): boolean {
 }
 
 export default function Page() {
+  const sms = textHref();
   const latestPosts = indexedArticleSlugs.flatMap((slug) => {
     const post = getBlogPost(slug);
     return post ? [toBlogSummary(post)] : [];
@@ -79,17 +81,23 @@ export default function Page() {
                 "Preferred Plumbing Solutions of Spirit Lake, Idaho handles plumbing repairs, water heaters, drains, radiant heat, remodels, and new construction across Kootenai County."
               }
             </p>
-            <div className={"actions"}>
-              <a className={"btn"} href={"#quote-end"}>
+            <div className="actions hero-actions">
+              <a className="btn" href="#quote-end">
                 {"Get my free quote "}
                 <span>{"↗"}</span>
               </a>
-              <a
-                href={"tel:2082903889"}
-                style={{ fontWeight: "700", fontSize: "14px" }}
-              >
-                {"208-290-3889"}
-              </a>
+              <div className="hero-secondary">
+                <a className="hero-outline" href="tel:+12082903889">
+                  <Icon name="phone" />
+                  <span>{site.phone}</span>
+                </a>
+                {sms ? (
+                  <a className="hero-outline" href={sms}>
+                    <Icon name="message" />
+                    <span>Text us</span>
+                  </a>
+                ) : null}
+              </div>
             </div>
             <div className={"pillrow"}>
               <span>

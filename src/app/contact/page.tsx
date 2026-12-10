@@ -42,22 +42,23 @@ export default function Page() {
                   "A new project, an urgent repair, or a quick question. We’re ready to hear what you need."
                 }
               </p>
-              <div className={"actions"}>
-                <a className={"btn"} href={"#estimate"}>
+              <div className="actions hero-actions">
+                <a className="btn" href="#estimate">
                   {"Get a free estimate "}
                   <Icon name="arrow" />
                 </a>
-                <a
-                  href={"tel:2082903889"}
-                  style={{ fontWeight: "800", fontSize: "14px" }}
-                >
-                  {"208-290-3889"}
-                </a>
-                {sms ? (
-                  <a href={sms} style={{ fontWeight: "700", fontSize: "14px" }}>
-                    {"Text us"}
+                <div className="hero-secondary">
+                  <a className="hero-outline" href="tel:+12082903889">
+                    <Icon name="phone" />
+                    <span>{site.phone}</span>
                   </a>
-                ) : null}
+                  {sms ? (
+                    <a className="hero-outline" href={sms}>
+                      <Icon name="message" />
+                      <span>Text us</span>
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </div>
             <img

@@ -3,25 +3,24 @@
 import { useEffect, useState } from "react";
 import { textHref } from "@/data/facts";
 import { site } from "@/data/site";
-import { businessStatus } from "@/lib/hours";
 import { Icon } from "./Icon";
 
+/** E.164 call link. SMS lives in textHref() and stays sms:+12082903889. */
+const CALL_HREF = "tel:+12082903889";
+
 /**
- * Mobile-only sticky bar. Open/closed is filled in after mount so the
- * static HTML does not claim a stale status.
+ * Mobile-only sticky bar. Three equal actions. Hours stay in the header
+ * and footer so this row never wraps a phone number or an open/closed line.
  */
 export function StickyMobileBar({ quoteHref }: { quoteHref?: string }) {
-  const [status, setStatus] = useState<{ open: boolean; text: string } | null>(null);
   const [localHref, setLocalHref] = useState<string | null>(null);
 
   useEffect(() => {
-    const tick = () => setStatus(businessStatus());
-    tick();
     const local =
-      document.getElementById("quote") ?? document.getElementById("quote-end");
+      document.getElementById("quote") ??
+      document.getElementById("quote-end") ??
+      document.getElementById("estimate");
     setLocalHref(local ? `#${local.id}` : null);
-    const timer = window.setInterval(tick, 60_000);
-    return () => window.clearInterval(timer);
   }, []);
 
   const href = quoteHref ?? localHref ?? "/contact/#estimate";
@@ -34,27 +33,31 @@ export function StickyMobileBar({ quoteHref }: { quoteHref?: string }) {
       data-text={sms ? "true" : undefined}
       data-ga-location="sticky_bar"
       role="region"
-      aria-label={sms ? "Call, text, or request a quote" : "Call or request a quote"}
+      aria-label={
+        sms ? "Call, text, or request a quote" : "Call or request a quote"
+      }
     >
-      <a className="bar-call" href={site.phoneHref} aria-label={`Call ${site.name} at ${site.phone}`}>
-        <span className="bar-label">
-          <Icon name="phone" />
-          <span>
-            Call
-            <strong>{site.phone}</strong>
-          </span>
-        </span>
-        <span className="bar-status" data-open={status?.open ? "true" : "false"}>
-          {status ? status.text : "Sun–Fri 7am–5pm"}
-        </span>
+      <a
+        className="bar-call"
+        href={CALL_HREF}
+        aria-label={`Call ${site.name} at ${site.phone}`}
+      >
+        <Icon name="phone" />
+        <span>Call</span>
       </a>
       {sms ? (
-        <a className="bar-text" href={sms} aria-label={`Text ${site.name} at ${site.phone}`}>
-          <Icon name="chat" /> Text us
+        <a
+          className="bar-text"
+          href={sms}
+          aria-label={`Text ${site.name} at ${site.phone}`}
+        >
+          <Icon name="message" />
+          <span>Text</span>
         </a>
       ) : null}
-      <a href={href}>
-        <Icon name="chat" /> Free quote
+      <a className="bar-quote" href={href} aria-label="Get a free quote">
+        <Icon name="clipboard" />
+        <span>Get quote</span>
       </a>
     </div>
   );
