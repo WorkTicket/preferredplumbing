@@ -6,6 +6,7 @@ import { Analytics } from "@/components/Analytics";
 import { sameAs as profileLinks } from "@/data/profiles";
 import { serviceAreaTowns, site } from "@/data/site";
 import {
+  foundingDateValue,
   hunterPersonNode,
   HUNTER_ID,
   ORGANIZATION_ID,
@@ -98,6 +99,8 @@ const websiteId = `${site.url}/#website`;
 const logoUrl = `${site.url}/assets/preferred-logo-truck.webp`;
 const sameAs = profileLinks;
 const ron = ronPersonNode();
+const foundingDate = foundingDateValue();
+const founding = foundingDate ? { foundingDate } : {};
 const areaServed = [
   {
     "@type": "AdministrativeArea",
@@ -163,6 +166,7 @@ const localBusinessSchema = {
       image: `${site.url}/og-image.webp`,
       telephone: `+1-${site.phone}`,
       priceRange: "$$",
+      ...founding,
       address: postalAddress,
       geo: {
         "@type": "GeoCoordinates",
@@ -211,6 +215,7 @@ const localBusinessSchema = {
       },
       image: `${site.url}/og-image.webp`,
       telephone: `+1-${site.phone}`,
+      ...founding,
       address: postalAddress,
       areaServed,
       openingHoursSpecification,

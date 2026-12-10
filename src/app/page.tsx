@@ -7,6 +7,7 @@ import { CustomerReviews } from "@/components/Authority";
 import { QuoteBand } from "@/components/QuoteBand";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
 import { getBlogPost, toBlogSummary } from "@/data/blog";
+import { credentialBadge, facts } from "@/data/facts";
 import { locations } from "@/data/locations";
 import { contactHref } from "@/lib/contact";
 
@@ -93,11 +94,13 @@ export default function Page() {
             <div className={"pillrow"}>
               <span>
                 <Icon name="shield" />
-                {" Licensed & insured"}
+                {` ${credentialBadge()}`}
               </span>
               <span>
                 <Icon name="users" />
-                {" Owner-operated"}
+                {facts.ownersRelationship
+                  ? " Father and son"
+                  : " Owner-operated"}
               </span>
               <span>
                 <Icon name="chat" />
@@ -126,22 +129,50 @@ export default function Page() {
         </aside>
       ) : null}
       <div className={"wrap trust"}>
-        <div>
-          <strong>{"LOCALLY OWNED"}</strong>
-          <span>{"Spirit Lake shop"}</span>
-        </div>
-        <div>
-          <strong>{"OWNER-OPERATED"}</strong>
-          <span>{"Real people. Direct answers."}</span>
-        </div>
-        <div>
-          <strong>{"BUILT FOR IDAHO"}</strong>
-          <span>{"Heating & plumbing expertise"}</span>
-        </div>
-        <div>
-          <strong>{"FREE ESTIMATES"}</strong>
-          <span>{"Let's talk about your project"}</span>
-        </div>
+        {facts.yearsInTrade != null ? (
+          <div>
+            <strong>{`${facts.yearsInTrade}+ YEARS`}</strong>
+            <span>{"of plumbing experience"}</span>
+          </div>
+        ) : (
+          <div>
+            <strong>{"LOCALLY OWNED"}</strong>
+            <span>{"Spirit Lake shop"}</span>
+          </div>
+        )}
+        {facts.foundedYear ? (
+          <div>
+            <strong>{`SINCE ${facts.foundedYear}`}</strong>
+            <span>{"In business"}</span>
+          </div>
+        ) : (
+          <div>
+            <strong>{"OWNER-OPERATED"}</strong>
+            <span>{"Real people. Direct answers."}</span>
+          </div>
+        )}
+        {facts.ownersRelationship ? (
+          <div>
+            <strong>{"FATHER & SON"}</strong>
+            <span>{"Ron and Hunter Norris"}</span>
+          </div>
+        ) : (
+          <div>
+            <strong>{"BUILT FOR IDAHO"}</strong>
+            <span>{"Heating & plumbing expertise"}</span>
+          </div>
+        )}
+        {facts.bonded ? (
+          <div>
+            <strong>{"LICENSED"}</strong>
+            <span>{"Insured and bonded"}</span>
+          </div>
+        ) : (
+          <div>
+            <strong>{"FREE ESTIMATES"}</strong>
+            <span>{"Let's talk about your project"}</span>
+          </div>
+        )}
       </div>
       {"\n"}
       <section id={"services"} className={"intro wrap"}>
@@ -372,9 +403,11 @@ export default function Page() {
               </span>
             </h2>
             <p>
-              {
-                "Preferred Plumbing Solutions is locally owned and owner-operated out of Spirit Lake. Hunter Norris is the owner. You get the owner on the tools for new construction, radiant heat, remodels, and everyday repairs."
-              }
+              {facts.ownersRelationship &&
+              facts.foundedYear &&
+              facts.yearsInTrade != null
+                ? `Preferred Plumbing Solutions is a father-and-son shop in Spirit Lake, in business since ${facts.foundedYear}. Ron Norris has ${facts.yearsInTrade}+ years of plumbing experience. Hunter Norris, his son, is a licensed plumber and the owner on the tools for new construction, radiant heat, remodels, and everyday repairs.`
+                : "Preferred Plumbing Solutions is locally owned and owner-operated out of Spirit Lake. Hunter Norris is the owner. You get the owner on the tools for new construction, radiant heat, remodels, and everyday repairs."}
             </p>
             <p>
               {
@@ -382,13 +415,23 @@ export default function Page() {
               }
             </p>
             <div className={"values"}>
-              <div>{"✓ Owner-operated"}</div>
-              <div>{"✓ Licensed & insured"}</div>
-              <div>{"✓ Local to Spirit Lake"}</div>
+              <div>
+                {facts.ownersRelationship ? "✓ Father and son" : "✓ Owner-operated"}
+              </div>
+              <div>{`✓ ${credentialBadge()}`}</div>
+              <div>
+                {facts.foundedYear
+                  ? `✓ In business since ${facts.foundedYear}`
+                  : "✓ Local to Spirit Lake"}
+              </div>
               <div>{"✓ Free estimates"}</div>
             </div>
             <div className={"home-family-footer"}>
-              <div className={"signature"}>{"Hunter Norris, owner"}</div>
+              <div className={"signature"}>
+                {facts.ownersRelationship
+                  ? "Ron & Hunter Norris"
+                  : "Hunter Norris, owner"}
+              </div>
               <div className={"home-family-actions"}>
                 <a className={"btn dark"} href={"tel:2082903889"}>
                   {"Talk with our team"}

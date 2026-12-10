@@ -1,4 +1,5 @@
 import { locations } from "@/data/locations";
+import { credentialBadge } from "@/data/facts";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { Icon } from "./Icon";
@@ -27,7 +28,7 @@ const faqs = [
 
 const trust = [
   ["users", "Owner-operated", "Talk directly with the owner"],
-  ["shield", "Licensed & insured", "Work that meets code"],
+  ["shield", credentialBadge(), "Work that meets code"],
   ["check", "Free estimates", "Scope explained before work starts"],
   ["clock", "Sun–Fri, 7am–5pm", "Closed Saturday"],
 ] as const;

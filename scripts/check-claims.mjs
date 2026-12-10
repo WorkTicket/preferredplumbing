@@ -16,15 +16,45 @@ function isNull(field) {
   return new RegExp(`${field}:\\s*null`).test(factsSource);
 }
 
+function readFact(field) {
+  const match = factsSource.match(
+    new RegExp(`${field}:\\s*(null|true|false|"[^"]*"|\\d+)`),
+  );
+  if (!match) return undefined;
+  const raw = match[1];
+  if (raw === "null") return null;
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  if (raw.startsWith('"')) return raw.slice(1, -1);
+  return Number(raw);
+}
+
+const yearsInTrade = readFact("yearsInTrade");
+const foundedYear = readFact("foundedYear");
+const ownersRelationship = readFact("ownersRelationship");
+const bonded = readFact("bonded");
+
+/** Company age must never be stated as 38 years. Ron's experience phrase is allowed. */
+const alwaysFail = [
+  { pattern: /24\/7/i },
+  { pattern: /24[\s-]?hours?/i },
+  { pattern: /combined years/i },
+  {
+    pattern:
+      /38\+\s*years?\s+in\s+business|38\s+years?\s+in\s+business|years in business.{0,40}(?:38\+|38\s+years)/i,
+  },
+  { pattern: /in business for 38\+?\s*years?/i },
+  { pattern: /38\+?\s*-?\s*years?\s*-?\s*old/i },
+];
+
 const rules = [
-  { pattern: /24\/7/i, when: () => true },
-  { pattern: /24[\s-]?hours?/i, when: () => true },
+  ...alwaysFail.map((rule) => ({ ...rule, when: () => true })),
   {
     pattern: /father-and-son|father-son|father and son/i,
     when: () => isNull("ownersRelationship"),
   },
   {
-    pattern: /38\+|38 years|combined years|years in business/i,
+    pattern: /38\+|38 years/i,
     when: () => isNull("yearsInTrade"),
   },
   { pattern: /500\+/i, when: () => isNull("jobsCompleted") },
@@ -34,6 +64,23 @@ const rules = [
   },
   { pattern: /license\s*#\s*[A-Za-z0-9]/i, when: () => isNull("licenseNumber") },
 ];
+
+function experienceWordingErrors(html, relative) {
+  if (yearsInTrade == null) return [];
+  const found = [];
+  const re = /38\+\s*years?|38\s+years/gi;
+  for (const match of html.matchAll(re)) {
+    const start = Math.max(0, match.index - 40);
+    const end = Math.min(html.length, match.index + match[0].length + 140);
+    const window = html.slice(start, end).replace(/<[^>]+>/g, " ");
+    if (!/plumbing experience/i.test(window)) {
+      found.push(
+        `${relative}: 38+ years must read as plumbing experience, not company age`,
+      );
+    }
+  }
+  return found;
+}
 
 async function walk(directory) {
   const result = [];
@@ -88,6 +135,19 @@ function walkNode(node, file) {
   for (const value of Object.values(node)) walkNode(value, file);
 }
 
+let sawExperience = false;
+let sawFounding = false;
+let sawFamily = false;
+let sawBonded = false;
+const experiencePhrase =
+  typeof yearsInTrade === "number"
+    ? new RegExp(`${yearsInTrade}\\+\\s*years of plumbing experience`, "i")
+    : null;
+const foundingPattern =
+  typeof foundedYear === "number"
+    ? new RegExp(`"foundingDate":\\s*"${foundedYear}"`)
+    : null;
+
 for (const file of files) {
   const html = await readFile(file, "utf8");
   const relative = path.relative(out, file);
@@ -95,6 +155,13 @@ for (const file of files) {
     if (rule.pattern.test(html)) {
       errors.push(`${relative}: matched ${rule.pattern}`);
     }
+  }
+  errors.push(...experienceWordingErrors(html, relative));
+  if (experiencePhrase?.test(html)) sawExperience = true;
+  if (foundingPattern?.test(html)) sawFounding = true;
+  if (/father-and-son|father-son|father and son/i.test(html)) sawFamily = true;
+  if (/licensed, insured, and bonded|licensed, insured & bonded|insured and bonded/i.test(html)) {
+    sawBonded = true;
   }
   for (const match of html.matchAll(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
@@ -164,6 +231,27 @@ for (const route of [
 }
 if (sitemap.includes("/downloads/")) {
   errors.push("sitemap includes a download");
+}
+
+if (experiencePhrase && !sawExperience) {
+  errors.push(
+    `missing confirmed wording: ${yearsInTrade}+ years of plumbing experience`,
+  );
+}
+if (foundingPattern && !sawFounding) {
+  errors.push(`missing foundingDate ${foundedYear} in JSON-LD`);
+}
+if (
+  typeof ownersRelationship === "string" &&
+  /father/i.test(ownersRelationship) &&
+  !sawFamily
+) {
+  errors.push(
+    "ownersRelationship is set but father-and-son wording is not in the export",
+  );
+}
+if (bonded === true && !sawBonded) {
+  errors.push("bonded is true but licensed, insured, and bonded is not in the export");
 }
 
 if (errors.length) {

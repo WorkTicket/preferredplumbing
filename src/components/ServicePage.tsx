@@ -6,6 +6,7 @@ import { projectPhotos, type ProjectPhoto } from "@/data/gallery";
 import { locations } from "@/data/locations";
 import { emergencyChecklist, serviceCoverage } from "@/data/service-coverage";
 import { getPostsForService } from "@/data/blog";
+import { credentialBadge } from "@/data/facts";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
@@ -202,7 +203,7 @@ export function ServicePage({ slug }: { slug: string }) {
             </a>
             <ul>
               <li>
-                <Icon name="shield" /> Licensed & insured
+                <Icon name="shield" /> {credentialBadge()}
               </li>
               <li>
                 <Icon name="users" /> Owner-operated

@@ -149,13 +149,26 @@ export function CredentialsBlock() {
 }
 
 export function RonBlock() {
-  if (!facts.ron.role) return null;
-  return (
-    <p>
-      Ron Norris, {facts.ron.role}, works with Hunter Norris at the same shop.
-      {facts.ownersRelationship
-        ? ` They are ${facts.ownersRelationship}.`
-        : ""}
-    </p>
-  );
+  if (!facts.ron.role && !facts.ownersRelationship && facts.yearsInTrade == null) {
+    return null;
+  }
+  const sentences: string[] = [];
+  if (facts.ownersRelationship) {
+    sentences.push(`Ron and Hunter Norris are ${facts.ownersRelationship}.`);
+  } else if (facts.ron.role) {
+    sentences.push(
+      `Ron Norris, ${facts.ron.role}, works with Hunter Norris at the same shop.`,
+    );
+  }
+  if (facts.yearsInTrade != null) {
+    sentences.push(`Ron has ${facts.yearsInTrade}+ years of plumbing experience.`);
+  }
+  if (facts.ownersRelationship) {
+    sentences.push("Hunter, his son, is a licensed plumber.");
+  }
+  if (facts.foundedYear) {
+    sentences.push(`The company has been in business since ${facts.foundedYear}.`);
+  }
+  if (!sentences.length) return null;
+  return <p>{sentences.join(" ")}</p>;
 }

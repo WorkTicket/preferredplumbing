@@ -10,7 +10,7 @@ import {
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteBand } from "@/components/QuoteBand";
-import { facts } from "@/data/facts";
+import { credentialLabel, facts } from "@/data/facts";
 import { site } from "@/data/site";
 import {
   breadcrumbList,
@@ -83,13 +83,13 @@ export default function Page() {
                 />
               ) : null}
               <p>
-                <strong>Hunter Norris</strong>, owner.
+                <strong>Hunter Norris</strong>, owner and licensed plumber.
               </p>
               <RonBlock />
-              {facts.yearsInTrade ? (
-                <p>{facts.yearsInTrade} years in the trade.</p>
-              ) : null}
             </>
+          ) : null}
+          {section.id === "how" && facts.bonded ? (
+            <p>The company is {credentialLabel().toLowerCase()}.</p>
           ) : null}
           {section.paragraphs.map((paragraph) => (
             <BlogRichText key={paragraph} text={paragraph} />

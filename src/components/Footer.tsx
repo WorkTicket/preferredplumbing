@@ -2,6 +2,7 @@ import { Icon } from "./Icon";
 import { services } from "@/data/services";
 import { publishedLocations } from "@/data/locations";
 import { reviewsIndexable } from "@/data/reviews";
+import { credentialBadge } from "@/data/facts";
 import { site } from "@/data/site";
 import { SafeEmail } from "./SafeEmail";
 import { StickyMobileBar } from "./StickyMobileBar";
@@ -170,7 +171,7 @@ export function Footer() {
               © 2026 Preferred Plumbing Solutions. All rights reserved.
             </span>
             <span className="sf-badges">
-              <Icon name="shield" /> Licensed &amp; insured · Free estimates
+              <Icon name="shield" /> {credentialBadge()} · Free estimates
             </span>
             <span className="sf-legal">
               <a href="/privacy-policy/">Privacy</a>
