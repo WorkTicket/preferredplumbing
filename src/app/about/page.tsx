@@ -4,9 +4,11 @@ import { FamilyStandard } from "@/components/EditorialSections";
 import { ProfileLinks, RonBlock } from "@/components/Authority";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { QuoteBand } from "@/components/QuoteBand";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
-import { credentialLabel, facts, textHref } from "@/data/facts";
+import { aboutHero } from "@/data/hero-photos";
+import { credentialLabel, facts } from "@/data/facts";
 import { site } from "@/data/site";
 import { breadcrumbList, HUNTER_ID, hunterPersonNode } from "@/lib/schema";
 import { withSocialMetadata } from "@/lib/metadata";
@@ -25,7 +27,6 @@ export const metadata: Metadata = seoMetadata(
 export default function Page() {
   const url = `${site.url}/about/`;
   const h1 = seoH1("/about/") ?? "About Preferred Plumbing in Spirit Lake";
-  const sms = textHref();
   const how = [
     {
       icon: "users" as const,
@@ -65,53 +66,29 @@ export default function Page() {
           },
         ]}
       />
-      <section className="pagehero">
-        <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <span>About</span>
-          </div>
-          <div className="hero-grid">
-            <div>
-              <div className="eyebrow">About Preferred</div>
-              <h1 className="seo-h1">{h1}</h1>
-              <p>
-                Locally owned plumbing, radiant heat, and repairs from Spirit
-                Lake. Free estimates. Sunday through Friday, 7am to 5pm.
-                {facts.ownersRelationship && facts.foundedYear
-                  ? ` Father-and-son shop, in business since ${facts.foundedYear}.`
-                  : ""}
-              </p>
-              <div className="actions hero-actions">
-                <a className="btn" href="#quote-end">
-                  Get a free estimate <Icon name="arrow" />
-                </a>
-                <div className="hero-secondary">
-                  <a className="hero-outline" href="tel:+12082903889">
-                    <Icon name="phone" />
-                    <span>{site.phone}</span>
-                  </a>
-                  {sms ? (
-                    <a className="hero-outline" href={sms}>
-                      <Icon name="message" />
-                      <span>Text us</span>
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-            <img
-              className="cutout"
-              src="/Preferred-Plumbing-Hero-Images/about.webp"
-              alt="Preferred Plumbing Solutions family plumbing team"
-              fetchPriority="high"
-              width={1536}
-              height={1024}
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { label: "About" }]}
+        eyebrow="About Preferred"
+        title={h1}
+        background={aboutHero}
+        lede={
+          <p>
+            Locally owned plumbing, radiant heat, and repairs from Spirit Lake.
+            Free estimates. Sunday through Friday, 7am to 5pm.
+            {facts.ownersRelationship && facts.foundedYear
+              ? ` Father-and-son shop, in business since ${facts.foundedYear}.`
+              : ""}
+          </p>
+        }
+        primary={{
+          href: "#quote-end",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
 
       <FamilyStandard />
 

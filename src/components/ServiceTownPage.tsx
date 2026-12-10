@@ -1,9 +1,10 @@
-import { Fragment } from "react";
 import type { ServiceTownContent } from "@/content/service-towns/types";
+import { serviceHeroPhoto } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogRichText } from "./BlogRichText";
 import { Icon } from "./Icon";
+import { PageHero } from "./PageHero";
 import { JsonLd } from "./JsonLd";
 import { QuoteForm } from "./QuoteForm";
 
@@ -17,7 +18,6 @@ export function ServiceTownPage({
   const url = `${site.url}${content.path}`;
   const h1 =
     seoH1(content.path) || content.breadcrumb.at(-1)?.name || content.city;
-  const portrait = content.heroImage.includes("water-heaters");
   const quoteIssue = content.serviceType.toLowerCase().includes("water heater")
     ? "water-heater"
     : "new-construction";
@@ -68,52 +68,32 @@ export function ServiceTownPage({
         ]}
       />
 
-      <section className="pagehero location-hero">
-        <div className="wrap">
-          <div className="bread">
-            {content.breadcrumb.map((crumb, index) => {
-              const last = index === content.breadcrumb.length - 1;
-              return (
-                <Fragment key={`${crumb.name}-${index}`}>
-                  {index > 0 ? <Icon name="arrow" /> : null}
-                  {last || !crumb.href ? (
-                    <span>{crumb.name}</span>
-                  ) : (
-                    <a href={crumb.href}>{crumb.name}</a>
-                  )}
-                </Fragment>
-              );
-            })}
+      <PageHero
+        crumbs={content.breadcrumb.map((crumb) => ({
+          href: crumb.href,
+          label: crumb.name,
+        }))}
+        eyebrow={content.eyebrow}
+        title={h1}
+        background={serviceHeroPhoto(
+          quoteIssue === "water-heater" ? "water-heaters" : "new-construction",
+        )}
+        lede={
+          <div className="town-intro">
+            {content.intro.map((paragraph) => (
+              <BlogRichText key={paragraph} text={paragraph} />
+            ))}
           </div>
-          <div className="hero-grid">
-            <div>
-              <div className="eyebrow">{content.eyebrow}</div>
-              <h1 className="seo-h1">{h1}</h1>
-              <div className="town-intro">
-                {content.intro.map((paragraph) => (
-                  <BlogRichText key={paragraph} text={paragraph} />
-                ))}
-              </div>
-              <div className="actions">
-                <a className="btn" href={site.phoneHref}>
-                  Call {site.phone} <Icon name="phone" />
-                </a>
-                <a className="btn dark" href="#quote">
-                  Get a free estimate <Icon name="arrow" />
-                </a>
-              </div>
-            </div>
-            <img
-              className="cutout"
-              src={content.heroImage}
-              alt={`${content.serviceType} in ${content.city}, ${content.region}`}
-              fetchPriority="high"
-              width={portrait ? 1024 : 1536}
-              height={portrait ? 1536 : 1024}
-            />
-          </div>
-        </div>
-      </section>
+        }
+        primary={{
+          href: "#quote",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
 
       {content.hoursNote ? (
         <section className="section">

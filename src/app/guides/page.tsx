@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
 import { breadcrumbList } from "@/lib/schema";
@@ -37,21 +38,26 @@ export default function Page() {
           { name: "Guides", path: "/guides/" },
         ])}
       />
-      <section className="pagehero">
-        <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <span>Guides</span>
-          </div>
-          <h1>Plumbing guides for North Idaho</h1>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { label: "Guides" }]}
+        eyebrow="Guides"
+        title="Plumbing guides for North Idaho"
+        lede={
           <p>
             Two references from Preferred Plumbing Solutions in Spirit Lake.
             Both are written to be cited. Hours for a real visit are Sunday
             through Friday, 7am to 5pm. Saturday is closed.
           </p>
-        </div>
-      </section>
+        }
+        primary={{
+          href: "/contact/",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       <section className="section wrap">
         <div className="grid3">
           {guides.map((guide) => (

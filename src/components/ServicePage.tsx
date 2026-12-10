@@ -9,8 +9,10 @@ import { getPostsForService } from "@/data/blog";
 import { credentialBadge } from "@/data/facts";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
+import { serviceHeroPhoto } from "@/data/hero-photos";
 import { BlogPostCard } from "./BlogPostCard";
 import { BlogRichText, markdownToPlain } from "./BlogRichText";
+import { PageHero } from "./PageHero";
 import { QuoteBand, quoteIssueForService } from "./QuoteBand";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
@@ -22,13 +24,6 @@ const stepText = [
   "We discuss the scope, practical options, and what the existing setup means for the job.",
   "Confirm the estimate and scheduling with our owner-operated team.",
 ];
-
-const portraitHeroSizes: Record<string, [number, number]> = {
-  "bathroom-remodels": [1312, 1199],
-  "kitchen-remodels": [1312, 1199],
-  "water-heaters": [1024, 1536],
-  "water-softeners": [1312, 1199],
-};
 
 const serviceH1: Record<string, string> = {
   emergency: "Emergency Plumbing in North Idaho",
@@ -56,21 +51,13 @@ export function ServicePage({ slug }: { slug: string }) {
 
   const url = `${site.url}/services/${slug}/`;
   const heroImage = `/Preferred-Plumbing-Hero-Images/${slug}.webp`;
-  const [heroWidth, heroHeight] = portraitHeroSizes[slug] ?? [1536, 1024];
   const photos = [...new Set(page.photos)].map(findPhoto);
   const coverage = serviceCoverage[slug];
   const h1 = seoH1(`/services/${slug}/`) || serviceH1[slug] || service.title;
   const ctaLabel = page.ctaLabel || "Request an estimate";
   const quoteHref = "#quote-end";
   const quoteIssue = quoteIssueForService(slug);
-  const heroPrimaryHref = page.estimateFirst ? quoteHref : site.phoneHref;
-  const heroPrimaryLabel = page.estimateFirst ? ctaLabel : `Call ${site.phone}`;
-  const heroPrimaryIcon = page.estimateFirst ? "arrow" : "phone";
-  const heroSecondaryHref = page.estimateFirst ? site.phoneHref : quoteHref;
-  const heroSecondaryLabel = page.estimateFirst
-    ? `Call ${site.phone}`
-    : page.ctaLabel || "Get a free quote";
-  const heroSecondaryIcon = page.estimateFirst ? "phone" : "arrow";
+  const estimatePrimary = Boolean(page.estimateFirst);
   const relatedPosts = getPostsForService(`/services/${slug}`, 3);
   const areaServed = coverage
     ? coverage.cities.map((city) => {
@@ -133,55 +120,65 @@ export function ServicePage({ slug }: { slug: string }) {
         ]}
       />
 
-      <section className="pagehero svc-hero">
-        <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <a href="/services/">Services</a>
-            <Icon name="arrow" />
-            <span>{service.title}</span>
+      <PageHero
+        className="svc-hero"
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/services/", label: "Services" },
+          { label: service.title },
+        ]}
+        title={h1}
+        background={serviceHeroPhoto(slug)}
+        kicker={
+          <p className="seo-kicker">
+            <span className="cyan">Done right.</span>
+          </p>
+        }
+        lede={<p>{page.lead}</p>}
+        primary={
+          estimatePrimary
+            ? {
+                href: quoteHref,
+                label: (
+                  <>
+                    {ctaLabel} <Icon name="arrow" />
+                  </>
+                ),
+              }
+            : {
+                href: "tel:+12082903889",
+                label: (
+                  <>
+                    Call {site.phone} <Icon name="phone" />
+                  </>
+                ),
+              }
+        }
+        showPhone={estimatePrimary}
+        extraOutline={
+          estimatePrimary
+            ? undefined
+            : {
+                href: quoteHref,
+                label: page.ctaLabel || "Get a free quote",
+                icon: "arrow",
+              }
+        }
+      >
+        {slug === "emergency" ? (
+          <div className="svc-emergency-list">
+            <h2 className="svc-label">What counts as an emergency</h2>
+            <ul className="svc-checks">
+              {emergencyChecklist.map((item) => (
+                <li key={item}>
+                  <Icon name="check" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="hero-grid">
-            <div>
-              <h1 className="seo-h1">{h1}</h1>
-              <p className="seo-kicker">
-                <span className="cyan">Done right.</span>
-              </p>
-              <p>{page.lead}</p>
-              <div className="actions">
-                <a className="btn" href={heroPrimaryHref}>
-                  {heroPrimaryLabel} <Icon name={heroPrimaryIcon} />
-                </a>
-                <a className="btn white" href={heroSecondaryHref}>
-                  {heroSecondaryLabel} <Icon name={heroSecondaryIcon} />
-                </a>
-              </div>
-              {slug === "emergency" && (
-                <div className="svc-emergency-list">
-                  <h2 className="svc-label">What counts as an emergency</h2>
-                  <ul className="svc-checks">
-                    {emergencyChecklist.map((item) => (
-                      <li key={item}>
-                        <Icon name="check" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-            <img
-              className="cutout"
-              src={heroImage}
-              alt={`${service.title} in North Idaho`}
-              fetchPriority="high"
-              width={heroWidth}
-              height={heroHeight}
-            />
-          </div>
-        </div>
-      </section>
+        ) : null}
+      </PageHero>
 
       <section className="section wrap">
         <div className="svc-intro">

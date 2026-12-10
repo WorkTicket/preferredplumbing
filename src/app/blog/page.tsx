@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BlogPostCard } from "@/components/BlogPostCard";
 import { Icon } from "@/components/Icon";
+import { PageHero } from "@/components/PageHero";
 import { getPostsByDate, toBlogSummary } from "@/data/blog";
 import { site } from "@/data/site";
 import { withSocialMetadata } from "@/lib/metadata";
@@ -33,53 +34,53 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="pagehero blog-index-hero">
-        <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <span>Blog</span>
-          </div>
-          <div className="hero-grid">
-            <div>
-              <div className="eyebrow">Field guides from the truck</div>
-              <h1 className="seo-h1">
-                {seoH1("/blog/") ?? "North Idaho plumbing tips"}
-              </h1>
-              <p>
-                Straight answers on repairs, water heaters, radiant heat, drains,
-                and winter plumbing — written from Spirit Lake jobs, not generic
-                national copy.
-              </p>
-              <div className="actions">
-                <a className="btn" href="#articles">
-                  Browse guides <Icon name="arrow" />
-                </a>
-                <a className="btn dark" href={site.phoneHref}>
-                  Call {site.phone} <Icon name="phone" />
-                </a>
-              </div>
-            </div>
-            <img
-              className="cutout"
-              src="/Preferred-Plumbing-Hero-Images/about.webp"
-              alt="Preferred Plumbing tools and copper fittings"
-              width={1536}
-              height={1024}
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        className="blog-index-hero"
+        crumbs={[{ href: "/", label: "Home" }, { label: "Blog" }]}
+        eyebrow="Field guides from the truck"
+        title={seoH1("/blog/") ?? "North Idaho plumbing tips"}
+        lede={
+          <p>
+            Straight answers on repairs, water heaters, radiant heat, drains,
+            and winter plumbing — written from Spirit Lake jobs, not generic
+            national copy.
+          </p>
+        }
+        primary={{
+          href: "#articles",
+          label: (
+            <>
+              Browse guides <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
 
       <section className="hub-trust" aria-label="Why these guides">
         <div className="wrap">
           <ul>
             {(
               [
-                ["shield", "Owner-operated crew", "Written from real North Idaho jobs"],
-                ["clock", "Sun–Fri, 7am–5pm", "Call when a guide turns into a job"],
-                ["check", "Local climate focus", "Freeze depth, hard water, lake winters"],
-                ["pin", "Spirit Lake based", "Serving the Panhandle and nearby WA"],
+                [
+                  "shield",
+                  "Owner-operated crew",
+                  "Written from real North Idaho jobs",
+                ],
+                [
+                  "clock",
+                  "Sun–Fri, 7am–5pm",
+                  "Call when a guide turns into a job",
+                ],
+                [
+                  "check",
+                  "Local climate focus",
+                  "Freeze depth, hard water, lake winters",
+                ],
+                [
+                  "pin",
+                  "Spirit Lake based",
+                  "Serving the Panhandle and nearby WA",
+                ],
               ] as const
             ).map(([icon, title, note]) => (
               <li key={title}>
@@ -132,8 +133,8 @@ export default function BlogPage() {
             <div className="eyebrow cyan">Ready for a real answer on site?</div>
             <h2>Talk with Preferred.</h2>
             <p>
-              Tell us what failed, where you are, and what timing you need. Clear
-              scope before work starts.
+              Tell us what failed, where you are, and what timing you need.
+              Clear scope before work starts.
             </p>
           </div>
           <div className="actions">

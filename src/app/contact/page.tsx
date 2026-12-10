@@ -4,8 +4,10 @@ import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { EstimateForm } from "@/components/EstimateForm";
+import { PageHero } from "@/components/PageHero";
 import { SafeEmail } from "@/components/SafeEmail";
 import { textHref } from "@/data/facts";
+import { contactHero } from "@/data/hero-photos";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = seoMetadata(
@@ -24,54 +26,27 @@ export default function Page() {
   const sms = textHref();
   return (
     <>
-      <section className={"pagehero contact-hero"}>
-        <div className={"wrap"}>
-          <div className={"bread"}>
-            <a href={"/"}>{"Home"}</a>
-            <Icon name="arrow" />
-            <span>{"Contact our team"}</span>
-          </div>
-          <div className={"hero-grid"}>
-            <div>
-              <div className={"eyebrow"}>{"Contact our team"}</div>
-              <h1 className="seo-h1">
-                {seoH1("/contact/") ?? "Contact Preferred Plumbing Solutions"}
-              </h1>
-              <p>
-                {
-                  "A new project, an urgent repair, or a quick question. We’re ready to hear what you need."
-                }
-              </p>
-              <div className="actions hero-actions">
-                <a className="btn" href="#estimate">
-                  {"Get a free estimate "}
-                  <Icon name="arrow" />
-                </a>
-                <div className="hero-secondary">
-                  <a className="hero-outline" href="tel:+12082903889">
-                    <Icon name="phone" />
-                    <span>{site.phone}</span>
-                  </a>
-                  {sms ? (
-                    <a className="hero-outline" href={sms}>
-                      <Icon name="message" />
-                      <span>Text us</span>
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-            <img
-              className={"cutout"}
-              src={"/Preferred-Plumbing-Hero-Images/contact.webp"}
-              alt={"Contact the Preferred Plumbing Solutions team"}
-              fetchPriority={"high"}
-              width={1536}
-              height={1024}
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        className="contact-hero"
+        crumbs={[{ href: "/", label: "Home" }, { label: "Contact our team" }]}
+        eyebrow="Contact our team"
+        title={seoH1("/contact/") ?? "Contact Preferred Plumbing Solutions"}
+        background={contactHero}
+        lede={
+          <p>
+            A new project, an urgent repair, or a quick question. We’re ready to
+            hear what you need.
+          </p>
+        }
+        primary={{
+          href: "#estimate",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       <section className={"section wrap"}>
         <div className={"contact-grid"}>
           <div>

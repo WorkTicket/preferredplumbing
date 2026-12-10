@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
+import { PageHero } from "@/components/PageHero";
 import { GalleryExplorer } from "@/components/ProjectGallery";
+import { galleryHero } from "@/data/hero-photos";
 
 export const metadata: Metadata = seoMetadata(
   "/gallery/",
@@ -20,48 +22,29 @@ export const metadata: Metadata = seoMetadata(
 export default function Page() {
   return (
     <>
-      <section className={"pagehero"}>
-        <div className={"wrap"}>
-          <div className={"bread"}>
-            <a href={"/"}>{"Home"}</a>
-            <Icon name="arrow" />
-            <span>{"Our project gallery"}</span>
-          </div>
-          <div className={"hero-grid"}>
-            <div>
-              <div className={"eyebrow"}>{"Our project gallery"}</div>
-              <h1 className="seo-h1">
-                {seoH1("/gallery/") ?? "Plumbing project gallery"}
-              </h1>
-              <p>
-                {
-                  "From rough-in to the final fixture, explore Preferred’s work across North Idaho."
-                }
-              </p>
-              <div className={"actions"}>
-                <a className={"btn"} href={"/contact/"}>
-                  {"Get a free estimate "}
-                  <Icon name="arrow" />
-                </a>
-                <a
-                  href={"tel:2082903889"}
-                  style={{ fontWeight: "800", fontSize: "14px" }}
-                >
-                  {"208-290-3889"}
-                </a>
-              </div>
-            </div>
-            <img
-              className={"cutout"}
-              src={"/Preferred-Plumbing-Hero-Images/gallery.webp"}
-              alt={"Preferred Plumbing project gallery illustration"}
-              fetchPriority={"high"}
-              width={1536}
-              height={1024}
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { label: "Our project gallery" },
+        ]}
+        eyebrow="Our project gallery"
+        title={seoH1("/gallery/") ?? "Plumbing project gallery"}
+        background={galleryHero}
+        lede={
+          <p>
+            From rough-in to the final fixture, explore Preferred’s work across
+            North Idaho.
+          </p>
+        }
+        primary={{
+          href: "/contact/",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       <GalleryExplorer />
       <ProjectStory />
       <section className={"cta-band"}>

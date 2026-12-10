@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
+import { PageHero } from "@/components/PageHero";
 import { ServicesExplorer } from "@/components/ServicesExplorer";
+import { servicesHubHero } from "@/data/hero-photos";
 
 export const metadata: Metadata = seoMetadata(
   "/services/",
@@ -19,48 +21,26 @@ export const metadata: Metadata = seoMetadata(
 export default function Page() {
   return (
     <>
-      <section className={"pagehero"}>
-        <div className={"wrap"}>
-          <div className={"bread"}>
-            <a href={"/"}>{"Home"}</a>
-            <Icon name="arrow" />
-            <span>{"Our services"}</span>
-          </div>
-          <div className={"hero-grid"}>
-            <div>
-              <div className={"eyebrow"}>{"Our services"}</div>
-              <h1 className="seo-h1">
-                {seoH1("/services/") ?? "Plumbing services"}
-              </h1>
-              <p>
-                {
-                  "All the plumbing expertise your home or business needs, from one owner-operated team."
-                }
-              </p>
-              <div className={"actions"}>
-                <a className={"btn"} href={"/contact/"}>
-                  {"Get a free estimate "}
-                  <Icon name="arrow" />
-                </a>
-                <a
-                  href={"tel:2082903889"}
-                  style={{ fontWeight: "800", fontSize: "14px" }}
-                >
-                  {"208-290-3889"}
-                </a>
-              </div>
-            </div>
-            <img
-              className={"cutout"}
-              src={"/assets/tools-services.webp"}
-              alt={"Big builds.  Everyday fixes."}
-              fetchPriority={"high"}
-              width={960}
-              height={827}
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { label: "Our services" }]}
+        eyebrow="Our services"
+        title={seoH1("/services/") ?? "Plumbing services"}
+        background={servicesHubHero}
+        lede={
+          <p>
+            All the plumbing expertise your home or business needs, from one
+            owner-operated team.
+          </p>
+        }
+        primary={{
+          href: "/contact/",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       <ServicesExplorer />
       <section className={"cta-band"}>
         <div className={"wrap"}>

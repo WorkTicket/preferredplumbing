@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
 import { Icon } from "@/components/Icon";
+import { PageHero } from "@/components/PageHero";
 import { SafeEmail } from "@/components/SafeEmail";
 import { site } from "@/data/site";
 
@@ -16,34 +17,23 @@ export const metadata: Metadata = withSocialMetadata({
 export default function Page() {
   return (
     <>
-      <section className={"pagehero"}>
-        <div className={"wrap"}>
-          <div className={"bread"}>
-            <a href={"/"}>{"Home"}</a>
-            <Icon name="arrow" />
-            <span>{"Company information"}</span>
-          </div>
-          <div className={""}>
-            <div>
-              <div className={"eyebrow"}>{"Company information"}</div>
-              <h1>{"Terms & Conditions"}</h1>
-              <p>{"Preferred Plumbing Solutions · Spirit Lake, Idaho"}</p>
-              <div className={"actions"}>
-                <a className={"btn"} href={"/contact/"}>
-                  {"Get a free estimate "}
-                  <Icon name="arrow" />
-                </a>
-                <a
-                  href={"tel:2082903889"}
-                  style={{ fontWeight: "800", fontSize: "14px" }}
-                >
-                  {"208-290-3889"}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { label: "Company information" },
+        ]}
+        eyebrow="Company information"
+        title="Terms & Conditions"
+        lede={<p>Preferred Plumbing Solutions · Spirit Lake, Idaho</p>}
+        primary={{
+          href: "/contact/",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       <section className={"section wrap"}>
         <article className={"prose"}>
           <h2>{"Legal"}</h2>
