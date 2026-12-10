@@ -83,18 +83,22 @@ export default function Page() {
                   ? ` Father-and-son shop, in business since ${facts.foundedYear}.`
                   : ""}
               </p>
-              <div className="actions">
+              <div className="actions hero-actions">
                 <a className="btn" href="#quote-end">
                   Get a free estimate <Icon name="arrow" />
                 </a>
-                <a href={site.phoneHref} style={{ fontWeight: 800, fontSize: 14 }}>
-                  {site.phone}
-                </a>
-                {sms ? (
-                  <a href={sms} style={{ fontWeight: 700, fontSize: 14 }}>
-                    Text us
+                <div className="hero-secondary">
+                  <a className="hero-outline" href="tel:+12082903889">
+                    <Icon name="phone" />
+                    <span>{site.phone}</span>
                   </a>
-                ) : null}
+                  {sms ? (
+                    <a className="hero-outline" href={sms}>
+                      <Icon name="message" />
+                      <span>Text us</span>
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </div>
             <img
