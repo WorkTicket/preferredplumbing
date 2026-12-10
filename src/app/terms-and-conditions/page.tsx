@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
-import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { SafeEmail } from "@/components/SafeEmail";
 import { site } from "@/data/site";
@@ -25,14 +24,7 @@ export default function Page() {
         eyebrow="Company information"
         title="Terms & Conditions"
         lede={<p>Preferred Plumbing Solutions · Spirit Lake, Idaho</p>}
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       <section className={"section wrap"}>
         <article className={"prose"}>

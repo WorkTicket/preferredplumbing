@@ -36,14 +36,7 @@ export default function Page() {
             North Idaho.
           </p>
         }
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       <GalleryExplorer />
       <ProjectStory />

@@ -6948,3 +6948,167 @@ textarea:focus {
     font-size: 28px;
   }
 }
+
+/* Breadcrumbs stay one subtle line. Last crumb ellipsizes; separators stay
+   with the crumb they follow, so a wrap never ends on an arrow. */
+.bread,
+nav.bread,
+.pagehero .bread,
+.band-hero .bread,
+.location-hero .bread {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0 0 16px;
+  overflow: hidden;
+  color: #c9dbe8;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.bread-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+  color: inherit;
+  font-weight: 500;
+}
+.bread-item .icon {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  opacity: 0.75;
+}
+.bread-item a,
+.pagehero .bread a,
+.band-hero .bread a,
+nav.bread a,
+.location-hero .bread a {
+  color: #d7e6f1;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bread-item a:hover,
+.pagehero .bread a:hover,
+.band-hero .bread a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bread-item.is-current {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.bread-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+@media (max-width: 720px) {
+  .bread,
+  nav.bread,
+  .pagehero .bread,
+  .band-hero .bread,
+  .location-hero .bread {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+}
+
+/* Trust row: two badges, then the third centered, so nothing orphans. */
+@media (max-width: 430px) {
+  .home-hero .pillrow,
+  .band-hero .pillrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: 6px 8px;
+    width: 100%;
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .home-hero .pillrow span,
+  .band-hero .pillrow span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    text-align: center;
+  }
+  .home-hero .pillrow span:last-child,
+  .band-hero .pillrow span:last-child {
+    grid-column: 1 / -1;
+  }
+  .home-hero .pillrow .icon,
+  .band-hero .pillrow .icon {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+  }
+}
+
+/* Location cutout sits in the hero, above the sticky bar. */
+@media (max-width: 720px) {
+  .location-hero {
+    padding: 18px 0 20px;
+    min-height: 0;
+  }
+  .location-hero .hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .location-hero .location-visual {
+    order: -1;
+    align-self: center;
+    width: min(100%, 280px);
+    margin: 0;
+  }
+  .location-hero .location-visual .cutout,
+  .location-visual .cutout,
+  .pagehero .cutout {
+    margin-top: 0;
+    height: auto;
+    max-height: 148px;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .location-hero .location-stamp {
+    width: 108px;
+    height: 108px;
+    top: 4px;
+    left: 0;
+  }
+  .location-hero .location-stamp strong {
+    font-size: 18px;
+  }
+  .location-hero h1 {
+    margin-bottom: 8px;
+  }
+  .location-hero p,
+  .location-hero .town-intro p {
+    margin: 0 0 12px;
+  }
+  .location-hero .hub-hero-link {
+    display: inline-block;
+    margin-top: 10px;
+  }
+}

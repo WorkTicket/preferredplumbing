@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { frozenPipeSections } from "@/content/guides/frozen-pipes";
 import { CiteBox } from "@/components/Authority";
 import { BlogRichText } from "@/components/BlogRichText";
-import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteBand } from "@/components/QuoteBand";
@@ -100,14 +99,7 @@ export default function Page() {
           </p>
         }
         lede={<p>{lede}</p>}
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       <article className="section wrap guide-prose">
         {frozenPipeSections.map((section) => (

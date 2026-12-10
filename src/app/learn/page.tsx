@@ -92,14 +92,7 @@ export default function Page() {
             information.
           </p>
         }
-        primary={{
-          href: "/blog/",
-          label: (
-            <>
-              Read the blog <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       <section className={"section wrap"}>
         <div className="eyebrow">Guides</div>

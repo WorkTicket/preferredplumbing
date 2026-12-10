@@ -46,14 +46,7 @@ export default function BlogPage() {
             national copy.
           </p>
         }
-        primary={{
-          href: "#articles",
-          label: (
-            <>
-              Browse guides <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
 
       <section className="hub-trust" aria-label="Why these guides">

@@ -3,7 +3,6 @@ import { serviceHeroPhoto } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogRichText } from "./BlogRichText";
-import { Icon } from "./Icon";
 import { PageHero } from "./PageHero";
 import { JsonLd } from "./JsonLd";
 import { QuoteForm } from "./QuoteForm";
@@ -22,6 +21,7 @@ export function ServiceTownPage({
     ? "water-heater"
     : "new-construction";
   const formId = `quote_${content.path.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
+  const [heroLead, ...moreIntro] = content.intro;
 
   return (
     <>
@@ -80,20 +80,21 @@ export function ServiceTownPage({
         )}
         lede={
           <div className="town-intro">
-            {content.intro.map((paragraph) => (
+            <BlogRichText text={heroLead} />
+          </div>
+        }
+        primary={{ href: "#quote" }}
+      />
+
+      {moreIntro.length ? (
+        <section className="section">
+          <div className="wrap prose town-copy">
+            {moreIntro.map((paragraph) => (
               <BlogRichText key={paragraph} text={paragraph} />
             ))}
           </div>
-        }
-        primary={{
-          href: "#quote",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
-      />
+        </section>
+      ) : null}
 
       {content.hoursNote ? (
         <section className="section">

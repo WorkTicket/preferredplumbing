@@ -32,14 +32,7 @@ export default function Page() {
             owner-operated team.
           </p>
         }
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       <ServicesExplorer />
       <section className={"cta-band"}>

@@ -57,7 +57,6 @@ export function ServicePage({ slug }: { slug: string }) {
   const ctaLabel = page.ctaLabel || "Request an estimate";
   const quoteHref = "#quote-end";
   const quoteIssue = quoteIssueForService(slug);
-  const estimatePrimary = Boolean(page.estimateFirst);
   const relatedPosts = getPostsForService(`/services/${slug}`, 3);
   const areaServed = coverage
     ? coverage.cities.map((city) => {
@@ -135,35 +134,7 @@ export function ServicePage({ slug }: { slug: string }) {
           </p>
         }
         lede={<p>{page.lead}</p>}
-        primary={
-          estimatePrimary
-            ? {
-                href: quoteHref,
-                label: (
-                  <>
-                    {ctaLabel} <Icon name="arrow" />
-                  </>
-                ),
-              }
-            : {
-                href: "tel:+12082903889",
-                label: (
-                  <>
-                    Call {site.phone} <Icon name="phone" />
-                  </>
-                ),
-              }
-        }
-        showPhone={estimatePrimary}
-        extraOutline={
-          estimatePrimary
-            ? undefined
-            : {
-                href: quoteHref,
-                label: page.ctaLabel || "Get a free quote",
-                icon: "arrow",
-              }
-        }
+        primary={{ href: quoteHref }}
       >
         {slug === "emergency" ? (
           <div className="svc-emergency-list">

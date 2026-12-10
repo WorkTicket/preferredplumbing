@@ -83,8 +83,7 @@ export default function Page() {
             </p>
             <div className="actions hero-actions">
               <a className="btn" href="#quote-end">
-                {"Get my free quote "}
-                <span>{"↗"}</span>
+                Get my free quote <Icon name="arrow" />
               </a>
               <div className="hero-secondary">
                 <a className="hero-outline" href="tel:+12082903889">

@@ -4,6 +4,7 @@ import { FILLINS, type Fillin } from "@/content/towns/owner-fillins";
 import type { Block } from "@/content/towns/types";
 import { site } from "@/data/site";
 import { Icon } from "./Icon";
+import { Breadcrumbs, HeroActions } from "./PageHero";
 import { JsonLd } from "./JsonLd";
 import { CustomerReviews, LocalResources } from "./Authority";
 import { BlogRichText, markdownToPlain } from "./BlogRichText";
@@ -165,13 +166,13 @@ export function TownPage({ town }: { town: TownContent }) {
 
       <section className="pagehero location-hero">
         <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <a href="/locations/">Locations</a>
-            <Icon name="arrow" />
-            <span>{place}</span>
-          </div>
+          <Breadcrumbs
+            crumbs={[
+              { href: "/", label: "Home" },
+              { href: "/locations/", label: "Locations" },
+              { label: place },
+            ]}
+          />
           <div className="hero-grid">
             <div>
               <div className="eyebrow">Local plumbing service</div>
@@ -179,14 +180,7 @@ export function TownPage({ town }: { town: TownContent }) {
               <div className="town-intro">
                 <TownBlocks blocks={town.intro} fill={fill} />
               </div>
-              <div className="actions">
-                <a className="btn" href={site.phoneHref}>
-                  Call {site.phone} <Icon name="phone" />
-                </a>
-                <a className="btn dark" href="#quote">
-                  Get a free estimate <Icon name="arrow" />
-                </a>
-              </div>
+              <HeroActions href="#quote" />
             </div>
             <div className="location-visual">
               <div className="location-stamp" aria-hidden="true">

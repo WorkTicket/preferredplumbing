@@ -38,14 +38,7 @@ export default function Page() {
             hear what you need.
           </p>
         }
-        primary={{
-          href: "#estimate",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "#estimate" }}
       />
       <section className={"section wrap"}>
         <div className={"contact-grid"}>

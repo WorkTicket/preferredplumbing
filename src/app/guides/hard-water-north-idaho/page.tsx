@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { hardWaterSections } from "@/content/guides/hard-water";
 import { CiteBox } from "@/components/Authority";
 import { BlogRichText } from "@/components/BlogRichText";
-import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteBand } from "@/components/QuoteBand";
@@ -100,14 +99,7 @@ export default function Page() {
           </p>
         }
         lede={<p>{lede}</p>}
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       <article className="section wrap guide-prose">
         <h2>Hardness by town</h2>

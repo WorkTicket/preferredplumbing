@@ -1,14 +1,65 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { credentialBadge, facts, textHref } from "@/data/facts";
 import type { HeroPhoto } from "@/data/hero-photos";
 import { lakeHero } from "@/data/hero-photos";
 import { site } from "@/data/site";
-import type { IconName } from "@/data/icons";
 import { Icon } from "./Icon";
 
 const CALL_HREF = "tel:+12082903889";
 
 export type HeroCrumb = { href?: string; label: string };
+
+export function Breadcrumbs({ crumbs }: { crumbs: HeroCrumb[] }) {
+  return (
+    <nav className="bread" aria-label="Breadcrumb">
+      {crumbs.map((crumb, index) => {
+        const last = index === crumbs.length - 1;
+        return (
+          <span
+            className={last ? "bread-item is-current" : "bread-item"}
+            key={`${crumb.label}-${index}`}
+          >
+            {index > 0 ? <Icon name="arrow" /> : null}
+            {!last && crumb.href ? (
+              <a href={crumb.href}>{crumb.label}</a>
+            ) : (
+              <span className="bread-label">{crumb.label}</span>
+            )}
+          </span>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function HeroActions({
+  href = "/contact/",
+  label = "Get a free estimate",
+}: {
+  href?: string;
+  label?: string;
+}) {
+  const sms = textHref();
+  return (
+    <div className="actions hero-actions">
+      <a className="btn" href={href}>
+        {label} <Icon name="arrow" />
+      </a>
+      <div className="hero-secondary">
+        <a className="hero-outline" href={CALL_HREF}>
+          <Icon name="phone" />
+          <span>{site.phone}</span>
+        </a>
+        {sms ? (
+          <a className="hero-outline" href={sms}>
+            <Icon name="message" />
+            <span>Text us</span>
+          </a>
+        ) : null}
+      </div>
+    </div>
+  );
+}
 
 export function PageHero({
   crumbs,
@@ -20,8 +71,6 @@ export function PageHero({
   note,
   leading,
   primary,
-  showPhone = true,
-  extraOutline,
   background = lakeHero,
   children,
   align = "start",
@@ -36,40 +85,14 @@ export function PageHero({
   lede?: ReactNode;
   note?: ReactNode;
   leading?: ReactNode;
-  primary?: { href: string; label: ReactNode };
-  showPhone?: boolean;
-  extraOutline?: { href: string; label: ReactNode; icon?: IconName };
+  primary?: { href?: string; label?: string };
   background?: HeroPhoto;
   children?: ReactNode;
   align?: "start" | "center";
   showTrust?: boolean;
   className?: string;
 }) {
-  const sms = textHref();
   const photo = background;
-  const outlined =
-    extraOutline || showPhone || sms ? (
-      <div className="hero-secondary">
-        {extraOutline ? (
-          <a className="hero-outline" href={extraOutline.href}>
-            {extraOutline.icon ? <Icon name={extraOutline.icon} /> : null}
-            <span>{extraOutline.label}</span>
-          </a>
-        ) : null}
-        {showPhone ? (
-          <a className="hero-outline" href={CALL_HREF}>
-            <Icon name="phone" />
-            <span>{site.phone}</span>
-          </a>
-        ) : null}
-        {sms ? (
-          <a className="hero-outline" href={sms}>
-            <Icon name="message" />
-            <span>Text us</span>
-          </a>
-        ) : null}
-      </div>
-    ) : null;
 
   return (
     <section
@@ -93,23 +116,7 @@ export function PageHero({
         />
       </picture>
       <div className="wrap band-hero-inner">
-        {crumbs?.length ? (
-          <nav className="bread" aria-label="Breadcrumb">
-            {crumbs.map((crumb, index) => {
-              const last = index === crumbs.length - 1;
-              return (
-                <Fragment key={`${crumb.label}-${index}`}>
-                  {index > 0 ? <Icon name="arrow" /> : null}
-                  {!last && crumb.href ? (
-                    <a href={crumb.href}>{crumb.label}</a>
-                  ) : (
-                    <span>{crumb.label}</span>
-                  )}
-                </Fragment>
-              );
-            })}
-          </nav>
-        ) : null}
+        {crumbs?.length ? <Breadcrumbs crumbs={crumbs} /> : null}
         <div className="band-hero-copy">
           {leading}
           {eyebrow ? <div className="eyebrow">{eyebrow}</div> : null}
@@ -117,16 +124,7 @@ export function PageHero({
           {kicker}
           {lede ? <div className="band-hero-lede">{lede}</div> : null}
           {note}
-          {primary ? (
-            <div className="actions hero-actions">
-              <a className="btn" href={primary.href}>
-                {primary.label}
-              </a>
-              {outlined}
-            </div>
-          ) : (
-            outlined
-          )}
+          <HeroActions href={primary?.href} label={primary?.label} />
           {children}
           {showTrust ? <TrustRow /> : null}
         </div>

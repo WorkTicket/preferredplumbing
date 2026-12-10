@@ -1,5 +1,6 @@
 import { locations } from "@/data/locations";
 import { credentialBadge } from "@/data/facts";
+import { Breadcrumbs, HeroActions } from "./PageHero";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { Icon } from "./Icon";
@@ -86,11 +87,9 @@ export function LocationsPage() {
       />
       <section className="pagehero location-hero">
         <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <span>Locations</span>
-          </div>
+          <Breadcrumbs
+            crumbs={[{ href: "/", label: "Home" }, { label: "Locations" }]}
+          />
           <div className="hero-grid">
             <div>
               <div className="eyebrow">North Idaho & Eastern Washington</div>
@@ -102,15 +101,10 @@ export function LocationsPage() {
                 {locations.length} communities, all served from our Spirit Lake
                 shop. Find your town, or call and we’ll confirm your address.
               </p>
-              <div className="actions">
-                <a className="btn" href="/contact/">
-                  Request service <Icon name="arrow" />
-                </a>
-                <a href="tel:2082903889">208-290-3889</a>
-                <a className="hub-hero-link" href="#service-area">
-                  See the service area
-                </a>
-              </div>
+              <HeroActions href="/contact/" />
+              <a className="hub-hero-link" href="#service-area">
+                See the service area
+              </a>
             </div>
             <div className="location-visual hub-visual">
               <img
@@ -155,8 +149,7 @@ export function LocationsPage() {
           each page says how we plan the trip.
         </p>
         <p>
-          In Washington we serve{" "}
-          <a href="/locations/newport-wa/">Newport</a>,{" "}
+          In Washington we serve <a href="/locations/newport-wa/">Newport</a>,{" "}
           <a href="/locations/chattaroy-wa/">Chattaroy</a>, and{" "}
           <a href="/locations/mead-wa/">Mead</a>, in Pend Oreille County and
           Spokane County. Washington jobs are scheduled from Spirit Lake.
@@ -175,11 +168,10 @@ export function LocationsPage() {
           <a href="/guides/frozen-pipes-north-idaho/">
             frozen-pipe and winterizing guide
           </a>{" "}
-          and the{" "}
-          <a href="/guides/hard-water-north-idaho/">hard-water guide</a>. For a
-          visit, use the <a href="/contact/">contact form</a> or call
-          208-290-3889. Hours are Sunday through Friday, 7am to 5pm. Saturday
-          is closed.
+          and the <a href="/guides/hard-water-north-idaho/">hard-water guide</a>
+          . For a visit, use the <a href="/contact/">contact form</a> or call
+          208-290-3889. Hours are Sunday through Friday, 7am to 5pm. Saturday is
+          closed.
         </p>
       </section>
 
