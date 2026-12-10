@@ -86,16 +86,6 @@ export function ServiceTownPage({
         primary={{ href: "#quote" }}
       />
 
-      {moreIntro.length ? (
-        <section className="section">
-          <div className="wrap prose town-copy">
-            {moreIntro.map((paragraph) => (
-              <BlogRichText key={paragraph} text={paragraph} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
       {content.hoursNote ? (
         <section className="section">
           <div className="wrap prose town-copy">
@@ -109,9 +99,14 @@ export function ServiceTownPage({
         </section>
       ) : null}
 
-      {content.sections.map((section) => (
+      {content.sections.map((section, index) => (
         <section key={section.id} id={section.id} className="section">
           <div className="wrap prose town-copy">
+            {index === 0
+              ? moreIntro.map((paragraph) => (
+                  <BlogRichText key={paragraph} text={paragraph} />
+                ))
+              : null}
             <h2>{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
               <BlogRichText key={paragraph} text={paragraph} />

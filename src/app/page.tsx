@@ -4,6 +4,7 @@ import { seoH1, seoMetadata } from "@/lib/seo";
 import { BlogPostCard } from "@/components/BlogPostCard";
 import { Icon } from "@/components/Icon";
 import { CustomerReviews } from "@/components/Authority";
+import { HeroTrust } from "@/components/PageHero";
 import { QuoteBand } from "@/components/QuoteBand";
 import { ResponsiveImg } from "@/components/ResponsiveImg";
 import { getBlogPost, toBlogSummary } from "@/data/blog";
@@ -98,22 +99,7 @@ export default function Page() {
                 ) : null}
               </div>
             </div>
-            <div className={"pillrow"}>
-              <span>
-                <Icon name="shield" />
-                {` ${credentialBadge()}`}
-              </span>
-              <span>
-                <Icon name="users" />
-                {facts.ownersRelationship
-                  ? " Father and son"
-                  : " Owner-operated"}
-              </span>
-              <span>
-                <Icon name="chat" />
-                {" Free estimates"}
-              </span>
-            </div>
+            <HeroTrust />
           </div>
         </div>
       </section>
