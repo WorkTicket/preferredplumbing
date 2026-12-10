@@ -43,14 +43,7 @@ export default function Page() {
             plumbing in North Idaho.
           </p>
         }
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       <FAQExplorer />
       <section className={"cta-band"}>

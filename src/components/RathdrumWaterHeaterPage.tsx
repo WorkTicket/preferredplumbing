@@ -5,7 +5,6 @@ import {
 import { serviceHeroPhoto } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
-import { Icon } from "./Icon";
 import { PageHero } from "./PageHero";
 import { JsonLd } from "./JsonLd";
 import { QuoteForm } from "./QuoteForm";
@@ -116,23 +115,9 @@ export function RathdrumWaterHeaterPage() {
               and the Rathdrum Prairie. We&apos;re a owner-operated shop based
               in Spirit Lake, usually 20–30 minutes north of town on Highway 41.
             </p>
-            <p>
-              <strong>Hours, straight up:</strong> Sunday through Friday,
-              7am–5pm. Closed Saturday. We are not an overnight service. If your
-              heater quits, call early in the day at{" "}
-              <a href={site.phoneHref}>{site.phone}</a> and we&apos;ll tell you
-              honestly how soon a truck can get there.
-            </p>
           </div>
         }
-        primary={{
-          href: "#quote",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "#quote" }}
       />
 
       <section
@@ -140,6 +125,13 @@ export function RathdrumWaterHeaterPage() {
         className="section"
       >
         <div className="wrap prose town-copy">
+          <p>
+            <strong>Hours, straight up:</strong> Sunday through Friday, 7am–5pm.
+            Closed Saturday. We are not an overnight service. If your heater
+            quits, call early in the day at{" "}
+            <a href={site.phoneHref}>{site.phone}</a> and we&apos;ll tell you
+            honestly how soon a truck can get there.
+          </p>
           <h2>Why Water Heaters Struggle in Rathdrum Winters</h2>
           <p>
             Winter is when a borderline water heater finally gives out. Three

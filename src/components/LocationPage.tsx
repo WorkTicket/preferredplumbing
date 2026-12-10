@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPostsForArea } from "@/data/blog";
 import { locations } from "@/data/locations";
 import { credentialBadge } from "@/data/facts";
+import { Breadcrumbs, HeroActions } from "./PageHero";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
@@ -85,26 +86,19 @@ export function LocationPage({ slug }: { slug: string }) {
 
       <section className="pagehero location-hero">
         <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <a href="/locations/">Locations</a>
-            <Icon name="arrow" />
-            <span>{name}</span>
-          </div>
+          <Breadcrumbs
+            crumbs={[
+              { href: "/", label: "Home" },
+              { href: "/locations/", label: "Locations" },
+              { label: name },
+            ]}
+          />
           <div className="hero-grid">
             <div>
               <div className="eyebrow">Local plumbing service</div>
               <h1 className="seo-h1">{heading}</h1>
               <p>{location.intro[0]}</p>
-              <div className="actions">
-                <a className="btn" href={site.phoneHref}>
-                  Call {site.phone} <Icon name="phone" />
-                </a>
-                <a className="btn dark" href="#estimate">
-                  Get a free estimate <Icon name="arrow" />
-                </a>
-              </div>
+              <HeroActions href="#estimate" />
             </div>
             <div className="location-visual">
               <div className="location-stamp" aria-hidden="true">
@@ -126,7 +120,10 @@ export function LocationPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="hub-trust" aria-label={`Why ${location.city} calls Preferred`}>
+      <section
+        className="hub-trust"
+        aria-label={`Why ${location.city} calls Preferred`}
+      >
         <div className="wrap">
           <ul>
             {(
@@ -157,7 +154,9 @@ export function LocationPage({ slug }: { slug: string }) {
               <h2>
                 {location.city} service.
                 <br />
-                <span style={{ color: "#078ac9" }}>Practical local planning.</span>
+                <span style={{ color: "#078ac9" }}>
+                  Practical local planning.
+                </span>
               </h2>
             </div>
             <div>
@@ -166,7 +165,11 @@ export function LocationPage({ slug }: { slug: string }) {
               ))}
             </div>
           </div>
-          <aside className="svc-aside" id="estimate" aria-label={`${location.city} estimate`}>
+          <aside
+            className="svc-aside"
+            id="estimate"
+            aria-label={`${location.city} estimate`}
+          >
             <h3>Get a {location.city} estimate</h3>
             <p>Tell us what failed, where, and what timing you need.</p>
             <EstimateForm />
@@ -273,19 +276,16 @@ export function LocationPage({ slug }: { slug: string }) {
 
       <section className="location-closing">
         <div className="wrap">
-          <div className="eyebrow cyan">Plumbing service in {location.city}</div>
+          <div className="eyebrow cyan">
+            Plumbing service in {location.city}
+          </div>
           <h2>
             Let’s get your plumbing
             <br />
             <span className="cyan">handled.</span>
           </h2>
-          <p>
-            Call {site.phone} or tell us about your project online.
-          </p>
-          <a
-            href="/contact/"
-            className="btn"
-          >
+          <p>Call {site.phone} or tell us about your project online.</p>
+          <a href="/contact/" className="btn">
             Request a free estimate <Icon name="arrow" />
           </a>
         </div>

@@ -178,9 +178,7 @@ export default async function BlogPostPage({
         leading={
           <div className="blog-post-meta">
             <span className="blog-tag">{post.category}</span>
-            <span>
-              {formatDate(post.date)} · {minutes} min read
-            </span>
+            <span>{minutes} min read</span>
           </div>
         }
         title={post.title}
@@ -199,20 +197,15 @@ export default async function BlogPostPage({
                 By <a href="/about/">Hunter Norris</a>
               </strong>
               <small>
-                {formatDate(post.date)} · Last reviewed{" "}
-                {formatDate(post.updated ?? post.date)}
+                {formatDate(post.date)}
+                {post.updated && post.updated !== post.date
+                  ? ` · Last reviewed ${formatDate(post.updated)}`
+                  : ""}
               </small>
             </div>
           </div>
         }
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
 
       <section className="section blog-post-body">

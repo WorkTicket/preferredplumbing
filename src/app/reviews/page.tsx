@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { CustomerReviews, ReviewHelp } from "@/components/Authority";
-import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { reviewsIndexable } from "@/data/reviews";
 import { withSocialMetadata } from "@/lib/metadata";
@@ -33,14 +32,7 @@ export default function Page() {
             page stays out of the index.
           </p>
         }
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       {reviewsIndexable ? <CustomerReviews /> : <ReviewHelp />}
     </>

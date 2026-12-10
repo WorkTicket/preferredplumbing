@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { withSocialMetadata } from "@/lib/metadata";
@@ -49,14 +48,7 @@ export default function Page() {
             through Friday, 7am to 5pm. Saturday is closed.
           </p>
         }
-        primary={{
-          href: "/contact/",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "/contact/" }}
       />
       <section className="section wrap">
         <div className="grid3">

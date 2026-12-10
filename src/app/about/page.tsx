@@ -80,14 +80,7 @@ export default function Page() {
               : ""}
           </p>
         }
-        primary={{
-          href: "#quote-end",
-          label: (
-            <>
-              Get a free estimate <Icon name="arrow" />
-            </>
-          ),
-        }}
+        primary={{ href: "#quote-end" }}
       />
 
       <FamilyStandard />
