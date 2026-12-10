@@ -30,4 +30,5 @@ export const FILLINS: Record<string, Fillin> = {
     // },
   },
   "hayden-id": {},
+  "spirit-lake-id": {},
 };

@@ -238,6 +238,8 @@
 /services/kitchen-remodels /services/kitchen-remodels/ 301
 /services/leak-detection /services/leak-detection/ 301
 /services/new-construction /services/new-construction/ 301
+/services/new-construction/coeur-dalene-id /services/new-construction/coeur-dalene-id/ 301
+/services/new-construction/rathdrum-id /services/new-construction/rathdrum-id/ 301
 /services/radiant-heat /services/radiant-heat/ 301
 /services/remodels /services/remodels/ 301
 /services/septic-systems /services/septic-systems/ 301
@@ -263,14 +265,15 @@
 /services/sewer-line/sandpoint-id /locations/sandpoint-id/ 301
 /services/sewer-line/sandpoint-id/ /locations/sandpoint-id/ 301
 
-# Rathdrum water heaters is a real page. A 200 rewrite to its own index.html
-# is dropped as an infinite loop, and a :city catch-all would then 301 the
-# page to the hub. The unsuffixed path 301s once to the slash URL. The slash
-# URL is not listed, so Pages serves the exported file (200).
+# Rathdrum and Sandpoint water heaters are real pages. A 200 rewrite to
+# their own index.html is dropped as an infinite loop, and a :city catch-all
+# would then 301 the page to the hub. The unsuffixed path 301s once to the
+# slash URL. The slash URL is not listed, so Pages serves the exported file (200).
 /services/water-heaters/rathdrum-id /services/water-heaters/rathdrum-id/ 301
+/services/water-heaters/sandpoint-id /services/water-heaters/sandpoint-id/ 301
 
-# Retired /services/water-heaters/<city> URLs. rathdrum-id is a real page
-# and is not listed. Each form 301s straight to the hub (one hop).
+# Retired /services/water-heaters/<city> URLs. rathdrum-id and sandpoint-id
+# are real pages and are not listed. Each form 301s straight to the hub (one hop).
 /services/water-heaters/athol-id /services/water-heaters/ 301
 /services/water-heaters/athol-id/ /services/water-heaters/ 301
 /services/water-heaters/blanchard-id /services/water-heaters/ 301
@@ -295,8 +298,6 @@
 /services/water-heaters/post-falls-id/ /services/water-heaters/ 301
 /services/water-heaters/priest-river-id /services/water-heaters/ 301
 /services/water-heaters/priest-river-id/ /services/water-heaters/ 301
-/services/water-heaters/sandpoint-id /services/water-heaters/ 301
-/services/water-heaters/sandpoint-id/ /services/water-heaters/ 301
 /services/water-heaters/spirit-lake-id /services/water-heaters/ 301
 /services/water-heaters/spirit-lake-id/ /services/water-heaters/ 301
 

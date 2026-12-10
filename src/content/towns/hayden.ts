@@ -13,7 +13,7 @@ export const hayden: TownContent = {
   "intro": [
     {
       "t": "p",
-      "html": "Looking for a Hayden plumbing repair service that explains the problem before charging for it? Preferred Plumbing Solutions is an owner-operated plumbing company in Spirit Lake. Hunter Norris is the owner. We serve Hayden homes, lake properties and businesses for leaks, water heaters, water softeners, drains, remodels, commercial plumbing and new construction. If you searched for a plumber near you in Hayden, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
+      "html": "Looking for a <a href=\"/services/emergency/\">Hayden plumbing repair service</a> that explains the problem before charging for it? Preferred Plumbing Solutions is an owner-operated plumbing company in Spirit Lake. Hunter Norris is the owner. We serve Hayden homes, lake properties and businesses for leaks, water heaters, water softeners, drains, remodels, commercial plumbing and new construction. If you searched for a plumber near you in Hayden, call <a href=\"tel:+12082903889\">208-290-3889</a> and we will tell you how soon we can be there."
     },
     {
       "t": "p",
@@ -25,6 +25,40 @@ export const hayden: TownContent = {
     }
   ],
   "sections": [
+    {
+      "id": "emergency-plumbing-in-hayden",
+      "heading": "Emergency plumbing in Hayden (Sun–Fri 7am–5pm)",
+      "blocks": [
+        {
+          "t": "p",
+          "html": "Lake houses and homes that sit empty through a Hayden winter fail differently than a house someone sleeps in every night. A hose bib left charged, a crawlspace line on the lake side, or a water heater that leaks into a garage while the owners are gone can run for days before anyone notices. If water is moving and it is outside our hours, close the main shutoff, shut the water heater down (the breaker on an electric unit, the control to off on gas), and open a low faucet so pressure can bleed off. On a well, also turn off the pump breaker so it stops feeding the leak."
+        },
+        {
+          "t": "p",
+          "html": "The Hayden window for that call is Sunday through Friday, 7am–5pm. Saturday is closed. We are not an overnight service. Phone <a href=\"tel:+12082903889\">208-290-3889</a> when the shop is open and we will say what the next truck can do. Spirit Lake is usually 25–40 minutes away, depending on which part of Hayden the house is in. The broader shutoff list lives on <a href=\"/services/emergency/\">emergency plumbing</a>."
+        }
+      ]
+    },
+    {
+      "id": "water-softeners-and-hard-water-in-hayden",
+      "heading": "Water softeners and hard water in Hayden",
+      "blocks": [
+        {
+          "t": "p",
+          "html": "The question we get on both lake houses and inland lots is whether a softener belongs in the house. Hayden water may come from the City of Hayden, the Hayden Lake Irrigation District, the North Kootenai Water &amp; Sewer District, or a private well. Nearly all of it is aquifer water, and it is often hard. The <a href=\"/guides/hard-water-north-idaho/\">hard water guide</a> publishes only figures a utility report already printed, so this page does not invent a grains number for a street. What shows up in the house is scale on heaters and fixtures. A <a href=\"/services/water-softeners/\">water softener</a> sized to the household, or to a business with heavy hot-water use, is the usual fix, and we can test on site before recommending one."
+        }
+      ]
+    },
+    {
+      "id": "water-heater-repair-and-replacement-in-hayden",
+      "heading": "Water heater repair and replacement in Hayden",
+      "blocks": [
+        {
+          "t": "p",
+          "html": "Hayden water heater calls are a regular Kootenai County run from Spirit Lake, usually 25–40 minutes depending on the neighborhood. We repair tanks that still have a sound shell and replace the ones that are leaking through the metal. Gas and electric, tank and tankless, are all in scope. Hard-water scale is a common reason a tank here gets noisy or slow, which is why a softener conversation often rides along with a replacement. The service page is <a href=\"/services/water-heaters/\">water heater repair and replacement</a>. If water is already on the floor, shut the cold inlet or the house main and kill power or gas before you call."
+        }
+      ]
+    },
     {
       "id": "hayden-neighborhoods-we-serve",
       "heading": "Hayden neighborhoods we serve",
@@ -256,6 +290,10 @@ export const hayden: TownContent = {
     {
       "q": "How far is Hayden from your shop?",
       "a": "Usually 25–40 minutes from Spirit Lake, depending on which part of Hayden you're in."
+    },
+    {
+      "q": "Do you do new construction plumbing in Hayden?",
+      "a": "Yes. We plumb Hayden new homes from rough-in through final, including the underground while the slab is still open. The hub is [new construction plumbing](/services/new-construction/). Nearby build notes are on [new construction plumbing in Coeur d'Alene](/services/new-construction/coeur-dalene-id/) and [new construction plumbing in Rathdrum](/services/new-construction/rathdrum-id/)."
     }
   ],
   "cta": {

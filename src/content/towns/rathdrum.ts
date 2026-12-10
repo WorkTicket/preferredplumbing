@@ -143,7 +143,7 @@ export const rathdrum: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Fast growth and new homes.</strong> Rathdrum has grown from a small prairie town into one of the busier building areas in Kootenai County. We plumb <a href=\"/services/new-construction/\">new construction</a> from underground and rough-in through top-out and final, for builders and owner-builders. Our location makes it easy to stop by for inspections and punch-list work. Start with our <a href=\"/blog/new-construction-plumbing-guide-idaho/\">new construction plumbing guide for Idaho</a>."
+          "html": "<strong>Fast growth and new homes.</strong> Rathdrum has grown from a small prairie town into one of the busier building areas in Kootenai County. We plumb <a href=\"/services/new-construction/\">new construction</a> from underground and rough-in through top-out and final, for builders and owner-builders. Our location makes it easy to stop by for inspections and punch-list work. Start with our <a href=\"/blog/new-construction-plumbing-guide-idaho/\">new construction plumbing guide for Idaho</a>. Prairie lots, shops, and well houses are on <a href=\"/services/new-construction/rathdrum-id/\">new construction plumbing in Rathdrum</a>."
         },
         {
           "t": "slot",
@@ -284,7 +284,7 @@ export const rathdrum: TownContent = {
     },
     {
       "q": "Do you do new construction plumbing in Rathdrum?",
-      "a": "Yes. We do underground, rough-in, top-out and final for builders and owner-builders, and we schedule around their inspections."
+      "a": "Yes. We do underground, rough-in, top-out and final for builders and owner-builders, and we schedule around their inspections. The prairie build page is [new construction plumbing in Rathdrum](/services/new-construction/rathdrum-id/)."
     },
     {
       "q": "Can you repair or replace my water heater in Rathdrum?",

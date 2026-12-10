@@ -12,7 +12,7 @@ export const locations: Location[] = [
     state: "Idaho",
     intro: [
       "Athol is practically next door to Spirit Lake, so Preferred Plumbing Solutions can often get a truck there the same day during business hours. Homes near Silverwood, Farragut, and the highway corridor rely on us for fast repairs and solid installs.",
-      "We see a lot of well systems, septic ties, water heater failures, and new construction as Athol continues to grow between the lakes.",
+      "We see a lot of well systems, septic ties, water heater failures, and new construction as Athol continues to grow between the lakes. When the heater is the failed part, start with [water heater repair and replacement](/services/water-heaters/).",
       "Athol is next door \u2014 typically 10\u201320 minutes from the Spirit Lake shop. Same-day service during business hours is often available because we are already on this side of Farragut, not dispatching up from the valley.",
       "South of Athol, Rathdrum is the next Kootenai County town on the way toward Hayden. See the [Rathdrum plumber](/locations/rathdrum-id) page for [emergency plumbing in Rathdrum](/locations/rathdrum-id).",
     ],
@@ -373,13 +373,13 @@ export const locations: Location[] = [
     state: "Idaho",
     intro: [
       "Priest River sits along the Pend Oreille with a mix of year-round homes, river cabins, and forest-adjacent properties. Preferred Plumbing Solutions serves Priest River for septic-related plumbing, freeze repairs, water heaters, and remodel work.",
-      "Rural systems here often include wells, pressure tanks, and septic that have to work together. We look at the whole picture instead of chasing one symptom.",
+      "Rural systems here often include wells, pressure tanks, and septic that have to work together. We look at the whole picture instead of chasing one symptom. Heater work is [water heater repair and replacement](/services/water-heaters/).",
       "Typically 35\u201350 minutes north from Spirit Lake. We often pair Priest River stops with Oldtown or Newport when the schedule allows.",
     ],
     faqs: [
       {
         q: "Can you work on wells and septic in Priest River?",
-        a: "Yes. River cabins and forest-adjacent homes here commonly run private water and septic. We handle house plumbing, pressure issues, freeze damage, and the piping that has to work with the tank \u2014 and we plan the trip from Spirit Lake so parts are on the truck. Septic plumbing \u2192",
+        a: "Yes. River cabins and forest-adjacent homes here commonly run private water and septic. We handle house plumbing, pressure issues, freeze damage, and the piping that has to work with the tank \u2014 and we plan the trip from Spirit Lake so parts are on the truck.",
       },
       {
         q: "Do you serve Priest River, Idaho?",
@@ -441,21 +441,21 @@ export const locations: Location[] = [
     state: "Idaho",
     intro: [
       "Sandpoint and the Lake Pend Oreille shoreline ask a lot of plumbing systems: cold winters, vacation rentals with heavy use, and cabins that sit empty between seasons. Preferred Plumbing Solutions makes the trip north for work that needs to hold up. If you searched for a plumber near you in Sandpoint, call 208-290-3889 and we will tell you how soon we can be there.",
-      "Radiant heat, boiler rooms, sewer replacements, and freeze-damage repairs are frequent Sandpoint calls. [Sewer line repair cost in North Idaho](/blog/sewer-line-repair-cost-idaho/) is the planning range for a lateral once a camera shows a spot repair or a full replacement. We also support Schweitzer-area properties when access and season allow.",
+      "Radiant heat, boiler rooms, sewer replacements, and freeze-damage repairs are frequent Sandpoint calls. [Sewer line repair cost in North Idaho](/blog/sewer-line-repair-cost-idaho/) is the planning range for a lateral once a camera shows a spot repair or a full replacement. We also support Schweitzer-area properties when access and season allow. For the heater itself, see [water heater repair in Sandpoint](/services/water-heaters/sandpoint-id/) and our [water heater repair and replacement](/services/water-heaters/sandpoint-id/) notes for tank and tankless units.",
       "Typically 50\u201370 minutes north from Spirit Lake, longer in winter on US-95. We schedule Sandpoint as a dedicated trip so parts are on the truck before we leave the shop.",
     ],
     faqs: [
       {
         q: "Do Sandpoint and Bonner County homes need well and septic plumbing?",
-        a: "Often yes, especially outside city sewer. Shoreline cabins and hillside properties mix wells, pressure tanks, and septic with freeze risk from lake-effect cold. We treat those as one system, and radiant heat is a frequent add on Sandpoint remodels and new builds. Radiant heat in Sandpoint country \u2192",
+        a: "Often yes, especially outside city sewer. Shoreline cabins and hillside properties mix wells, pressure tanks, and septic with freeze risk from lake-effect cold. We treat those as one system, and radiant heat is a frequent add on Sandpoint remodels and new builds.",
       },
       {
         q: "Do you serve Sandpoint, Idaho?",
-        a: "Yes. We regularly serve Sandpoint, Idaho from our Spirit Lake shop. Serving Sandpoint and Bonner County with reliable plumbing. We handle everything from radiant heat to sewer lines.",
+        a: "Yes. Preferred Plumbing Solutions serves Sandpoint and the Lake Pend Oreille shoreline from the Spirit Lake shop. The visit is planned as a dedicated trip so the parts for that job are on the truck before we leave.",
       },
       {
         q: "How soon can a plumber get to Sandpoint?",
-        a: "We dispatch from Spirit Lake. We serve Sandpoint and Bonner County with scheduled trips from Spirit Lake. Local codes, lake-effect weather, and seasonal occupancy all factor into how we build and repair systems here. Emergency plumbing is available Sunday through Friday, 7am to 5pm (closed Saturday).",
+        a: "We dispatch from Spirit Lake. The drive is typically 50\u201370 minutes north, longer in winter on US-95, and Sandpoint is booked as a scheduled trip rather than a pop-in. Hours are Sunday through Friday, 7am to 5pm, and Saturday is closed. Call early and we will tell you the next opening honestly.",
       },
       {
         q: "What plumbing work do you do in Sandpoint?",
@@ -485,7 +485,7 @@ export const locations: Location[] = [
       },
       {
         q: "Do Spirit Lake homes usually have wells and septic systems?",
-        a: "Many do. In-town parcels may be on municipal water, but Twin Lakes, Cape Horn, Blanchard Road, and acreage toward Farragut commonly run private wells and septic instead of city sewer. That is different from most Coeur d'Alene neighborhoods. We diagnose house plumbing, pressure tanks, and septic together instead of treating a backup as a simple clog. Spirit Lake septic plumbing \u2192",
+        a: "Many do. In-town parcels may be on municipal water, but Twin Lakes, Cape Horn, Blanchard Road, and acreage toward Farragut commonly run private wells and septic instead of city sewer. That is different from most Coeur d'Alene neighborhoods. We diagnose house plumbing, pressure tanks, and septic together instead of treating a backup as a simple clog.",
       },
       {
         q: "How often should I pump a septic tank in Spirit Lake?",

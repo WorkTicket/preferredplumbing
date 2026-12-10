@@ -1,8 +1,23 @@
-/** City coverage blocks on service hubs — links to /locations/{slug}/ only. */
+/** City coverage blocks on service hubs. Default link is /locations/{slug}/. */
 export type CoverageCity = {
   slug: string;
   blurb: string;
+  /** Replaces the location URL when a service×town page or a section anchor is better. */
+  href?: string;
+  /** Replaces the "City, ST" anchor. */
+  linkLabel?: string;
+  /** Keep a second link to /locations/{slug}/ when href points somewhere else. */
+  keepLocation?: boolean;
 };
+
+function withCityOverrides(
+  cities: CoverageCity[],
+  overrides: Record<string, Partial<CoverageCity>>,
+): CoverageCity[] {
+  return cities.map((city) =>
+    overrides[city.slug] ? { ...city, ...overrides[city.slug] } : { ...city },
+  );
+}
 
 export type ServiceCoverage = {
   heading: string;
@@ -13,19 +28,23 @@ export type ServiceCoverage = {
 const CORE_KOOTENAI: CoverageCity[] = [
   {
     slug: "spirit-lake-id",
-    blurb: "Home base — often the fastest response window during business hours.",
+    blurb:
+      "Home base — often the fastest response window during business hours.",
   },
   {
     slug: "rathdrum-id",
-    blurb: "Short run from the shop; same-day emergency slots are often realistic.",
+    blurb:
+      "Short run from the shop; same-day emergency slots are often realistic.",
   },
   {
     slug: "hayden-id",
-    blurb: "Regular Kootenai County dispatch for lake and inland neighborhoods.",
+    blurb:
+      "Regular Kootenai County dispatch for lake and inland neighborhoods.",
   },
   {
     slug: "post-falls-id",
-    blurb: "Common for new construction, water heaters, and commercial TI work.",
+    blurb:
+      "Common for new construction, water heaters, and commercial TI work.",
   },
   {
     slug: "coeur-dalene-id",
@@ -49,7 +68,8 @@ const ALL_SERVICE_AREAS: CoverageCity[] = [
   },
   {
     slug: "rathdrum-id",
-    blurb: "Prairie new builds where whole-home radiant belongs in the slab window.",
+    blurb:
+      "Prairie new builds where whole-home radiant belongs in the slab window.",
   },
   {
     slug: "hayden-id",
@@ -65,7 +85,8 @@ const ALL_SERVICE_AREAS: CoverageCity[] = [
   },
   {
     slug: "sandpoint-id",
-    blurb: "Lake Pend Oreille winters — strong demand for radiant and snow-melt.",
+    blurb:
+      "Lake Pend Oreille winters — strong demand for radiant and snow-melt.",
   },
   {
     slug: "priest-river-id",
@@ -81,7 +102,8 @@ const ALL_SERVICE_AREAS: CoverageCity[] = [
   },
   {
     slug: "newport-wa",
-    blurb: "Washington-licensed crews for Pend Oreille County heating projects.",
+    blurb:
+      "Washington-licensed crews for Pend Oreille County heating projects.",
   },
   {
     slug: "chattaroy-wa",
@@ -93,7 +115,8 @@ const ALL_SERVICE_AREAS: CoverageCity[] = [
   },
   {
     slug: "moscow-id",
-    blurb: "Palouse installs by appointment — radiant and builder scopes welcome.",
+    blurb:
+      "Palouse installs by appointment — radiant and builder scopes welcome.",
   },
 ];
 
@@ -103,14 +126,22 @@ export const serviceCoverage: Partial<Record<string, ServiceCoverage>> = {
     intro:
       "Emergency plumbing runs Sunday through Friday, 7am to 5pm (closed Saturday). We dispatch from Spirit Lake across the towns below — call 208-290-3889 and we will tell you the soonest truck we can send.",
     cities: [
-      ...CORE_KOOTENAI,
+      ...CORE_KOOTENAI.map((city) =>
+        city.slug === "rathdrum-id"
+          ? {
+              ...city,
+              linkLabel: "Rathdrum plumber and emergency plumbing in Rathdrum",
+            }
+          : { ...city },
+      ),
       {
         slug: "sandpoint-id",
         blurb: "Scheduled northern trips; call early so we can plan the run.",
       },
       {
         slug: "athol-id",
-        blurb: "Next door to Spirit Lake — often 10–20 minutes in light traffic.",
+        blurb:
+          "Next door to Spirit Lake — often 10–20 minutes in light traffic.",
       },
     ],
   },
@@ -124,7 +155,30 @@ export const serviceCoverage: Partial<Record<string, ServiceCoverage>> = {
     heading: "Where we install heated driveways",
     intro:
       "Hydronic heated driveway and snow-melt projects are reviewed across the full Preferred service area — the same towns on our locations list.",
-    cities: ALL_SERVICE_AREAS,
+    cities: withCityOverrides(ALL_SERVICE_AREAS, {
+      "coeur-dalene-id": {
+        href: "/locations/coeur-dalene-id/#heated-driveways-and-radiant-heat-in-cda",
+        linkLabel: "heated driveways in Coeur d'Alene",
+      },
+      "post-falls-id": {
+        href: "/locations/post-falls-id/#heated-driveways-in-post-falls",
+        linkLabel: "heated driveways in Post Falls",
+      },
+      "hayden-id": {
+        linkLabel: "heated driveways in Hayden",
+      },
+      "sandpoint-id": {
+        linkLabel: "heated driveways in Sandpoint",
+      },
+      "spirit-lake-id": {
+        linkLabel: "heated driveways in Spirit Lake",
+      },
+      "moscow-id": {
+        linkLabel: "heated driveways in Moscow",
+        blurb:
+          "A farther Palouse run. Call to check scheduling. We do not promise a date until the site is reviewed.",
+      },
+    }),
   },
   commercial: {
     heading: "Commercial plumbing coverage",
@@ -133,7 +187,8 @@ export const serviceCoverage: Partial<Record<string, ServiceCoverage>> = {
     cities: [
       {
         slug: "post-falls-id",
-        blurb: "Retail corridors and light-commercial TI along the I-90 corridor.",
+        blurb:
+          "Retail corridors and light-commercial TI along the I-90 corridor.",
       },
       {
         slug: "hayden-id",
@@ -141,23 +196,39 @@ export const serviceCoverage: Partial<Record<string, ServiceCoverage>> = {
       },
       {
         slug: "coeur-dalene-id",
-        blurb: "Downtown and lake-corridor commercial plumbing and remodel work.",
+        blurb:
+          "Downtown and lake-corridor commercial plumbing and remodel work.",
+        href: "/locations/coeur-dalene-id/#commercial-plumbing-in-coeur-d-alene",
+        linkLabel: "commercial plumber in Coeur d'Alene",
       },
       {
         slug: "spirit-lake-id",
-        blurb: "Local commercial repairs and small-business installs near the shop.",
+        blurb:
+          "Local commercial repairs and small-business installs near the shop.",
       },
       {
         slug: "rathdrum-id",
-        blurb: "Growing commercial strips with short dispatch from Spirit Lake.",
+        blurb:
+          "Growing commercial strips with short dispatch from Spirit Lake.",
       },
     ],
   },
   "new-construction": {
     heading: "New construction coverage",
     intro:
-      "Rough-in, top-out, final, inspection timing, and early radiant planning for builders and homeowners across every Preferred service town.",
-    cities: ALL_SERVICE_AREAS,
+      "Rough-in, top-out, final, inspection timing, and early radiant planning for builders and homeowners across every Preferred service town. Coeur d'Alene and Rathdrum each have a build page. Their town pages stay linked beside those entries.",
+    cities: withCityOverrides(ALL_SERVICE_AREAS, {
+      "coeur-dalene-id": {
+        href: "/services/new-construction/coeur-dalene-id/",
+        linkLabel: "new construction plumbing in Coeur d'Alene",
+        keepLocation: true,
+      },
+      "rathdrum-id": {
+        href: "/services/new-construction/rathdrum-id/",
+        linkLabel: "new construction plumbing in Rathdrum",
+        keepLocation: true,
+      },
+    }),
   },
   "sewer-line": {
     heading: "Sewer line service area",
@@ -183,40 +254,54 @@ export const serviceCoverage: Partial<Record<string, ServiceCoverage>> = {
     ],
   },
   "water-heaters": {
-    heading: "Water heater service area",
+    heading: "Water heater service by town",
     intro:
-      "Tank repair, replacement, and installs across our service towns, including Sandpoint and Spirit Lake:",
+      "Tank repair, replacement, and installs across our service towns, including Sandpoint and Spirit Lake. A town with its own water heater page is linked there. Every other line goes to the location page.",
     cities: [
+      {
+        slug: "rathdrum-id",
+        blurb: "Common same-week install corridor from the shop.",
+        href: "/services/water-heaters/rathdrum-id/",
+        linkLabel: "water heater repair in Rathdrum",
+      },
+      {
+        slug: "sandpoint-id",
+        blurb: "Northern trips staged with parts on the truck.",
+        href: "/services/water-heaters/sandpoint-id/",
+        linkLabel: "water heater repair in Sandpoint",
+      },
       {
         slug: "spirit-lake-id",
         blurb: "Same-day swaps during business hours are often realistic.",
       },
       {
-        slug: "sandpoint-id",
-        blurb: "Northern trips staged with parts on the truck.",
-      },
-      {
-        slug: "rathdrum-id",
-        blurb: "Common same-week install corridor from the shop.",
+        slug: "post-falls-id",
+        blurb:
+          "New construction and replacement tanks for growing neighborhoods.",
       },
       {
         slug: "hayden-id",
         blurb: "Hard-water scale shortens tank life — flushing matters here.",
       },
       {
-        slug: "post-falls-id",
-        blurb: "New construction and replacement tanks for growing neighborhoods.",
-      },
-      {
         slug: "coeur-dalene-id",
         blurb: "Residential and light-commercial water heater work.",
+      },
+      {
+        slug: "athol-id",
+        blurb:
+          "Next door to Spirit Lake, so a water heater call is a short run during business hours.",
+      },
+      {
+        slug: "priest-river-id",
+        blurb:
+          "Northern trips planned from Spirit Lake so the parts are on the truck.",
       },
     ],
   },
   "drain-cleaning": {
     heading: "Drain cleaning coverage",
-    intro:
-      "Sinks, showers, toilets, and main lines across the towns we serve:",
+    intro: "Sinks, showers, toilets, and main lines across the towns we serve:",
     cities: CORE_KOOTENAI.concat([
       {
         slug: "sandpoint-id",

@@ -167,7 +167,7 @@ export const postFalls: TownContent = {
         },
         {
           "t": "p",
-          "html": "Planning a <a href=\"/services/water-heaters/\">water heater replacement</a>? Read about <a href=\"/blog/water-heater-installation-cost-idaho/\">water heater replacement cost in Idaho</a> before you call."
+          "html": "Planning <a href=\"/services/water-heaters/\">water heater repair and replacement</a>? Read about <a href=\"/blog/water-heater-installation-cost-idaho/\">water heater replacement cost in Idaho</a> before you call."
         }
       ]
     },

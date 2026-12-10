@@ -38,7 +38,7 @@ export const blogPosts: BlogPost[] = [
       'Commercial properties use the same approach for parking lots, entryways, and loading docks. Ice-free access matters for restaurants, clinics, and retail shops that cannot afford closed doors after a storm.',
       '## Is a heated driveway worth it?',
       'Is it worth it? For homeowners who care about safety, concrete that lasts, and not spending winters behind a shovel, yes, especially on steep lots, shaded approaches, and properties with a lot of freeze-thaw. The upfront cost is real. So is the annual hassle of fighting ice.',
-      'Preferred Plumbing Solutions designs and installs hydronic systems across North Idaho. If you want a straight look at your driveway, boiler capacity, and budget options, call us for a free [heated driveway](/services/heated-driveways) estimate in [Spirit Lake](/locations/spirit-lake-id), Coeur d\'Alene, Post Falls, Sandpoint, and the surrounding communities. For storm-night sizing, read [how heated driveways handle Spirit Lake and Coeur d\'Alene snow](/blog/heated-driveway-snow-loads-spirit-lake).',
+      'Preferred Plumbing Solutions designs and installs hydronic systems across North Idaho. If you want a straight look at your driveway, boiler capacity, and budget options, call us for a free [heated driveway installation in North Idaho](/services/heated-driveways/) estimate in [Spirit Lake](/locations/spirit-lake-id), Coeur d\'Alene, Post Falls, Sandpoint, and the surrounding communities. For storm-night sizing, read [how heated driveways handle Spirit Lake and Coeur d\'Alene snow](/blog/heated-driveway-snow-loads-spirit-lake).',
     ],
   },
   {
@@ -95,7 +95,7 @@ export const blogPosts: BlogPost[] = [
       'Preventative maintenance is where commercial plumbing pays for itself. Scheduled inspections, water heater flushing, and drain maintenance catch small issues before they shut a kitchen or lobby. Ask if your contractor offers a maintenance plan, or only break/fix service.',
       'Coordination with general contractors and property managers is another big difference. Clear timelines, material lead times, and change-order communication keep tenant improvements and new builds on schedule. We work alongside builders across Spirit Lake, Coeur d\'Alene, Post Falls, Hayden, and Rathdrum.',
       'Pricing should be clear. You want a scope that lists fixtures, equipment, and exclusions, not a vague lump sum. Commercial work varies too much for one-size bids. A walkthrough and plan review should come before any serious number.',
-      'Preferred Plumbing Solutions handles commercial plumbing across North Idaho with decades of combined trade experience. If you need a contractor for a restaurant build-out, medical remodel, retail TI, or ongoing facility work, call 208-290-3889 for a commercial plumbing consultation.',
+      'Preferred Plumbing Solutions handles commercial plumbing across North Idaho with decades of combined trade experience. See our [commercial plumbing services](/services/commercial/). If you need a contractor for a restaurant build-out, medical remodel, retail TI, or ongoing facility work, call 208-290-3889 for a commercial plumbing consultation.',
     ],
   },
   {
@@ -322,6 +322,7 @@ export const blogPosts: BlogPost[] = [
     },
     content: [
       'Looking for water heater repair near me in North Idaho? Replacing a water heater is one of the most common plumbing jobs we handle in Spirit Lake, Coeur d\'Alene, Post Falls, and Rathdrum. Cost depends on the type of unit, your home setup, and whether permits are required.',
+      'Need a water heater replaced? See our [water heater replacement and installation service](/services/water-heaters/). [In Rathdrum](/services/water-heaters/rathdrum-id/) the local page covers tank and tankless work. [In Sandpoint](/services/water-heaters/sandpoint-id/) the trip is scheduled from Spirit Lake.',
       '## Tank water heater install cost',
       'A standard 40 to 50 gallon tank water heater typically runs $900 to $1,800 installed in the Spirit Lake area, including the unit, labor, and basic hookups. Gas models cost a bit more than electric because of venting.',
       '## Tankless water heater install cost',
@@ -330,6 +331,7 @@ export const blogPosts: BlogPost[] = [
       'Extra costs may include permit fees ($50 to $150), upgraded venting, gas line extensions, or electrical panel work for electric units. We give you a detailed quote before any work begins.',
       'Hard water in the Idaho Panhandle can shorten water heater life. Annual flushing and a water softener can stretch your investment. We help you pick the right model for your household size and budget.',
       'Call Preferred Plumbing Solutions for a free estimate on water heater installation in Spirit Lake, Coeur d\'Alene, Post Falls, and surrounding areas. If you are in Rathdrum, start with [water heater repair in Rathdrum](/services/water-heaters/rathdrum-id/).',
+      'Need a water heater replaced? See our [water heater replacement and installation service](/services/water-heaters/) for the North Idaho overview. [In Rathdrum](/services/water-heaters/rathdrum-id/) the shop is a short run up Highway 41. [In Sandpoint](/services/water-heaters/sandpoint-id/) we plan a dedicated trip and pack the truck before we leave.',
     ],
   },
   {
@@ -414,6 +416,7 @@ export const blogPosts: BlogPost[] = [
       'Fixture installation comes during trim-out after drywall and flooring. We install water heaters, sinks, toilets, showers, and connect appliances per the design plans.',
       'Planning radiant heat or a heated driveway? Build those hydronic systems in during the slab and rough-in phases. Retrofits cost more and disrupt more.',
       'Preferred Plumbing Solutions works with custom home builders, developers, and architects across Spirit Lake, Coeur d\'Alene, Post Falls, and the Idaho Panhandle. We handle everything from single-family homes to multi-unit projects.',
+      'Two town pages go further than this guide: [new construction plumbing in Coeur d\'Alene](/services/new-construction/coeur-dalene-id/) for hillside, infill, and lake-corridor lots, and [new construction plumbing in Rathdrum](/services/new-construction/rathdrum-id/) for prairie wells, septic, and shop slabs.',
     ],
   },
   {
@@ -470,7 +473,7 @@ export const blogPosts: BlogPost[] = [
       'Check the anode rod if your unit is over 3 years old. That sacrificial rod helps prevent tank corrosion. Replacing a worn rod can add years to your water heater\'s life.',
       '## Insulate pipes before the freeze',
       'Insulate exposed hot water pipes in unheated areas like crawl spaces and garages. Pipe insulation cuts heat loss and helps hot water reach fixtures faster.',
-      'If your water heater is over 10 years old, think about replacement before winter hits, and ask if tankless is a better long-term fit for your household. Preferred Plumbing Solutions offers water heater installation across Spirit Lake and North Idaho.',
+      'If your water heater is over 10 years old, think about replacement before winter hits, and ask if tankless is a better long-term fit for your household. Preferred Plumbing Solutions offers water heater installation across Spirit Lake and North Idaho. Cabins and rentals farther north are covered on [water heater repair in Sandpoint](/services/water-heaters/sandpoint-id/).',
     ],
   },
   {
@@ -499,7 +502,7 @@ export const blogPosts: BlogPost[] = [
       'Heat rises from the floor, warming people and objects in the room. Tile in a Spirit Lake bathroom stops feeling like a slab of ice in January. Big glass toward Twin Lakes or Coeur d\'Alene Lake still loses heat, but you are not fighting a vent that dumps hot air at the ceiling while your feet stay cold. Systems run quieter and cleaner than forced air. No ducts means less dust. Hidden tubing frees wall space.',
       'Well and septic properties — common around Spirit Lake, Athol, and Blanchard — often sit on slabs or over crawl spaces that forced air never quite comforts. Radiant is a mechanical answer to that layout, not a decorator upgrade. For how it compares to a furnace, read [radiant heat vs. forced air](/blog/radiant-heat-vs-forced-air-idaho). For whether the bid is worth it on your house, [is radiant floor heating worth it in Idaho](/blog/is-radiant-floor-heating-worth-it-idaho).',
       '## New construction vs. retrofit',
-      'New builds put tubing in during the slab or subfloor phase. That is the lowest-cost path to whole-home radiant and the only practical time to add a [heated driveway](/services/heated-driveways) zone without tearing out pavement. Existing homes can add radiant to bathrooms, basements, or individual rooms. Full-house retrofits are possible; they cost more and disrupt more. We will tell you if a hybrid is the smarter spend.',
+      'New builds put tubing in during the slab or subfloor phase. That is the lowest-cost path to whole-home radiant and the only practical time to add a [heated driveway installation in North Idaho](/services/heated-driveways/) without tearing out pavement. Existing homes can add radiant to bathrooms, basements, or individual rooms. Full-house retrofits are possible; they cost more and disrupt more. We will tell you if a hybrid is the smarter spend.',
       'The same hydronic plant can support snow-melt if it is sized for storm-night load. See [how heated driveways handle Spirit Lake and Coeur d\'Alene snow](/blog/heated-driveway-snow-loads-spirit-lake) before you assume leftover boiler capacity is enough.',
       'Preferred Plumbing Solutions designs and installs [radiant heat](/services/radiant-heat) throughout Spirit Lake, Coeur d\'Alene, and the Idaho Panhandle. Call 208-290-3889. We will walk the house or the plans and tell you what the loops, the boiler, and the zones need to look like — not a square-foot guess from a website.',
     ],
