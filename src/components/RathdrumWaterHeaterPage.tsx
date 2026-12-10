@@ -115,13 +115,13 @@ export function RathdrumWaterHeaterPage() {
                   be fixed. Preferred Plumbing Solutions repairs and replaces
                   tank and tankless water heaters for homes and businesses
                   across Rathdrum and the Rathdrum Prairie. We&apos;re a
-                  owner-operated shop based in Spirit Lake, usually 20–30 minutes
-                  north of town on Highway 41.
+                  owner-operated shop based in Spirit Lake, usually 20–30
+                  minutes north of town on Highway 41.
                 </p>
                 <p>
                   <strong>Hours, straight up:</strong> Sunday through Friday,
-                  7am–5pm. Closed Saturday. We are not an overnight
-                  service. If your heater quits, call early in the day at{" "}
+                  7am–5pm. Closed Saturday. We are not an overnight service. If
+                  your heater quits, call early in the day at{" "}
                   <a href={site.phoneHref}>{site.phone}</a> and we&apos;ll tell
                   you honestly how soon a truck can get there.
                 </p>
@@ -348,6 +348,14 @@ export function RathdrumWaterHeaterPage() {
               water heater installation &amp; replacement
             </a>{" "}
             page.
+          </p>
+          <p>
+            Building a new Rathdrum home and placing the heater during rough-in?
+            That scope is{" "}
+            <a href="/services/new-construction/rathdrum-id/">
+              new construction plumbing in Rathdrum
+            </a>
+            .
           </p>
         </div>
       </section>

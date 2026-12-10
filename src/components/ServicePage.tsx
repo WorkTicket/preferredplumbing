@@ -4,15 +4,12 @@ import { serviceDepth } from "@/data/service-depth";
 import { services } from "@/data/services";
 import { projectPhotos, type ProjectPhoto } from "@/data/gallery";
 import { locations } from "@/data/locations";
-import {
-  emergencyChecklist,
-  serviceCoverage,
-} from "@/data/service-coverage";
+import { emergencyChecklist, serviceCoverage } from "@/data/service-coverage";
 import { getPostsForService } from "@/data/blog";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
-import { BlogRichText } from "./BlogRichText";
+import { BlogRichText, markdownToPlain } from "./BlogRichText";
 import { QuoteBand, quoteIssueForService } from "./QuoteBand";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
@@ -61,8 +58,7 @@ export function ServicePage({ slug }: { slug: string }) {
   const [heroWidth, heroHeight] = portraitHeroSizes[slug] ?? [1536, 1024];
   const photos = [...new Set(page.photos)].map(findPhoto);
   const coverage = serviceCoverage[slug];
-  const h1 =
-    seoH1(`/services/${slug}/`) || serviceH1[slug] || service.title;
+  const h1 = seoH1(`/services/${slug}/`) || serviceH1[slug] || service.title;
   const ctaLabel = page.ctaLabel || "Request an estimate";
   const quoteHref = "#quote-end";
   const quoteIssue = quoteIssueForService(slug);
@@ -130,7 +126,7 @@ export function ServicePage({ slug }: { slug: string }) {
             mainEntity: page.faqs.map((f) => ({
               "@type": "Question",
               name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
+              acceptedAnswer: { "@type": "Answer", text: markdownToPlain(f.a) },
             })),
           },
         ]}
@@ -223,8 +219,25 @@ export function ServicePage({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {page.sections?.map((section) => (
+        <section key={section.id} id={section.id} className="section">
+          <div className="wrap prose town-copy">
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <BlogRichText key={paragraph} text={paragraph} />
+            ))}
+          </div>
+        </section>
+      ))}
+
       {coverage && (
-        <section className="section tint">
+        <section
+          className="section tint"
+          id={coverage.heading
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "")}
+        >
           <div className="wrap">
             <div className="sectionhead">
               <div>
@@ -239,12 +252,22 @@ export function ServicePage({ slug }: { slug: string }) {
                   (item) => item.slug === city.slug,
                 );
                 if (!location) return null;
+                const label =
+                  city.linkLabel ??
+                  `${location.city}, ${location.state === "Idaho" ? "ID" : "WA"}`;
                 return (
                   <li key={city.slug}>
-                    <a href={`/locations/${city.slug}/`}>
-                      {location.city},{" "}
-                      {location.state === "Idaho" ? "ID" : "WA"}
+                    <a href={city.href ?? `/locations/${city.slug}/`}>
+                      {label}
                     </a>
+                    {city.keepLocation ? (
+                      <>
+                        {" "}
+                        <a href={`/locations/${city.slug}/`}>
+                          {location.city} location page
+                        </a>
+                      </>
+                    ) : null}
                     <span>{city.blurb}</span>
                   </li>
                 );
@@ -266,7 +289,14 @@ export function ServicePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="section tint">
+      <section
+        className="section tint"
+        id={
+          slug === "heated-driveways"
+            ? "what-the-driveway-estimate-needs"
+            : undefined
+        }
+      >
         <div className="wrap">
           <div className="svc-process">
             <div>
@@ -352,7 +382,7 @@ export function ServicePage({ slug }: { slug: string }) {
               {page.faqs.map((item) => (
                 <details key={item.q}>
                   <summary>{item.q}</summary>
-                  <p>{item.a}</p>
+                  <BlogRichText text={item.a} />
                 </details>
               ))}
             </div>

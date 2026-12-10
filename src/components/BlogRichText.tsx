@@ -7,6 +7,11 @@ function withTrailingSlash(href: string): string {
   return href.endsWith("/") ? href : `${href}/`;
 }
 
+/** Visible text of a markdown string. FAQ JSON-LD uses this so it matches the page. */
+export function markdownToPlain(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
 export function BlogRichText({ text }: { text: string }) {
   const parts: ReactNode[] = [];
   const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;

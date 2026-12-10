@@ -16,6 +16,8 @@ export type ServicePageContent = {
   ctaLabel?: string;
   /** Put the estimate CTA before Call in the hero. */
   estimateFirst?: boolean;
+  /** Extra prose blocks. Added without replacing intro, features, or FAQs. */
+  sections?: { id: string; heading: string; paragraphs: string[] }[];
 };
 
 export const servicePages: Record<string, ServicePageContent> = {
@@ -608,6 +610,31 @@ export const servicePages: Record<string, ServicePageContent> = {
       {
         "q": "How much does it cost?",
         "a": "It depends on the size of the area, whether the driveway is a new pour or a retrofit, and the heat source. We do not publish a flat price. Call 208-290-3889 for a free estimate, Sunday through Friday, 7am–5pm. We are closed Saturday."
+      },
+      {
+        "q": "Do you install heated driveways in Coeur d'Alene, Post Falls, or Moscow?",
+        "a": "Coeur d'Alene and Post Falls are regular North Idaho runs. See [heated driveways in Coeur d'Alene](/locations/coeur-dalene-id/#heated-driveways-and-radiant-heat-in-cda) and [heated driveways in Post Falls](/locations/post-falls-id/#heated-driveways-in-post-falls). Moscow is a farther Palouse trip: call to check scheduling. We do not promise a date until we have looked at the site."
+      },
+      {
+        "q": "What does a heated driveway estimate need?",
+        "a": "Dimensions, photos of the approach, whether the surface is new or a replacement, drainage notes, and the heat source you have or expect to install. The checklist is in [What the driveway estimate needs](/services/heated-driveways/#what-the-driveway-estimate-needs)."
+      },
+      {
+        "q": "Is a heated driveway worth it in North Idaho winters?",
+        "a": "On a steep, shaded, or heavily used approach, many owners decide the shoveling and the salt damage are the larger cost. The tradeoffs are in [is a heated driveway worth it in North Idaho winters](/blog/heated-driveway-worth-it-north-idaho/)."
+      },
+      {
+        "q": "How much does a heated driveway cost?",
+        "a": "It depends on size, heat source, and site prep. We quote after seeing the site. See the [heated driveway cost guide](/blog/heated-driveway-cost-north-idaho/) for what belongs in the budget. We do not publish a dollar figure on this page."
+      }
+    ],
+    "sections": [
+      {
+        "id": "plan-it-before-the-pour",
+        "heading": "Plan it before the pour",
+        "paragraphs": [
+          "Snow-melt tubing has to be in place before the driveway concrete is poured. If a house is still in planning, talk about the approach at the same time as the underground plumbing. A finished drive means demolition if the tubing was skipped. The plumbing scope for the house is [new construction plumbing](/services/new-construction/), and hillside or lake-corridor builds are on [new construction plumbing in Coeur d'Alene](/services/new-construction/coeur-dalene-id/). Bring the pour window with the driveway dimensions so both parts of the job can land on the same slab date. We still quote the driveway only after we see the site."
+        ]
       }
     ],
     "related": [
@@ -1122,6 +1149,16 @@ export const servicePages: Record<string, ServicePageContent> = {
         "a": "Yes. We take care of all permits and inspections so you don't have to deal with the paperwork."
       }
     ],
+    "sections": [
+      {
+        "id": "trenchless-sewer-repair-vs-replacement",
+        "heading": "Trenchless sewer repair vs replacement",
+        "paragraphs": [
+          "Trenchless work and an open trench are both real options, and the camera is what picks. Pipe bursting, and in some cases lining, rebuilds a line from access pits instead of opening the whole yard. That is often the better path when the existing route and grade can stay and you want to spare a driveway, a lawn, or a row of trees. It is not automatically the cheaper path. Rocky ground, a severe sag, or a line that has already left its original path can make bursting the wrong tool.",
+          "An open trench is the honest fix when the route or the slope has to change, or when the run is short enough that pits would disturb almost as much ground. Trenchless means less surface restoration, not zero digging. The longer comparison is [trenchless sewer repair versus traditional replacement](/blog/trenchless-sewer-repair-north-idaho/). We state only what that guide already states, and the bid still follows the camera."
+        ]
+      }
+    ],
     "related": [
       "emergency",
       "drain-cleaning",
@@ -1140,7 +1177,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "Tankless water heaters heat water on demand instead of storing it. You stop running out mid-shower, and you free up the space a bulky tank used to take.",
       "A tankless (on-demand) unit only fires when you open a hot tap, rather than keeping 40 to 50 gallons hot all day. That means lower energy bills, a longer lifespan than most tanks, and hot water that keeps coming.",
-      "We install, repair, and replace tankless systems across North Idaho, and we help size the right unit for your household or business."
+      "We install, repair, and replace tankless systems across North Idaho, and we help size the right unit for your household or business. For tank repairs and full replacements, start with [water heater repair and replacement](/services/water-heaters/)."
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -1341,6 +1378,49 @@ export const servicePages: Record<string, ServicePageContent> = {
       {
         "q": "Can I install a water heater myself?",
         "a": "You can, but we don't recommend it. Professional installation means code compliance, safety, and a valid warranty."
+      },
+      {
+        "q": "Do you repair as well as replace water heaters?",
+        "a": "Yes. A fitting, a drain valve, a thermostat, an element, or a relief valve is often a repair. Water coming through the tank shell is a replacement. Age, where the water shows up, sediment noise, and whether you have no hot water or only lukewarm water are the cues in the repair-or-replace section above."
+      },
+      {
+        "q": "What is the difference between a tank and a tankless water heater?",
+        "a": "A tank stores hot water and is usually the simpler swap. A tankless unit heats on demand and has to be sized for cold inlet water plus the gas or electric service in the house. We choose after we see the setup. More is on our [tankless water heaters](/services/tankless-water-heaters/) page."
+      },
+      {
+        "q": "How soon can you come for a water heater?",
+        "a": "Same-day is often possible during business hours, Sunday through Friday, 7am–5pm. Call early. Saturday is closed, and we are not an overnight service."
+      },
+      {
+        "q": "Do you work on gas and electric water heaters?",
+        "a": "Yes. We repair and replace gas and electric tank heaters, and gas or electric tankless units when the fuel supply and the venting can support them."
+      },
+      {
+        "q": "What hours do you work on water heaters?",
+        "a": "Sunday through Friday, 7am–5pm. Saturday is closed. We are not an overnight service."
+      },
+      {
+        "q": "Do you service hard-water sediment problems?",
+        "a": "Yes. Scale and sediment are a common reason a tank rumbles or takes longer to recover. Published hardness figures stay in the [hard water guide](/guides/hard-water-north-idaho/). We do not print a grains number here."
+      },
+      {
+        "q": "Can you install a water heater in a new build?",
+        "a": "Yes. The heater location, the vent, and the fuel are easier to rough in while the walls are open. See [new construction plumbing in Coeur d'Alene](/services/new-construction/coeur-dalene-id/) and [new construction plumbing in Rathdrum](/services/new-construction/rathdrum-id/), or start with [new construction plumbing](/services/new-construction/)."
+      },
+      {
+        "q": "Do you give a free water heater estimate?",
+        "a": "Yes. Call 208-290-3889 or use the form on this page. We explain the scope before any work starts."
+      }
+    ],
+    "sections": [
+      {
+        "id": "repair-or-replace",
+        "heading": "Repair or replace?",
+        "paragraphs": [
+          "A water heater does not automatically need a new tank. Start with the age of the unit and with where any water is showing up. A drip at a fitting, at the drain valve, or at the relief valve is often a repair. Water leaving the shell of the tank, especially around the base, usually means the vessel is finished and has to be replaced.",
+          "Sediment is the other fork. Rumbling, popping, rusty hot water, and a heater that takes longer every season to recover are signs the bottom is packed with scale. No hot water at all is a different complaint than water that is only lukewarm. No hot water can be an element, a thermostat, a thermocouple, or a gas valve. Lukewarm water that disappears after one shower can be a failed lower element, a broken dip tube, or a tank that is simply too small for the house.",
+          "We look at those cues on site and say whether a repair will hold. Two longer pieces, if you want them before we roll, are [should you repair or replace your water heater](/blog/water-heater-repair-or-replace/) and [why a water heater is leaking](/blog/why-is-my-water-heater-leaking/). Nothing on this page is a price. The estimate comes after we see the unit."
+        ]
       }
     ],
     "related": [

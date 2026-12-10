@@ -519,7 +519,9 @@ export default function Page() {
             </h2>
             <p>
               Based in Spirit Lake and serving North Idaho and nearby Eastern
-              Washington. For a{" "}
+              Washington. The{" "}
+              <a href="/locations/spirit-lake-id/">Spirit Lake plumber</a> page
+              is home base. For a{" "}
               <a href="/locations/rathdrum-id/">Rathdrum plumber</a>, including{" "}
               <a href="/locations/rathdrum-id/">
                 emergency plumbing in Rathdrum
@@ -538,10 +540,17 @@ export default function Page() {
                 "athol-id",
               ].map((slug) => {
                 const town = locations.find((l) => l.slug === slug);
+                const mainTown =
+                  slug === "spirit-lake-id" ||
+                  slug === "post-falls-id" ||
+                  slug === "coeur-dalene-id" ||
+                  slug === "hayden-id" ||
+                  slug === "rathdrum-id" ||
+                  slug === "sandpoint-id";
                 return town ? (
                   <span key={slug}>
-                    {slug === "spirit-lake-id" || slug === "rathdrum-id" ? (
-                      <a href={`/locations/${slug}/`}>{town.city}</a>
+                    {mainTown ? (
+                      <a href={`/locations/${slug}/`}>Plumber in {town.city}</a>
                     ) : (
                       town.city
                     )}

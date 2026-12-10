@@ -90,7 +90,7 @@ export const coeurDalene: TownContent = {
         },
         {
           "t": "p",
-          "html": "<strong>Growth and new construction.</strong> CDA keeps building: custom homes on the hillsides, infill downtown, and subdivisions on the north side and along the river. We do <a href=\"/services/new-construction/\">new construction plumbing in Coeur d'Alene</a> from underground and rough-in through top-out, gas, water heater and finish. We coordinate with general contractors and schedule around their inspections. Owner-builders are welcome. Our <a href=\"/blog/new-construction-plumbing-guide-idaho/\">new construction plumbing guide for Idaho</a> explains the sequence."
+          "html": "<strong>Growth and new construction.</strong> CDA keeps building: custom homes on the hillsides, infill downtown, and subdivisions on the north side and along the river. We do <a href=\"/services/new-construction/\">new construction plumbing</a> from underground and rough-in through top-out, gas, water heater and finish. We coordinate with general contractors and schedule around their inspections. Owner-builders are welcome. Our <a href=\"/blog/new-construction-plumbing-guide-idaho/\">new construction plumbing guide for Idaho</a> explains the sequence. Site notes for hillside, infill, and lake-corridor lots are on <a href=\"/services/new-construction/coeur-dalene-id/\">new construction plumbing in Coeur d'Alene</a>."
         },
         {
           "t": "slot",
@@ -104,7 +104,7 @@ export const coeurDalene: TownContent = {
       "blocks": [
         {
           "t": "p",
-          "html": "Restaurants, retail spaces, and offices in Coeur d'Alene call us for fixture repairs, water heaters, backed-up drains, gas lines, tenant improvements, backflow prevention, and grease traps. We give a clear scope up front and schedule the work around business hours when we can. The full list is on our <a href=\"/services/commercial/\">commercial plumber in Coeur d'Alene</a> page. See <a href=\"/blog/commercial-plumbing-contractor-north-idaho/\">what to look for in a commercial plumbing contractor in North Idaho</a>."
+          "html": "Restaurants, retail spaces, and offices in Coeur d'Alene call us for fixture repairs, water heaters, backed-up drains, gas lines, tenant improvements, backflow prevention, and grease traps. We give a clear scope up front and schedule the work around business hours when we can. The full list of <a href=\"/services/commercial/\">commercial plumbing services</a> is on that hub. See <a href=\"/blog/commercial-plumbing-contractor-north-idaho/\">what to look for in a commercial plumbing contractor in North Idaho</a>."
         },
         {
           "t": "ul",
@@ -235,7 +235,7 @@ export const coeurDalene: TownContent = {
   "faqs": [
     {
       "q": "Do you do new construction plumbing in Coeur d'Alene?",
-      "a": "Yes. We plumb new homes and additions in CDA from underground and rough-in through top-out and final. We work with general contractors and owner-builders and schedule around their inspections."
+      "a": "Yes. We plumb new homes and additions in CDA from underground and rough-in through top-out and final. We work with general contractors and owner-builders and schedule around their inspections. The local build page is [new construction plumbing in Coeur d'Alene](/services/new-construction/coeur-dalene-id/)."
     },
     {
       "q": "Do you take emergency calls outside business hours in Coeur d'Alene?",

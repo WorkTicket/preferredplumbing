@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { CustomerReviews, LocalResources } from "./Authority";
+import { BlogRichText, markdownToPlain } from "./BlogRichText";
 import { QuoteForm } from "./QuoteForm";
 
 const ALSO_SERVING = [
@@ -29,21 +30,11 @@ function blockVisible(block: Block, fill: Fillin): boolean {
   return Boolean(fill.review);
 }
 
-function TownBlocks({
-  blocks,
-  fill,
-}: {
-  blocks: Block[];
-  fill: Fillin;
-}) {
+function TownBlocks({ blocks, fill }: { blocks: Block[]; fill: Fillin }) {
   return blocks.map((block, index) => renderBlock(block, index, fill));
 }
 
-function renderBlock(
-  block: Block,
-  index: number,
-  fill: Fillin,
-): ReactNode {
+function renderBlock(block: Block, index: number, fill: Fillin): ReactNode {
   if (!blockVisible(block, fill)) return null;
   switch (block.t) {
     case "p":
@@ -85,7 +76,8 @@ function renderBlock(
           />
         );
       }
-      if (block.slot === "job" && fill.job) return <p key={index}>{fill.job}</p>;
+      if (block.slot === "job" && fill.job)
+        return <p key={index}>{fill.job}</p>;
       if (block.slot === "commercial" && fill.commercial) {
         return <p key={index}>{fill.commercial}</p>;
       }
@@ -138,7 +130,10 @@ export function TownPage({ town }: { town: TownContent }) {
             mainEntity: town.faqs.map((faq) => ({
               "@type": "Question",
               name: faq.q,
-              acceptedAnswer: { "@type": "Answer", text: faq.a },
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: markdownToPlain(faq.a),
+              },
             })),
           },
           {
@@ -214,7 +209,9 @@ export function TownPage({ town }: { town: TownContent }) {
       </section>
 
       {town.sections.map((section) => {
-        const visible = section.blocks.some((block) => blockVisible(block, fill));
+        const visible = section.blocks.some((block) =>
+          blockVisible(block, fill),
+        );
         if (!visible) return null;
         return (
           <section key={section.id} id={section.id} className="section">
@@ -242,7 +239,7 @@ export function TownPage({ town }: { town: TownContent }) {
             {town.faqs.map((faq) => (
               <details key={faq.q}>
                 <summary>{faq.q}</summary>
-                <p>{faq.a}</p>
+                <BlogRichText text={faq.a} />
               </details>
             ))}
           </div>
