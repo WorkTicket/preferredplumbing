@@ -14,6 +14,7 @@ import {
   getRelatedPosts,
 } from "@/data/blog";
 import { relatedLinksBySlug } from "@/data/blog/related-links";
+import { credentialBadge } from "@/data/facts";
 import { site } from "@/data/site";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
@@ -294,7 +295,7 @@ export default async function BlogPostPage({
               </a>
               <ul>
                 <li>
-                  <Icon name="shield" /> Licensed &amp; insured
+                  <Icon name="shield" /> {credentialBadge()}
                 </li>
                 <li>
                   <Icon name="users" /> Owner-operated

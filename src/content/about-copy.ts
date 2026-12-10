@@ -25,7 +25,7 @@ export const aboutSections: { id: string; heading: string; paragraphs: string[] 
       heading: "How we work",
       paragraphs: [
         "The company is owner-operated. You talk with the people doing the work, from the first call through the day on site. Estimates are free. We explain the job before starting: what failed or what you want built, what we propose to do, and what it will cost, before tools come out of the truck for the repair or the install.",
-        "Licensed and insured is the standard we already state on the site. We pull permits when the work requires them and we meet the inspector. We do not publish a license number on this page until that number is confirmed and added to the facts file that drives this site. Insurance wording on the site is the same phrase you already see in the footer: licensed and insured.",
+        "We pull permits when the work requires them and we meet the inspector. We do not publish a license number.",
         "Materials and layout are part of the explanation, not a surprise at the end. If a heater should be repaired instead of replaced, or a radiant zone does not belong in the bid, we say that. If we are the wrong trade for part of the job, we say that too.",
       ],
     },

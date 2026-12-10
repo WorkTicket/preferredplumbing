@@ -11,7 +11,7 @@ export const faqs = [
   },
   {
     q: "Are your plumbers licensed and insured?",
-    a: "Absolutely. Every one of our technicians is fully licensed, insured, and background checked.",
+    a: "Absolutely. Every one of our technicians is fully licensed, insured, bonded, and background checked.",
     category: "Working with Preferred",
   },
   {

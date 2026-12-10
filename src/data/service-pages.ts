@@ -1,6 +1,12 @@
 // Per-service page content (hero copy, intro, feature cards, FAQs, related
 // services) and the curated project photos for each service page.
 // Photos are listed by filename stem and resolved against src/data/gallery.ts.
+import {
+  fixtureBrandSentence,
+  pumpBrandSentence,
+  tanklessBrandSentence,
+  waterHeaterBrandSentence,
+} from "./facts";
 export type ServicePageContent = {
   title: string;
   lead: string;
@@ -28,7 +34,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "A bathroom remodel can make the morning routine a lot easier. We handle complete bathroom remodel plumbing throughout Spirit Lake, Rathdrum, Hayden, Post Falls, and across North Idaho.",
       "We understand what works in North Idaho homes: the climate, aging infrastructure in older houses, and what people want in a modern bath. Powder room update or full master suite, we handle it.",
-      "We work with homeowners, designers, and contractors so the new bathroom looks good and functions well. Permits and inspections included."
+      "We work with homeowners, designers, and contractors so the new bathroom looks good and functions well. Permits and inspections included.",
+      fixtureBrandSentence,
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -655,7 +662,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "introHeading": "A Kitchen That Works as Hard as You Do",
     "intro": [
       "A kitchen remodel is one of the best investments you can make in a home. We handle the plumbing side in Spirit Lake, Rathdrum, Hayden, Post Falls, and across the region.",
-      "New cabinets and counters only work if the plumbing is right. Layout, appliance hookups, and drain lines all have to fit. That is the part we own."
+      "New cabinets and counters only work if the plumbing is right. Layout, appliance hookups, and drain lines all have to fit. That is the part we own.",
+      fixtureBrandSentence,
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -873,7 +881,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "Hydronic radiant floor heating warms the structure from the floor up — quiet zones, even comfort, and a system designed around how the house is built. Preferred focuses on substantial hydronic projects: whole-home and multi-zone installs, custom builds, shop and garage slabs, carefully evaluated retrofits, and the boiler and controls that make the loops reliable.",
       "New construction is the highest-value path. Tubing goes in with the slab or subfloor while plans are still flexible. Retrofit work starts with an honest look at flooring, access, heated area, and whether a full-home or partial-zone approach makes sense for the property.",
-      "We quote from project details — stage of the build, heated area, timing, and any existing heat source — across every Preferred service town in North Idaho and Eastern Washington. Farther properties are planned as project days."
+      "We quote from project details — stage of the build, heated area, timing, and any existing heat source — across every Preferred service town in North Idaho and Eastern Washington. Farther properties are planned as project days.",
+      pumpBrandSentence,
     ],
     "featuresHeading": "Projects we evaluate.",
     "features": [
@@ -1177,7 +1186,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "Tankless water heaters heat water on demand instead of storing it. You stop running out mid-shower, and you free up the space a bulky tank used to take.",
       "A tankless (on-demand) unit only fires when you open a hot tap, rather than keeping 40 to 50 gallons hot all day. That means lower energy bills, a longer lifespan than most tanks, and hot water that keeps coming.",
-      "We install, repair, and replace tankless systems across North Idaho, and we help size the right unit for your household or business. For tank repairs and full replacements, start with [water heater repair and replacement](/services/water-heaters/)."
+      "We install, repair, and replace tankless systems across North Idaho, and we help size the right unit for your household or business. For tank repairs and full replacements, start with [water heater repair and replacement](/services/water-heaters/).",
+      tanklessBrandSentence,
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -1249,7 +1259,8 @@ export const servicePages: Record<string, ServicePageContent> = {
     "intro": [
       "A dripping faucet or running toilet is more than annoying. It wastes water and drives up the bill. We fix and install toilets and faucets in Spirit Lake, Coeur d'Alene, Post Falls, and Sandpoint.",
       "From older cabins around Twin Lakes to newer homes in Kootenai County, we know the plumbing around here. Local water quality, older pipe, and seasonal issues are familiar ground for our crew.",
-      "We look at each job and do it right. Upgrading bathroom fixtures or repairing a kitchen faucet, we focus on work that holds up."
+      "We look at each job and do it right. Upgrading bathroom fixtures or repairing a kitchen faucet, we focus on work that holds up.",
+      fixtureBrandSentence,
     ],
     "featuresHeading": "How we can help.",
     "features": [
@@ -1325,7 +1336,8 @@ export const servicePages: Record<string, ServicePageContent> = {
       "North Idaho winters are hard on heaters. We focus on performance, safety, and value. Traditional tanks and tankless units both have a place, and we help you pick what fits your space, usage, and budget.",
       "Efficiency and longevity matter here. Every unit we install or service gets checked against state and local code. We know what this climate asks of a water heater.",
       "A puddle at the base of the tank can be a fitting, the relief valve, condensation, or the tank itself. [Why a water heater is leaking](/blog/why-is-my-water-heater-leaking/) walks through which of those is a repair and which means the tank is finished.",
-      "For the budget conversation, read [what a water heater replacement costs in Idaho](/blog/water-heater-installation-cost-idaho/). Rathdrum jobs are on [water heater repair in Rathdrum](/services/water-heaters/rathdrum-id/)."
+      "For the budget conversation, read [what a water heater replacement costs in Idaho](/blog/water-heater-installation-cost-idaho/). Rathdrum jobs are on [water heater repair in Rathdrum](/services/water-heaters/rathdrum-id/).",
+      waterHeaterBrandSentence,
     ],
     "featuresHeading": "How we can help.",
     "features": [

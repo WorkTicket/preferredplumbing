@@ -1,3 +1,4 @@
+import { credentialBadge, facts } from "@/data/facts";
 import { Icon } from "./Icon";
 import { ResponsiveImg } from "./ResponsiveImg";
 export function FamilyStandard() {
@@ -21,12 +22,25 @@ export function FamilyStandard() {
               fetchPriority="low"
             />
             <div className="experience-mark">
-              <b>LOCAL</b>
-              <span>
-                SPIRIT LAKE
-                <br />
-                OWNER-OPERATED
-              </span>
+              {facts.yearsInTrade != null ? (
+                <>
+                  <b>{facts.yearsInTrade}+</b>
+                  <span>
+                    YEARS OF
+                    <br />
+                    PLUMBING EXPERIENCE
+                  </span>
+                </>
+              ) : (
+                <>
+                  <b>LOCAL</b>
+                  <span>
+                    SPIRIT LAKE
+                    <br />
+                    OWNER-OPERATED
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -69,7 +83,7 @@ export function FamilyStandard() {
           </div>
           <div className="family-credentials">
             <span>✓ Owner-operated</span>
-            <span>✓ Licensed &amp; insured</span>
+            <span>✓ {credentialBadge()}</span>
             <span>✓ Local to Spirit Lake</span>
           </div>
           <div className="family-footer">

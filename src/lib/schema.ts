@@ -15,12 +15,18 @@ export const SERVICE_KNOWLEDGE = [
   "new construction plumbing",
 ] as const;
 
+export function foundingDateValue(): string | null {
+  if (!facts.foundedYear) return null;
+  return String(facts.foundedYear);
+}
+
 export function hunterPersonNode() {
   return {
     "@type": "Person",
     "@id": HUNTER_ID,
     name: "Hunter Norris",
     jobTitle: "Owner",
+    description: "Licensed plumber and owner of Preferred Plumbing Solutions.",
     url: `${site.url}/about/`,
     worksFor: { "@id": ORGANIZATION_ID },
     knowsAbout: [...SERVICE_KNOWLEDGE],
@@ -29,11 +35,16 @@ export function hunterPersonNode() {
 
 export function ronPersonNode() {
   if (!facts.ron.role) return null;
+  const experience =
+    facts.yearsInTrade == null
+      ? null
+      : `${facts.yearsInTrade}+ years of plumbing experience`;
   return {
     "@type": "Person",
     "@id": `${site.url}/#ron-norris`,
     name: "Ron Norris",
     jobTitle: facts.ron.role,
+    ...(experience ? { description: experience } : {}),
     worksFor: { "@id": ORGANIZATION_ID },
   };
 }

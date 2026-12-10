@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getPostsForArea } from "@/data/blog";
 import { locations } from "@/data/locations";
+import { credentialBadge } from "@/data/facts";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
@@ -131,7 +132,7 @@ export function LocationPage({ slug }: { slug: string }) {
             {(
               [
                 ["pin", "Spirit Lake based", "Regional owner-operated service"],
-                ["shield", "Licensed & insured", "Careful, code-compliant work"],
+                ["shield", credentialBadge(), "Careful, code-compliant work"],
                 ["check", "Free estimates", "Clear scope before work starts"],
                 ["clock", "Sun–Fri, 7am–5pm", "Closed Saturday"],
               ] as const
