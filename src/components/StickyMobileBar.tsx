@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { textHref } from "@/data/facts";
 import { site } from "@/data/site";
 import { businessStatus } from "@/lib/hours";
 import { Icon } from "./Icon";
@@ -24,16 +25,18 @@ export function StickyMobileBar({ quoteHref }: { quoteHref?: string }) {
   }, []);
 
   const href = quoteHref ?? localHref ?? "/contact/#estimate";
+  const sms = textHref();
 
   return (
     <div
       className="mobilebar"
       data-visible="true"
+      data-text={sms ? "true" : undefined}
       data-ga-location="sticky_bar"
       role="region"
-      aria-label="Call or request a quote"
+      aria-label={sms ? "Call, text, or request a quote" : "Call or request a quote"}
     >
-      <a href={site.phoneHref} aria-label={`Call ${site.name} at ${site.phone}`}>
+      <a className="bar-call" href={site.phoneHref} aria-label={`Call ${site.name} at ${site.phone}`}>
         <span className="bar-label">
           <Icon name="phone" />
           <span>
@@ -45,6 +48,11 @@ export function StickyMobileBar({ quoteHref }: { quoteHref?: string }) {
           {status ? status.text : "Sun–Fri 7am–5pm"}
         </span>
       </a>
+      {sms ? (
+        <a className="bar-text" href={sms} aria-label={`Text ${site.name} at ${site.phone}`}>
+          <Icon name="chat" /> Text us
+        </a>
+      ) : null}
       <a href={href}>
         <Icon name="chat" /> Free quote
       </a>

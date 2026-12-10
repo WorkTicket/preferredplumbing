@@ -5,6 +5,7 @@ import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { EstimateForm } from "@/components/EstimateForm";
 import { SafeEmail } from "@/components/SafeEmail";
+import { textHref } from "@/data/facts";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = seoMetadata(
@@ -20,6 +21,7 @@ export const metadata: Metadata = seoMetadata(
 );
 
 export default function Page() {
+  const sms = textHref();
   return (
     <>
       <section className={"pagehero contact-hero"}>
@@ -51,6 +53,11 @@ export default function Page() {
                 >
                   {"208-290-3889"}
                 </a>
+                {sms ? (
+                  <a href={sms} style={{ fontWeight: "700", fontSize: "14px" }}>
+                    {"Text us"}
+                  </a>
+                ) : null}
               </div>
             </div>
             <img
@@ -87,6 +94,17 @@ export default function Page() {
                 </p>
               </div>
             </div>
+            {sms ? (
+              <div className={"contact-card"}>
+                <Icon name="chat" />
+                <div>
+                  <strong>{"Text us"}</strong>
+                  <p>
+                    <a href={sms}>{"208-290-3889"}</a>
+                  </p>
+                </div>
+              </div>
+            ) : null}
             <div className={"contact-card"}>
               <Icon name="mail" />
               <div>
@@ -128,6 +146,12 @@ export default function Page() {
             <p className="contact-form-hours">
               {"Call "}
               <a href={"tel:2082903889"}>{"208-290-3889"}</a>
+              {sms ? (
+                <>
+                  {" or "}
+                  <a href={sms}>{"text us"}</a>
+                </>
+              ) : null}
               {". Sun–Fri 7am–5pm, closed Saturday."}
             </p>
             <EstimateForm />
