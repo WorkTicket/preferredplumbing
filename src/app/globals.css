@@ -7028,87 +7028,141 @@ nav.bread a,
   }
 }
 
-/* Trust row: two badges, then the third centered, so nothing orphans. */
+.trust-short {
+  display: none;
+}
+.hero-trust > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Trust row stays one line on a phone. Desktop keeps the full labels. */
 @media (max-width: 430px) {
   .home-hero .pillrow,
   .band-hero .pillrow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    justify-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
     align-items: center;
-    gap: 6px 8px;
+    gap: 4px 8px;
     width: 100%;
     margin-top: 14px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.2;
+    letter-spacing: 0;
   }
-  .home-hero .pillrow span,
-  .band-hero .pillrow span {
+  .home-hero .pillrow > span,
+  .band-hero .pillrow > span,
+  .hero-trust > span {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     min-width: 0;
-    text-align: center;
+    white-space: nowrap;
   }
-  .home-hero .pillrow span:last-child,
-  .band-hero .pillrow span:last-child {
-    grid-column: 1 / -1;
+  .home-hero .trust-long,
+  .band-hero .trust-long {
+    display: none;
+  }
+  .home-hero .trust-short,
+  .band-hero .trust-short {
+    display: inline;
   }
   .home-hero .pillrow .icon,
   .band-hero .pillrow .icon {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     margin: 0;
   }
 }
 
-/* Location cutout sits in the hero, above the sticky bar. */
+.town-copy,
+.town-copy p,
+.prose.town-copy {
+  text-align: left;
+}
+.town-copy > p:first-child {
+  margin-top: 0;
+}
+
+/* Town heroes: copy and buttons first, stamp beside the cutout (not on the name). */
 @media (max-width: 720px) {
   .location-hero {
-    padding: 18px 0 20px;
+    padding: 14px 0 8px;
     min-height: 0;
   }
   .location-hero .hero-grid {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .location-hero .location-visual {
-    order: -1;
-    align-self: center;
-    width: min(100%, 280px);
-    margin: 0;
-  }
-  .location-hero .location-visual .cutout,
-  .location-visual .cutout,
-  .pagehero .cutout {
-    margin-top: 0;
-    height: auto;
-    max-height: 148px;
-    width: auto;
-    max-width: 100%;
-    margin-inline: auto;
+    order: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    align-self: stretch;
+    margin: 4px 0 0;
   }
   .location-hero .location-stamp {
-    width: 108px;
-    height: 108px;
-    top: 4px;
-    left: 0;
+    position: static;
+    transform: none;
+    left: auto;
+    top: auto;
+    width: 132px;
+    height: 132px;
+    flex: 0 0 132px;
+  }
+  .location-hero .location-stamp > .icon {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 2px;
   }
   .location-hero .location-stamp strong {
-    font-size: 18px;
+    font-size: 20px;
+    line-height: 0.92;
+    padding: 2px 8px;
+    max-width: 7.4em;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
   }
-  .location-hero h1 {
-    margin-bottom: 8px;
+  .location-hero .location-visual .cutout,
+  .location-hero .cutout {
+    margin-top: 0;
+    height: auto;
+    max-height: 108px;
+    width: auto;
+    max-width: min(180px, 46vw);
+    margin-inline: 0;
+    object-fit: contain;
+  }
+  .location-hero .eyebrow {
+    margin-bottom: 6px;
+  }
+  .location-hero h1,
+  .location-hero h1.seo-h1 {
+    font-size: clamp(28px, 7.2vw, 34px);
+    margin: 0 0 6px;
+    line-height: 0.96;
   }
   .location-hero p,
   .location-hero .town-intro p {
-    margin: 0 0 12px;
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  .location-hero .hero-actions {
+    margin-top: 4px;
   }
   .location-hero .hub-hero-link {
     display: inline-block;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 }

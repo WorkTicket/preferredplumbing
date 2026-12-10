@@ -126,27 +126,35 @@ export function PageHero({
           {note}
           <HeroActions href={primary?.href} label={primary?.label} />
           {children}
-          {showTrust ? <TrustRow /> : null}
+          {showTrust ? <HeroTrust /> : null}
         </div>
       </div>
     </section>
   );
 }
 
-function TrustRow() {
+export function HeroTrust() {
+  const familyLong = facts.ownersRelationship
+    ? "Father and son"
+    : "Owner-operated";
+  const familyShort = facts.ownersRelationship
+    ? "Father & son"
+    : "Owner-operated";
   return (
-    <div className="pillrow">
+    <div className="pillrow hero-trust">
       <span>
         <Icon name="shield" />
-        {` ${credentialBadge()}`}
+        <span className="trust-long">{credentialBadge()}</span>
+        <span className="trust-short">Licensed & insured</span>
       </span>
       <span>
         <Icon name="users" />
-        {facts.ownersRelationship ? " Father and son" : " Owner-operated"}
+        <span className="trust-long">{familyLong}</span>
+        <span className="trust-short">{familyShort}</span>
       </span>
       <span>
         <Icon name="chat" />
-        {" Free estimates"}
+        <span>Free estimates</span>
       </span>
     </div>
   );
