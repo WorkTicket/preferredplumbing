@@ -33,6 +33,7 @@ const yearsInTrade = readFact("yearsInTrade");
 const foundedYear = readFact("foundedYear");
 const ownersRelationship = readFact("ownersRelationship");
 const bonded = readFact("bonded");
+const texting = readFact("texting");
 
 /** Company age must never be stated as 38 years. Ron's experience phrase is allowed. */
 const alwaysFail = [
@@ -63,6 +64,10 @@ const rules = [
     when: () => isNull("avgResponse"),
   },
   { pattern: /license\s*#\s*[A-Za-z0-9]/i, when: () => isNull("licenseNumber") },
+  {
+    pattern: /sms:|text us/i,
+    when: () => texting !== true,
+  },
 ];
 
 function experienceWordingErrors(html, relative) {
@@ -139,6 +144,7 @@ let sawExperience = false;
 let sawFounding = false;
 let sawFamily = false;
 let sawBonded = false;
+let sawText = false;
 const experiencePhrase =
   typeof yearsInTrade === "number"
     ? new RegExp(`${yearsInTrade}\\+\\s*years of plumbing experience`, "i")
@@ -163,6 +169,7 @@ for (const file of files) {
   if (/licensed, insured, and bonded|licensed, insured & bonded|insured and bonded/i.test(html)) {
     sawBonded = true;
   }
+  if (/sms:\+12082903889/i.test(html) && /text us/i.test(html)) sawText = true;
   for (const match of html.matchAll(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
   )) {
@@ -252,6 +259,9 @@ if (
 }
 if (bonded === true && !sawBonded) {
   errors.push("bonded is true but licensed, insured, and bonded is not in the export");
+}
+if (texting === true && !sawText) {
+  errors.push("texting is true but a Text us sms link is not in the export");
 }
 
 if (errors.length) {

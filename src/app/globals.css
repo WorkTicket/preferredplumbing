@@ -1180,6 +1180,16 @@
         visibility 0s linear 320ms;
       will-change: transform, opacity;
     }
+    .mobilebar[data-text="true"] {
+      grid-template-columns: 1.45fr 0.72fr 0.95fr;
+    }
+    .mobilebar .bar-text {
+      background: #0c2c4e;
+      color: white;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      gap: 6px;
+    }
     .mobilebar[data-visible="true"] {
       opacity: 1;
       visibility: visible;

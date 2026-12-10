@@ -16,7 +16,7 @@
  * Events sent (no personal data — never names, phones or emails):
  *   page_view            automatic (Enhanced Measurement also fires it on history changes)
  *   phone_click          any <a href="tel:…"> tap/click          params: link_location, page_path
- *   sms_click            any <a href="sms:…"> tap/click
+ *   text_click           any <a href="sms:…"> tap/click           params: link_location, page_path
  *   form_start           first focus in a [data-pps-form]        params: form_id
  *   generate_lead        quote/contact form success (via ppsTrack) params: form_id, lead_town, lead_issue
  * Mark phone_click and generate_lead as KEY EVENTS in GA4 (see ga4/README.md).
@@ -103,7 +103,7 @@
     var a = e.target && e.target.closest ? e.target.closest("a[href^='tel:'],a[href^='sms:']") : null;
     if (!a) return;
     var isTel = a.getAttribute("href").indexOf("tel:") === 0;
-    window.ppsTrack(isTel ? "phone_click" : "sms_click", { link_location: locationOf(a), transport_type: "beacon" });
+    window.ppsTrack(isTel ? "phone_click" : "text_click", { link_location: locationOf(a), transport_type: "beacon" });
   }, true);
 
   var started = {};

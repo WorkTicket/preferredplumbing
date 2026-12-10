@@ -16,6 +16,8 @@ export type Facts = {
   jobsCompleted: number | null;
   /** Response-time claim. Rendered only when set. */
   avgResponse: string | null;
+  /** Shop phone accepts text messages. Null hides every Text us link. */
+  texting: boolean | null;
   ron: {
     role: string | null;
   };
@@ -29,10 +31,16 @@ export const facts: Facts = {
   bonded: true,
   jobsCompleted: null,
   avgResponse: null,
+  texting: true,
   ron: {
     role: "Plumber",
   },
 };
+
+/** Confirmed text link. Rendered only when texting is true. */
+export function textHref(): string | null {
+  return facts.texting ? "sms:+12082903889" : null;
+}
 
 /** Brands the owner confirmed the shop installs. Names only, no logos. */
 export const installedBrands = {
