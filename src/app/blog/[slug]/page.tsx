@@ -5,6 +5,7 @@ import { BlogPostCard } from "@/components/BlogPostCard";
 import { BlogRichText } from "@/components/BlogRichText";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { QuoteForm } from "@/components/QuoteForm";
 import {
   blogPosts,
@@ -46,7 +47,10 @@ function absoluteTitle(preferred: string, fallback: string): string {
   const full = base.includes("Preferred Plumbing") ? base : `${base}${brand}`;
   if (full.length <= 60) return full;
   const budget = 60 - brand.length;
-  const short = base.slice(0, budget - 1).replace(/\s+\S*$/, "").trim();
+  const short = base
+    .slice(0, budget - 1)
+    .replace(/\s+\S*$/, "")
+    .trim();
   return `${short || base.slice(0, budget)}${brand}`.slice(0, 60);
 }
 
@@ -164,51 +168,52 @@ export default async function BlogPostPage({
         ]}
       />
 
-      <section className="blog-post-hero">
-        <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <a href="/blog/">Blog</a>
-            <Icon name="arrow" />
-            <span>{post.category}</span>
+      <PageHero
+        className="blog-post-hero"
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/blog/", label: "Blog" },
+          { label: post.category },
+        ]}
+        leading={
+          <div className="blog-post-meta">
+            <span className="blog-tag">{post.category}</span>
+            <span>
+              {formatDate(post.date)} · {minutes} min read
+            </span>
           </div>
-          <div className="blog-post-hero-grid">
+        }
+        title={post.title}
+        headingClass=""
+        background={{
+          src: post.coverImage,
+          width: 1280,
+          height: 720,
+          alt: post.coverImageAlt,
+        }}
+        lede={<p className="blog-post-deck">{post.excerpt}</p>}
+        note={
+          <div className="blog-byline">
             <div>
-              <div className="blog-post-meta">
-                <span className="blog-tag">{post.category}</span>
-                <span>
-                  {formatDate(post.date)} · {minutes} min read
-                </span>
-              </div>
-              <h1>{post.title}</h1>
-              <p className="blog-post-deck">{post.excerpt}</p>
-              <div className="blog-byline">
-                <div>
-                  <strong>
-                    By <a href="/about/">Hunter Norris</a>
-                  </strong>
-                  <small>
-                    {formatDate(post.date)} · Last reviewed{" "}
-                    {formatDate(post.updated ?? post.date)}
-                  </small>
-                </div>
-              </div>
+              <strong>
+                By <a href="/about/">Hunter Norris</a>
+              </strong>
+              <small>
+                {formatDate(post.date)} · Last reviewed{" "}
+                {formatDate(post.updated ?? post.date)}
+              </small>
             </div>
-            <figure className="blog-post-cover">
-              <img
-                src={post.coverImage}
-                alt={post.coverImageAlt}
-                width={1280}
-                height={720}
-                loading="lazy"
-                decoding="async"
-                fetchPriority="low"
-              />
-            </figure>
           </div>
-        </div>
-      </section>
+        }
+        primary={{
+          href: "/contact/",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
 
       <section className="section blog-post-body">
         <div className="wrap blog-post-layout">
@@ -239,7 +244,10 @@ export default async function BlogPostPage({
             })}
 
             {areaLinks.length > 0 && (
-              <nav className="blog-related-block" aria-label="Serving your area">
+              <nav
+                className="blog-related-block"
+                aria-label="Serving your area"
+              >
                 <h2>Serving your area</h2>
                 <ul>
                   {areaLinks.map((link) => (
@@ -284,8 +292,8 @@ export default async function BlogPostPage({
               <div className="eyebrow">Need this done?</div>
               <h2>Talk to Preferred.</h2>
               <p>
-                Owner-operated plumbing from Spirit Lake. Clear scope before work
-                starts — Sun through Fri, 7am to 5pm.
+                Owner-operated plumbing from Spirit Lake. Clear scope before
+                work starts — Sun through Fri, 7am to 5pm.
               </p>
               <a className="btn" href={site.phoneHref}>
                 Call {site.phone} <Icon name="phone" />
@@ -346,8 +354,7 @@ export default async function BlogPostPage({
                 <div className="eyebrow">Free estimate</div>
                 <h2>Call or send the details.</h2>
                 <p>
-                  Call{" "}
-                  <a href={site.phoneHref}>{site.phone}</a> Sunday through
+                  Call <a href={site.phoneHref}>{site.phone}</a> Sunday through
                   Friday, 7am–5pm, or send the form. We are closed Saturday.
                 </p>
               </div>

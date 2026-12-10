@@ -2,9 +2,11 @@ import {
   rathdrumWaterHeaterFaqs,
   rathdrumWaterHeatersSeo,
 } from "@/content/rathdrum-water-heaters";
+import { serviceHeroPhoto } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { Icon } from "./Icon";
+import { PageHero } from "./PageHero";
 import { JsonLd } from "./JsonLd";
 import { QuoteForm } from "./QuoteForm";
 
@@ -92,60 +94,46 @@ export function RathdrumWaterHeaterPage() {
         ]}
       />
 
-      <section className="pagehero location-hero rathdrum-wh">
-        <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <a href="/services/">Services</a>
-            <Icon name="arrow" />
-            <a href="/services/water-heaters/">Water Heaters</a>
-            <Icon name="arrow" />
-            <span>Rathdrum</span>
+      <PageHero
+        className="rathdrum-wh"
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/services/", label: "Services" },
+          { href: "/services/water-heaters/", label: "Water Heaters" },
+          { label: "Rathdrum" },
+        ]}
+        eyebrow="Rathdrum water heaters"
+        title={h1}
+        background={serviceHeroPhoto("water-heaters")}
+        lede={
+          <div className="town-intro">
+            <p>
+              No hot water in Rathdrum in December is more than an
+              inconvenience. It means cold showers before work, dishes piling
+              up, and a house full of people asking when it&apos;ll be fixed.
+              Preferred Plumbing Solutions repairs and replaces tank and
+              tankless water heaters for homes and businesses across Rathdrum
+              and the Rathdrum Prairie. We&apos;re a owner-operated shop based
+              in Spirit Lake, usually 20–30 minutes north of town on Highway 41.
+            </p>
+            <p>
+              <strong>Hours, straight up:</strong> Sunday through Friday,
+              7am–5pm. Closed Saturday. We are not an overnight service. If your
+              heater quits, call early in the day at{" "}
+              <a href={site.phoneHref}>{site.phone}</a> and we&apos;ll tell you
+              honestly how soon a truck can get there.
+            </p>
           </div>
-          <div className="hero-grid">
-            <div>
-              <div className="eyebrow">Rathdrum water heaters</div>
-              <h1 className="seo-h1">{h1}</h1>
-              <div className="town-intro">
-                <p>
-                  No hot water in Rathdrum in December is more than an
-                  inconvenience. It means cold showers before work, dishes
-                  piling up, and a house full of people asking when it&apos;ll
-                  be fixed. Preferred Plumbing Solutions repairs and replaces
-                  tank and tankless water heaters for homes and businesses
-                  across Rathdrum and the Rathdrum Prairie. We&apos;re a
-                  owner-operated shop based in Spirit Lake, usually 20–30
-                  minutes north of town on Highway 41.
-                </p>
-                <p>
-                  <strong>Hours, straight up:</strong> Sunday through Friday,
-                  7am–5pm. Closed Saturday. We are not an overnight service. If
-                  your heater quits, call early in the day at{" "}
-                  <a href={site.phoneHref}>{site.phone}</a> and we&apos;ll tell
-                  you honestly how soon a truck can get there.
-                </p>
-              </div>
-              <div className="actions">
-                <a className="btn" href={site.phoneHref}>
-                  Call {site.phone} <Icon name="phone" />
-                </a>
-                <a className="btn dark" href="#quote">
-                  Get a free estimate <Icon name="arrow" />
-                </a>
-              </div>
-            </div>
-            <img
-              className="cutout"
-              src="/Preferred-Plumbing-Hero-Images/water-heaters.webp"
-              alt="Tank water heater"
-              fetchPriority="high"
-              width={467}
-              height={700}
-            />
-          </div>
-        </div>
-      </section>
+        }
+        primary={{
+          href: "#quote",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
 
       <section
         id="why-water-heaters-struggle-in-rathdrum-winters"

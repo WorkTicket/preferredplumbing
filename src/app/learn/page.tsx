@@ -4,6 +4,7 @@ import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { breadcrumbList } from "@/lib/schema";
 
 const projectResources = [
@@ -78,63 +79,55 @@ export default function Page() {
           { name: "Learn", path: "/learn/" },
         ])}
       />
-      <section className={"pagehero"}>
-        <div className={"wrap"}>
-          <div className={"bread"}>
-            <a href={"/"}>{"Home"}</a>
-            <Icon name="arrow" />
-            <span>{"Homeowner resources"}</span>
-          </div>
-          <div className={"hero-grid"}>
-            <div>
-              <div className={"eyebrow"}>{"Homeowner resources"}</div>
-              <h1 className="seo-h1">
-                {seoH1("/learn/") ?? "Homeowner plumbing guides"}
-              </h1>
-              <p>
-                {
-                  "Explore common questions, project examples, and local service information."
-                }
-              </p>
-              <div className={"actions"}>
-                <a className={"btn"} href={"/blog/"}>
-                  {"Read the blog "}
-                  <Icon name="arrow" />
-                </a>
-                <a className={"btn dark"} href={"/contact/"}>
-                  {"Get a free estimate "}
-                  <Icon name="arrow" />
-                </a>
-              </div>
-            </div>
-            <img
-              className={"cutout"}
-              src={"/assets/tools.webp"}
-              alt={"Know your home.  Plan with confidence."}
-              fetchPriority={"high"}
-              width={1351}
-              height={1164}
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { label: "Homeowner resources" },
+        ]}
+        eyebrow="Homeowner resources"
+        title={seoH1("/learn/") ?? "Homeowner plumbing guides"}
+        lede={
+          <p>
+            Explore common questions, project examples, and local service
+            information.
+          </p>
+        }
+        primary={{
+          href: "/blog/",
+          label: (
+            <>
+              Read the blog <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       <section className={"section wrap"}>
         <div className="eyebrow">Guides</div>
         <h2>Start with these two.</h2>
         <div className={"grid3"}>
-          <a className={"article-card"} href={"/guides/frozen-pipes-north-idaho/"}>
+          <a
+            className={"article-card"}
+            href={"/guides/frozen-pipes-north-idaho/"}
+          >
             <div>
               <h3>{"Frozen pipes and winterizing"}</h3>
               <p>
-                {"Crawlspaces, cabins, well houses, and what to do if a line bursts."}
+                {
+                  "Crawlspaces, cabins, well houses, and what to do if a line bursts."
+                }
               </p>
             </div>
           </a>
-          <a className={"article-card"} href={"/guides/hard-water-north-idaho/"}>
+          <a
+            className={"article-card"}
+            href={"/guides/hard-water-north-idaho/"}
+          >
             <div>
               <h3>{"Hard water by town"}</h3>
               <p>
-                {"Utility-report hardness figures, and what they do to a water heater."}
+                {
+                  "Utility-report hardness figures, and what they do to a water heater."
+                }
               </p>
             </div>
           </a>

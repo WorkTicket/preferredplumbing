@@ -48,7 +48,7 @@ export default function Page() {
 
   return (
     <>
-      <section className={"hero home-hero"}>
+      <section className={"hero home-hero band-hero band-hero-center"}>
         <picture>
           <source
             media="(max-width: 700px)"
@@ -424,7 +424,9 @@ export default function Page() {
             </p>
             <div className={"values"}>
               <div>
-                {facts.ownersRelationship ? "✓ Father and son" : "✓ Owner-operated"}
+                {facts.ownersRelationship
+                  ? "✓ Father and son"
+                  : "✓ Owner-operated"}
               </div>
               <div>{`✓ ${credentialBadge()}`}</div>
               <div>

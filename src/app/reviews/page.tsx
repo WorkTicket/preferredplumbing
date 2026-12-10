@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CustomerReviews, ReviewHelp } from "@/components/Authority";
 import { Icon } from "@/components/Icon";
+import { PageHero } from "@/components/PageHero";
 import { reviewsIndexable } from "@/data/reviews";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
@@ -14,30 +15,33 @@ export const metadata: Metadata = seoMetadata(
     title: { absolute: "Customer Reviews | Spirit Lake Plumber" },
     description,
     alternates: { canonical: "/reviews/" },
-    robots: reviewsIndexable
-      ? undefined
-      : { index: false, follow: true },
+    robots: reviewsIndexable ? undefined : { index: false, follow: true },
   }),
 );
 
 export default function Page() {
   return (
     <>
-      <section className="pagehero">
-        <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <span>Reviews</span>
-          </div>
-          <h1>Customer reviews</h1>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { label: "Reviews" }]}
+        eyebrow="Reviews"
+        title="Customer reviews"
+        lede={
           <p>
             Only reviews a customer actually posted on a public site belong
             here, copied word for word. Until there are at least three, this
             page stays out of the index.
           </p>
-        </div>
-      </section>
+        }
+        primary={{
+          href: "/contact/",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       {reviewsIndexable ? <CustomerReviews /> : <ReviewHelp />}
     </>
   );

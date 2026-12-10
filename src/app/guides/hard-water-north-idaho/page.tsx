@@ -3,6 +3,7 @@ import { hardWaterSections } from "@/content/guides/hard-water";
 import { CiteBox } from "@/components/Authority";
 import { BlogRichText } from "@/components/BlogRichText";
 import { Icon } from "@/components/Icon";
+import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteBand } from "@/components/QuoteBand";
 import { countWords } from "@/data/blog/reading-time";
@@ -46,10 +47,13 @@ export default function Page() {
   const reviewed = reviewedIso();
   const lede =
     "These hardness figures come only from a water system's own report. A missing town means that report did not publish a number we could quote.";
-  const wordCount = [lede, ...hardWaterSections.flatMap((section) => [
-    section.heading,
-    ...section.paragraphs,
-  ])].reduce((sum, block) => sum + countWords(block), 0);
+  const wordCount = [
+    lede,
+    ...hardWaterSections.flatMap((section) => [
+      section.heading,
+      ...section.paragraphs,
+    ]),
+  ].reduce((sum, block) => sum + countWords(block), 0);
   const url = new URL(pathName, site.url).toString();
 
   return (
@@ -81,23 +85,30 @@ export default function Page() {
           },
         ]}
       />
-      <section className="pagehero">
-        <div className="wrap">
-          <div className="bread">
-            <a href="/">Home</a>
-            <Icon name="arrow" />
-            <a href="/guides/">Guides</a>
-            <Icon name="arrow" />
-            <span>Hard water</span>
-          </div>
-          <h1>{title}</h1>
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/guides/", label: "Guides" },
+          { label: "Hard water" },
+        ]}
+        title={title}
+        note={
           <p className="guide-byline">
-            By <a href="/about/">Hunter Norris</a>, Preferred Plumbing Solutions.
-            Last reviewed <time dateTime={reviewed}>{formatIso(reviewed)}</time>.
+            By <a href="/about/">Hunter Norris</a>, Preferred Plumbing
+            Solutions. Last reviewed{" "}
+            <time dateTime={reviewed}>{formatIso(reviewed)}</time>.
           </p>
-          <p>{lede}</p>
-        </div>
-      </section>
+        }
+        lede={<p>{lede}</p>}
+        primary={{
+          href: "/contact/",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       <article className="section wrap guide-prose">
         <h2>Hardness by town</h2>
         <p>
@@ -109,7 +120,9 @@ export default function Page() {
           .
         </p>
         <table className="data-table">
-          <caption>Published water hardness for systems that print a figure</caption>
+          <caption>
+            Published water hardness for systems that print a figure
+          </caption>
           <thead>
             <tr>
               <th scope="col">Town</th>

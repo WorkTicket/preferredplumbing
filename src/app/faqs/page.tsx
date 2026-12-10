@@ -4,6 +4,7 @@ import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { faqs } from "@/data/faqs";
 
 export const metadata: Metadata = seoMetadata(
@@ -32,40 +33,25 @@ export default function Page() {
           })),
         }}
       />
-      <section className={"pagehero"}>
-        <div className={"wrap"}>
-          <div className={"bread"}>
-            <a href={"/"}>{"Home"}</a>
-            <Icon name="arrow" />
-            <span>{"Common questions"}</span>
-          </div>
-          <div className={""}>
-            <div>
-              <div className={"eyebrow"}>{"Common questions"}</div>
-              <h1 className="seo-h1">
-                {seoH1("/faqs/") ?? "Plumbing FAQs"}
-              </h1>
-              <p>
-                {
-                  "Practical answers about our services, estimates, scheduling, and plumbing in North Idaho."
-                }
-              </p>
-              <div className={"actions"}>
-                <a className={"btn"} href={"/contact/"}>
-                  {"Get a free estimate "}
-                  <Icon name="arrow" />
-                </a>
-                <a
-                  href={"tel:2082903889"}
-                  style={{ fontWeight: "800", fontSize: "14px" }}
-                >
-                  {"208-290-3889"}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { label: "Common questions" }]}
+        eyebrow="Common questions"
+        title={seoH1("/faqs/") ?? "Plumbing FAQs"}
+        lede={
+          <p>
+            Practical answers about our services, estimates, scheduling, and
+            plumbing in North Idaho.
+          </p>
+        }
+        primary={{
+          href: "/contact/",
+          label: (
+            <>
+              Get a free estimate <Icon name="arrow" />
+            </>
+          ),
+        }}
+      />
       <FAQExplorer />
       <section className={"cta-band"}>
         <div className={"wrap"}>
