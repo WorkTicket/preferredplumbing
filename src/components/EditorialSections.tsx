@@ -52,9 +52,11 @@ export function FamilyStandard() {
             <span className="cyan">on the work.</span>
           </h2>
           <p className="family-intro">
-            Preferred Plumbing Solutions is locally owned and owner-operated
-            out of Spirit Lake. Hunter Norris is the owner on the tools for
-            new construction, radiant heat, remodels, and everyday repairs.
+            {facts.ownersRelationship &&
+            facts.yearsInTrade != null &&
+            facts.foundedYear
+              ? `Ron and Hunter Norris are ${facts.ownersRelationship}. Ron has ${facts.yearsInTrade}+ years of plumbing experience. Hunter, his son, is a licensed plumber and the owner. The company has been in business since ${facts.foundedYear}.`
+              : "Preferred Plumbing Solutions is locally owned and owner-operated out of Spirit Lake. Hunter Norris is the owner on the tools for new construction, radiant heat, remodels, and everyday repairs."}
           </p>
           <div className="family-principles">
             <div>
@@ -82,12 +84,21 @@ export function FamilyStandard() {
             </div>
           </div>
           <div className="family-credentials">
-            <span>✓ Owner-operated</span>
+            <span>
+              ✓ {facts.ownersRelationship ? "Father and son" : "Owner-operated"}
+            </span>
             <span>✓ {credentialBadge()}</span>
-            <span>✓ Local to Spirit Lake</span>
+            <span>
+              ✓{" "}
+              {facts.foundedYear
+                ? `In business since ${facts.foundedYear}`
+                : "Local to Spirit Lake"}
+            </span>
           </div>
           <div className="family-footer">
-            <div className="signature">Hunter Norris, owner</div>
+            <div className="signature">
+              {facts.ownersRelationship ? "Ron & Hunter Norris" : "Hunter Norris, owner"}
+            </div>
             <a href="/contact/" className="btn dark">
               Talk with our team <Icon name="arrow" />
             </a>
