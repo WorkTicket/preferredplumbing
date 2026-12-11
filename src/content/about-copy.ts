@@ -4,7 +4,6 @@ import type { IconName } from "@/data/icons";
 export const aboutWho = [
   "Hunter Norris is the owner. When you call 208-290-3889 during business hours, you reach the Spirit Lake shop, not a call center in another state.",
   "Hours are Sunday through Friday, 7am to 5pm. Saturday is closed. We do not quote a response time. The drive and the day's schedule are different for every call.",
-  "The shop is in Spirit Lake, Idaho 83869. We do not publish a street address. If you need a meeting point for a bid, we set that when we schedule the visit.",
 ];
 
 export const aboutWork: {
