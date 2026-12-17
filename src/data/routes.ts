@@ -19,6 +19,7 @@ export const routes = [
   "/services/dishwashers",
   "/services/drain-cleaning",
   "/services/emergency",
+  "/services/emergency/post-falls-id",
   "/services/gas-line",
   "/services/heated-driveways",
   "/services/kitchen-remodels",

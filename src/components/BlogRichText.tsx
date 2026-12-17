@@ -9,24 +9,40 @@ function withTrailingSlash(href: string): string {
 
 /** Visible text of a markdown string. FAQ JSON-LD uses this so it matches the page. */
 export function markdownToPlain(text: string): string {
-  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1");
 }
 
-export function BlogRichText({ text }: { text: string }) {
+function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const parts: ReactNode[] = [];
-  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
   let cursor = 0;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(text))) {
-    parts.push(text.slice(cursor, match.index));
-    const href = withTrailingSlash(match[2]);
-    parts.push(
-      <a key={`${match.index}-${href}`} href={href}>
-        {match[1]}
-      </a>,
-    );
+    if (match.index > cursor) parts.push(text.slice(cursor, match.index));
+    if (match[1] != null) {
+      const href = withTrailingSlash(match[2]);
+      parts.push(
+        <a key={`${keyPrefix}-${match.index}-${href}`} href={href}>
+          {renderInline(match[1], `${keyPrefix}-${match.index}`)}
+        </a>,
+      );
+    } else {
+      parts.push(
+        <strong key={`${keyPrefix}-b-${match.index}`}>{match[3]}</strong>,
+      );
+    }
     cursor = match.index + match[0].length;
   }
-  parts.push(text.slice(cursor));
-  return <p>{parts}</p>;
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return parts;
+}
+
+export function RichInline({ text }: { text: string }) {
+  return <>{renderInline(text, "t")}</>;
+}
+
+export function BlogRichText({ text }: { text: string }) {
+  return <p>{renderInline(text, "p")}</p>;
 }

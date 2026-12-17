@@ -1,9 +1,9 @@
 import type { ServiceTownContent } from "./types";
 
 export const coeurDaleneNewConstructionSeo = {
-  title: "New Construction Plumbing in Coeur d'Alene, ID | Builders",
+  title: "New Construction Plumbing in Coeur d'Alene, ID | Free Estimates",
   description:
-    "Rough-in to final plumbing for new homes in Coeur d'Alene. Builder and owner-builder friendly, radiant-ready. Free estimates: 208-290-3889, Sun–Fri 7–5.",
+    "New construction plumbing in Coeur d'Alene: underground, rough-in, top-out and final for builders and owner-builders. Free estimates: 208-290-3889.",
   h1: "New Construction Plumbing in Coeur d'Alene, Idaho",
 };
 

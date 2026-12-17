@@ -32,7 +32,7 @@ export const postFalls: TownContent = {
       "blocks": [
         {
           "t": "p",
-          "html": "An active leak, a burst pipe, a sewage backup, or no hot water in a cold snap counts as urgent in Post Falls. Those calls are handled during business hours from our Spirit Lake shop, Sunday through Friday, 7am–5pm. We are closed Saturday, and we do not stay open overnight. Call early at <a href=\"tel:+12082903889\">208-290-3889</a> for the soonest slot. See <a href=\"/services/emergency/\">emergency plumbing</a> for what to shut off while you wait."
+          "html": "An active leak, a burst pipe, a sewage backup, or no hot water in a cold snap counts as urgent in Post Falls. Those calls are handled during business hours from our Spirit Lake shop, Sunday through Friday, 7am–5pm. We are closed Saturday, and we do not stay open overnight. Call early at <a href=\"tel:+12082903889\">208-290-3889</a> for the soonest slot. See <a href=\"/services/emergency/post-falls-id/\">emergency plumbing in Post Falls</a> for what to shut off while you wait."
         }
       ]
     },

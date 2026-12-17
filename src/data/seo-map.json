@@ -15,9 +15,14 @@
     "h1": "Plumber in Hayden, ID: Plumbing Repair, Leak Detection & Water Heaters"
   },
   "/locations/rathdrum-id/": {
-    "title": "Rathdrum Plumber | Emergency Plumbing Sun–Fri 7–5",
-    "description": "Rathdrum plumber for leaks, water heaters & urgent repairs. Urgent calls handled Sun–Fri 7–5, closed Saturday. Call 208-290-3889 for a free estimate.",
+    "title": "Emergency Plumbing in Rathdrum, ID | Sun–Fri 7am–5pm",
+    "description": "Emergency plumbing in Rathdrum for burst pipes, leaks and no hot water. Family-owned plumbers, Sun–Fri 7am–5pm, closed Saturday. Call 208-290-3889.",
     "h1": "Rathdrum Plumber: Emergency Plumbing in Rathdrum"
+  },
+  "/services/emergency/post-falls-id/": {
+    "title": "Emergency Plumber in Post Falls, ID | Sun–Fri 7am–5pm",
+    "description": "Burst pipe, sewer backup or no hot water in Post Falls? Licensed, family-owned plumbers, Sun–Fri 7am–5pm. Call 208-290-3889 for the soonest open slot.",
+    "h1": "Emergency Plumbing in Post Falls, ID"
   },
   "/services/emergency/": {
     "title": "Emergency Plumber | Rathdrum & Spirit Lake, Sun–Fri 7–5",
@@ -35,8 +40,8 @@
     "h1": "Water Heater Repair & Replacement in Rathdrum, Idaho"
   },
   "/services/new-construction/coeur-dalene-id/": {
-    "title": "New Construction Plumbing in Coeur d'Alene, ID | Builders",
-    "description": "Rough-in to final plumbing for new homes in Coeur d'Alene. Builder and owner-builder friendly, radiant-ready. Free estimates: 208-290-3889, Sun–Fri 7–5.",
+    "title": "New Construction Plumbing in Coeur d'Alene, ID | Free Estimates",
+    "description": "New construction plumbing in Coeur d'Alene: underground, rough-in, top-out and final for builders and owner-builders. Free estimates: 208-290-3889.",
     "h1": "New Construction Plumbing in Coeur d'Alene, Idaho"
   },
   "/services/new-construction/rathdrum-id/": {
@@ -45,8 +50,8 @@
     "h1": "New Construction Plumbing in Rathdrum, Idaho"
   },
   "/services/water-heaters/sandpoint-id/": {
-    "title": "Water Heater Repair & Replacement in Sandpoint, ID",
-    "description": "Water heater repair and replacement in Sandpoint, ID. Tank and tankless, gas and electric. Trips from Spirit Lake. Call 208-290-3889, Sun–Fri 7–5.",
+    "title": "Water Heater Installation & Repair in Sandpoint, ID | Free Estimates",
+    "description": "Water heater installation, repair and replacement in Sandpoint, ID. Tank and tankless, gas and electric. Free estimates: 208-290-3889, Sun–Fri 7–5.",
     "h1": "Water Heater Repair & Replacement in Sandpoint, Idaho"
   },
   "/": {

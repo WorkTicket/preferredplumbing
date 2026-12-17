@@ -126,14 +126,22 @@ export const serviceCoverage: Partial<Record<string, ServiceCoverage>> = {
     intro:
       "Emergency plumbing runs Sunday through Friday, 7am to 5pm (closed Saturday). We dispatch from Spirit Lake across the towns below — call 208-290-3889 and we will tell you the soonest truck we can send.",
     cities: [
-      ...CORE_KOOTENAI.map((city) =>
-        city.slug === "rathdrum-id"
-          ? {
-              ...city,
-              linkLabel: "Rathdrum plumber and emergency plumbing in Rathdrum",
-            }
-          : { ...city },
-      ),
+      ...CORE_KOOTENAI.map((city) => {
+        if (city.slug === "rathdrum-id") {
+          return {
+            ...city,
+            linkLabel: "Rathdrum plumber and emergency plumbing in Rathdrum",
+          };
+        }
+        if (city.slug === "post-falls-id") {
+          return {
+            ...city,
+            href: "/services/emergency/post-falls-id/",
+            linkLabel: "emergency plumbing in Post Falls",
+          };
+        }
+        return { ...city };
+      }),
       {
         slug: "sandpoint-id",
         blurb: "Scheduled northern trips; call early so we can plan the run.",
