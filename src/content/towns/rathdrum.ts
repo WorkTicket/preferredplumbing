@@ -7,8 +7,8 @@ export const rathdrum: TownContent = {
   "name": "Rathdrum",
   "state": "ID",
   "seo": {
-    "title": "Rathdrum Plumber | Emergency Plumbing Sun–Fri 7–5",
-    "description": "Rathdrum plumber for leaks, water heaters & urgent repairs. Urgent calls handled Sun–Fri 7–5, closed Saturday. Call 208-290-3889 for a free estimate.",
+    "title": "Emergency Plumbing in Rathdrum, ID | Sun–Fri 7am–5pm",
+    "description": "Emergency plumbing in Rathdrum for burst pipes, leaks and no hot water. Family-owned plumbers, Sun–Fri 7am–5pm, closed Saturday. Call 208-290-3889.",
     "h1": "Rathdrum Plumber: Emergency Plumbing in Rathdrum"
   },
   "intro": [

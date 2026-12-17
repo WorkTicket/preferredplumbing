@@ -256,8 +256,11 @@
 # Destinations are the live town pages and are not redirected again.
 /services/drain-cleaning/coeur-dalene-id /locations/coeur-dalene-id/ 301
 /services/drain-cleaning/coeur-dalene-id/ /locations/coeur-dalene-id/ 301
-/services/emergency/post-falls-id /locations/post-falls-id/ 301
-/services/emergency/post-falls-id/ /locations/post-falls-id/ 301
+# Post Falls emergency is a real page. A 200 rewrite to its own index.html is
+# dropped as an infinite loop, and a :city catch-all would 301 the page to the
+# hub. The unsuffixed path 301s once to the slash URL. The slash URL is not
+# listed, so Pages serves the exported file (200).
+/services/emergency/post-falls-id /services/emergency/post-falls-id/ 301
 /services/emergency/rathdrum-id /locations/rathdrum-id/ 301
 /services/emergency/rathdrum-id/ /locations/rathdrum-id/ 301
 /services/sewer-line/hayden-id /locations/hayden-id/ 301
@@ -301,10 +304,41 @@
 /services/water-heaters/spirit-lake-id /services/water-heaters/ 301
 /services/water-heaters/spirit-lake-id/ /services/water-heaters/ 301
 
+# Retired /services/emergency/<city> URLs. post-falls-id is a real page and is
+# not listed. rathdrum-id is sent to the town page above. Every other location
+# slug (the water-heater city list, plus sandpoint-id) 301s straight to the
+# hub, both with and without a trailing slash. There is no :city splat: it
+# would also match post-falls-id.
+/services/emergency/athol-id /services/emergency/ 301
+/services/emergency/athol-id/ /services/emergency/ 301
+/services/emergency/blanchard-id /services/emergency/ 301
+/services/emergency/blanchard-id/ /services/emergency/ 301
+/services/emergency/chattaroy-wa /services/emergency/ 301
+/services/emergency/chattaroy-wa/ /services/emergency/ 301
+/services/emergency/clark-fork-id /services/emergency/ 301
+/services/emergency/clark-fork-id/ /services/emergency/ 301
+/services/emergency/coeur-dalene-id /services/emergency/ 301
+/services/emergency/coeur-dalene-id/ /services/emergency/ 301
+/services/emergency/hayden-id /services/emergency/ 301
+/services/emergency/hayden-id/ /services/emergency/ 301
+/services/emergency/mead-wa /services/emergency/ 301
+/services/emergency/mead-wa/ /services/emergency/ 301
+/services/emergency/moscow-id /services/emergency/ 301
+/services/emergency/moscow-id/ /services/emergency/ 301
+/services/emergency/newport-wa /services/emergency/ 301
+/services/emergency/newport-wa/ /services/emergency/ 301
+/services/emergency/oldtown-id /services/emergency/ 301
+/services/emergency/oldtown-id/ /services/emergency/ 301
+/services/emergency/priest-river-id /services/emergency/ 301
+/services/emergency/priest-river-id/ /services/emergency/ 301
+/services/emergency/sandpoint-id /services/emergency/ 301
+/services/emergency/sandpoint-id/ /services/emergency/ 301
+/services/emergency/spirit-lake-id /services/emergency/ 301
+/services/emergency/spirit-lake-id/ /services/emergency/ 301
+
 # --- Dynamic: retired city×service URLs, then unknown areas ---
-# Water heaters are listed above. A :city rule would also match rathdrum-id.
-/services/emergency/:city /services/emergency/ 301
-/services/emergency/:city/ /services/emergency/ 301
+# Water heaters and emergency cities are listed above. A :city rule would also
+# match the real pages in those folders.
 /services/sewer-line/:city /services/sewer-line/ 301
 /services/sewer-line/:city/ /services/sewer-line/ 301
 /services/drain-cleaning/:city /services/drain-cleaning/ 301

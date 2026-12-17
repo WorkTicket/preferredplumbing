@@ -18,8 +18,12 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
 }
 
 /** Fire when a quote/contact form is accepted by the server. Never pass name/phone/email. */
-export function trackLead(params: { form_id: string; lead_town?: string; lead_issue?: string }) {
-  trackEvent("generate_lead", params);
+export function trackLead(params: {
+  form_id: string;
+  lead_town?: string;
+  lead_issue?: string;
+}) {
+  trackEvent("generate_lead", { ...params, transport_type: "beacon" });
 }
 
 export function getAttribution(): Record<string, string> {

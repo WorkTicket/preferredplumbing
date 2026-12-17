@@ -3,7 +3,10 @@ import path from "node:path";
 
 const root = process.cwd();
 const out = path.join(root, "out");
-const factsSource = await readFile(path.join(root, "src/data/facts.ts"), "utf8");
+const factsSource = await readFile(
+  path.join(root, "src/data/facts.ts"),
+  "utf8",
+);
 const profilesSource = await readFile(
   path.join(root, "src/data/profiles.ts"),
   "utf8",
@@ -37,8 +40,6 @@ const texting = readFact("texting");
 
 /** Company age must never be stated as 38 years. Ron's experience phrase is allowed. */
 const alwaysFail = [
-  { pattern: /24\/7/i },
-  { pattern: /24[\s-]?hours?/i },
   { pattern: /combined years/i },
   {
     pattern:
@@ -63,12 +64,41 @@ const rules = [
     pattern: /under 1 hour|within the hour/i,
     when: () => isNull("avgResponse"),
   },
-  { pattern: /license\s*#\s*[A-Za-z0-9]/i, when: () => isNull("licenseNumber") },
+  {
+    pattern: /license\s*#\s*[A-Za-z0-9]/i,
+    when: () => isNull("licenseNumber"),
+  },
   {
     pattern: /sms:|text us/i,
     when: () => texting !== true,
   },
 ];
+
+/**
+ * 24/7 and 24-hour wording is a claim unless the nearby sentence denies it
+ * ("not a 24-hour service") or a question is answered "No."
+ */
+function availabilityErrors(html, relative) {
+  const found = [];
+  const re = /24\s*\/\s*7|24[\s-]?hours?/gi;
+  for (const match of html.matchAll(re)) {
+    const before = html
+      .slice(Math.max(0, match.index - 120), match.index)
+      .replace(/<[^>]+>/g, " ");
+    const after = html
+      .slice(match.index + match[0].length, match.index + match[0].length + 320)
+      .replace(/<[^>]+>/g, " ");
+    const denied =
+      /\b(not|no|never|n't|without)\b[^.]{0,60}$/i.test(before) ||
+      /\?[^?]{0,180}\bNo\b/.test(after);
+    if (!denied) {
+      found.push(
+        `${relative}: claims round-the-clock service (${match[0].trim()})`,
+      );
+    }
+  }
+  return found;
+}
 
 function experienceWordingErrors(html, relative) {
   if (yearsInTrade == null) return [];
@@ -162,11 +192,16 @@ for (const file of files) {
       errors.push(`${relative}: matched ${rule.pattern}`);
     }
   }
+  errors.push(...availabilityErrors(html, relative));
   errors.push(...experienceWordingErrors(html, relative));
   if (experiencePhrase?.test(html)) sawExperience = true;
   if (foundingPattern?.test(html)) sawFounding = true;
   if (/father-and-son|father-son|father and son/i.test(html)) sawFamily = true;
-  if (/licensed, insured, and bonded|licensed, insured & bonded|insured and bonded/i.test(html)) {
+  if (
+    /licensed, insured, and bonded|licensed, insured & bonded|insured and bonded/i.test(
+      html,
+    )
+  ) {
     sawBonded = true;
   }
   if (/sms:\+12082903889/i.test(html) && /text us/i.test(html)) sawText = true;
@@ -184,9 +219,9 @@ for (const file of files) {
   }
 }
 
-const allowed = [
-  ...profilesSource.matchAll(/url:\s*"(https:[^"]+)"/g),
-].map((match) => match[1]);
+const allowed = [...profilesSource.matchAll(/url:\s*"(https:[^"]+)"/g)].map(
+  (match) => match[1],
+);
 for (const [id, type] of ids) {
   void id;
   void type;
@@ -258,7 +293,9 @@ if (
   );
 }
 if (bonded === true && !sawBonded) {
-  errors.push("bonded is true but licensed, insured, and bonded is not in the export");
+  errors.push(
+    "bonded is true but licensed, insured, and bonded is not in the export",
+  );
 }
 if (texting === true && !sawText) {
   errors.push("texting is true but a Text us sms link is not in the export");

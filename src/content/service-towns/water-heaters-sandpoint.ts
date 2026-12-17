@@ -1,9 +1,9 @@
 import type { ServiceTownContent } from "./types";
 
 export const sandpointWaterHeatersSeo = {
-  title: "Water Heater Repair & Replacement in Sandpoint, ID",
+  title: "Water Heater Installation & Repair in Sandpoint, ID | Free Estimates",
   description:
-    "Water heater repair and replacement in Sandpoint, ID. Tank and tankless, gas and electric. Trips from Spirit Lake. Call 208-290-3889, Sun–Fri 7–5.",
+    "Water heater installation, repair and replacement in Sandpoint, ID. Tank and tankless, gas and electric. Free estimates: 208-290-3889, Sun–Fri 7–5.",
   h1: "Water Heater Repair & Replacement in Sandpoint, Idaho",
 };
 

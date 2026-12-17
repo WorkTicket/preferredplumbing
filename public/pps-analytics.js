@@ -30,7 +30,10 @@
   var cfg = (typeof window !== "undefined" && window.PPS_GA) || {};
   var GA_ID = cfg.id || "G-13HBCP9RZB"; // GA4 web stream for property 546181359 (public ID, not a secret)
   var ADS_ID = cfg.ads || "";
-  var HOSTS = cfg.hosts || ["www.callpreferredplumbing.com", "callpreferredplumbing.com"];
+  var HOSTS = cfg.hosts || [
+    "www.callpreferredplumbing.com",
+    "callpreferredplumbing.com",
+  ];
   var q = new URLSearchParams(location.search);
   var debug = q.get("ga_debug") === "1";
 
@@ -39,42 +42,72 @@
     if (q.get("internal") === "0") localStorage.removeItem("pps_internal");
   } catch (e) {}
   var isInternal = false;
-  try { isInternal = localStorage.getItem("pps_internal") === "1"; } catch (e) {}
+  try {
+    isInternal = localStorage.getItem("pps_internal") === "1";
+  } catch (e) {}
   var hostOk = HOSTS.indexOf(location.hostname) !== -1;
 
   /* ---------- Attribution (first-touch for the session) ---------- */
-  var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid"];
+  var ATTR_KEYS = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "gclid",
+    "gbraid",
+    "wbraid",
+    "fbclid",
+  ];
   function captureAttribution() {
     try {
       var found = {};
       var any = false;
       ATTR_KEYS.forEach(function (k) {
         var v = q.get(k);
-        if (v) { found[k] = v.slice(0, 200); any = true; }
+        if (v) {
+          found[k] = v.slice(0, 200);
+          any = true;
+        }
       });
       var existing = JSON.parse(sessionStorage.getItem("pps_attr") || "null");
       if (existing && !any) return; // keep first touch unless a new tagged link arrives
       var ref = document.referrer || "";
-      try { if (ref && new URL(ref).hostname === location.hostname) ref = ""; } catch (e) {}
+      try {
+        if (ref && new URL(ref).hostname === location.hostname) ref = "";
+      } catch (e) {}
       found.landing_page = location.pathname;
       found.referrer = ref.slice(0, 200);
       sessionStorage.setItem("pps_attr", JSON.stringify(found));
     } catch (e) {}
   }
   window.ppsAttribution = function () {
-    try { return JSON.parse(sessionStorage.getItem("pps_attr") || "{}"); } catch (e) { return {}; }
+    try {
+      return JSON.parse(sessionStorage.getItem("pps_attr") || "{}");
+    } catch (e) {
+      return {};
+    }
   };
   captureAttribution();
 
   /* ---------- GA4 bootstrap ---------- */
   var enabled = (hostOk && !isInternal) || debug;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag =
+    window.gtag ||
+    function () {
+      window.dataLayer.push(arguments);
+    };
 
   window.ppsTrack = function (name, params) {
-    if (!enabled) { if (debug) console.log("[pps] (disabled)", name, params); return; }
+    if (!enabled) {
+      if (debug) console.log("[pps] (disabled)", name, params);
+      return;
+    }
     params = params || {};
     params.page_path = params.page_path || location.pathname;
+    if (name === "generate_lead" && !params.transport_type)
+      params.transport_type = "beacon";
     if (debug) console.log("[pps]", name, params);
     window.gtag("event", name, params);
   };
@@ -83,7 +116,9 @@
     window.__ppsGaLoaded = true;
     var s = document.createElement("script");
     s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+    s.src =
+      "https://www.googletagmanager.com/gtag/js?id=" +
+      encodeURIComponent(GA_ID);
     document.head.appendChild(s);
     window.gtag("js", new Date());
     window.gtag("config", GA_ID, debug ? { debug_mode: true } : {});
@@ -99,20 +134,43 @@
     if (el.closest("main")) return "body";
     return "other";
   }
-  document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest("a[href^='tel:'],a[href^='sms:']") : null;
+  function eventElement(target) {
+    var el = target;
+    if (el && el.nodeType === 3) el = el.parentElement;
+    return el && el.closest ? el : null;
+  }
+  function trackContactLink(e) {
+    // Middle-click is auxclick (button 1). Primary click does not also fire auxclick.
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var el = eventElement(e.target);
+    var a = el ? el.closest("a[href^='tel:'],a[href^='sms:']") : null;
     if (!a) return;
-    var isTel = a.getAttribute("href").indexOf("tel:") === 0;
-    window.ppsTrack(isTel ? "phone_click" : "text_click", { link_location: locationOf(a), transport_type: "beacon" });
-  }, true);
-
+    var href = a.getAttribute("href") || "";
+    var now = Date.now();
+    var last = window.__ppsLastContactClick;
+    // Same element only: a second event (click + auxclick) must not double count,
+    // and two different tel: links can still both count.
+    if (last && last.el === a && now - last.t < 50) return;
+    window.__ppsLastContactClick = { el: a, t: now };
+    var isTel = href.indexOf("tel:") === 0;
+    window.ppsTrack(isTel ? "phone_click" : "text_click", {
+      link_location: locationOf(a),
+      transport_type: "beacon",
+    });
+  }
   var started = {};
-  document.addEventListener("focusin", function (e) {
-    var f = e.target && e.target.closest ? e.target.closest("form[data-pps-form]") : null;
-    if (!f) return;
-    var id = f.getAttribute("data-pps-form");
-    if (started[id]) return;
-    started[id] = true;
-    window.ppsTrack("form_start", { form_id: id });
-  });
+  if (!window.__ppsContactListeners) {
+    window.__ppsContactListeners = true;
+    document.addEventListener("click", trackContactLink, true);
+    document.addEventListener("auxclick", trackContactLink, true);
+    document.addEventListener("focusin", function (e) {
+      var el = eventElement(e.target);
+      var f = el ? el.closest("form[data-pps-form]") : null;
+      if (!f) return;
+      var id = f.getAttribute("data-pps-form");
+      if (started[id]) return;
+      started[id] = true;
+      window.ppsTrack("form_start", { form_id: id });
+    });
+  }
 })();

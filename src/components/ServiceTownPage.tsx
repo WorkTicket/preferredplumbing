@@ -2,7 +2,7 @@ import type { ServiceTownContent } from "@/content/service-towns/types";
 import { serviceHeroPhoto } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
-import { BlogRichText } from "./BlogRichText";
+import { BlogRichText, markdownToPlain, RichInline } from "./BlogRichText";
 import { PageHero } from "./PageHero";
 import { JsonLd } from "./JsonLd";
 import { QuoteForm } from "./QuoteForm";
@@ -17,9 +17,14 @@ export function ServiceTownPage({
   const url = `${site.url}${content.path}`;
   const h1 =
     seoH1(content.path) || content.breadcrumb.at(-1)?.name || content.city;
-  const quoteIssue = content.serviceType.toLowerCase().includes("water heater")
-    ? "water-heater"
-    : "new-construction";
+  const quoteIssue =
+    content.defaultIssue ??
+    (content.serviceType.toLowerCase().includes("water heater")
+      ? "water-heater"
+      : "new-construction");
+  const heroSlug =
+    content.heroSlug ??
+    (quoteIssue === "water-heater" ? "water-heaters" : "new-construction");
   const formId = `quote_${content.path.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const [heroLead, ...moreIntro] = content.intro;
 
@@ -44,6 +49,23 @@ export function ServiceTownPage({
                 name: content.stateName,
               },
             },
+            ...(content.hoursAvailable
+              ? {
+                  hoursAvailable: {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: [
+                      "Sunday",
+                      "Monday",
+                      "Tuesday",
+                      "Wednesday",
+                      "Thursday",
+                      "Friday",
+                    ],
+                    opens: "07:00",
+                    closes: "17:00",
+                  },
+                }
+              : {}),
           },
           {
             "@context": "https://schema.org",
@@ -52,7 +74,10 @@ export function ServiceTownPage({
             mainEntity: content.faqs.map((faq) => ({
               "@type": "Question",
               name: faq.q,
-              acceptedAnswer: { "@type": "Answer", text: faq.a },
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: markdownToPlain(faq.a),
+              },
             })),
           },
           {
@@ -75,9 +100,7 @@ export function ServiceTownPage({
         }))}
         eyebrow={content.eyebrow}
         title={h1}
-        background={serviceHeroPhoto(
-          quoteIssue === "water-heater" ? "water-heaters" : "new-construction",
-        )}
+        background={serviceHeroPhoto(heroSlug)}
         lede={
           <div className="town-intro">
             <BlogRichText text={heroLead} />
@@ -130,6 +153,19 @@ export function ServiceTownPage({
                 </ul>
               )
             ) : null}
+            {section.trailing?.map((paragraph) => (
+              <BlogRichText key={paragraph} text={paragraph} />
+            ))}
+            {section.image ? (
+              <img
+                className="town-photo"
+                src={section.image.src}
+                alt={section.image.alt}
+                width={section.image.width}
+                height={section.image.height}
+                loading="lazy"
+              />
+            ) : null}
             {section.links?.length ? (
               <ul>
                 {section.links.map((link) => (
@@ -148,6 +184,7 @@ export function ServiceTownPage({
           <div>
             <div className="eyebrow">Free estimate</div>
             <h2>Request a {content.city} estimate.</h2>
+            {content.cta ? <BlogRichText text={content.cta} /> : null}
             <p>
               Tell us about the {content.city} job. We follow up during business
               hours. Photos and a PDF can also go through the{" "}
@@ -180,7 +217,9 @@ export function ServiceTownPage({
             {content.faqs.map((faq) => (
               <details key={faq.q}>
                 <summary>{faq.q}</summary>
-                <p>{faq.a}</p>
+                <p>
+                  <RichInline text={faq.a} />
+                </p>
               </details>
             ))}
           </div>
