@@ -104,7 +104,7 @@ export function TownPage({ town }: { town: TownContent }) {
   const also = ALSO_SERVING.filter((item) => item.slug !== town.slug);
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           {
@@ -261,6 +261,6 @@ export function TownPage({ town }: { town: TownContent }) {
           </aside>
         </div>
       </section>
-    </>
+    </article>
   );
 }

@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuoteBand } from "@/components/QuoteBand";
 import { countWords } from "@/data/blog/reading-time";
 import { site } from "@/data/site";
-import { withSocialMetadata } from "@/lib/metadata";
+import { withArticleTimes, withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
 import {
   articleAuthorNode,
@@ -17,21 +17,22 @@ import {
 
 const pathName = "/guides/frozen-pipes-north-idaho/";
 const published = "2026-12-09";
+const reviewed = "2026-12-09";
 const title = "North Idaho Frozen Pipe & Winterizing Guide";
 
-export const metadata: Metadata = seoMetadata(
-  pathName,
-  withSocialMetadata({
-    title: { absolute: "North Idaho Frozen Pipe Winterizing Guide" },
-    description:
-      "How North Idaho pipes freeze in crawlspaces, cabins, and well houses, plus a cold-night checklist and what to do if a line bursts. Call 208-290-3889.",
-    alternates: { canonical: pathName },
-  }),
+export const metadata: Metadata = withArticleTimes(
+  seoMetadata(
+    pathName,
+    withSocialMetadata({
+      title: { absolute: "North Idaho Frozen Pipe Winterizing Guide" },
+      description:
+        "How North Idaho pipes freeze in crawlspaces, cabins, and well houses, plus a cold-night checklist and what to do if a line bursts. Call 208-290-3889.",
+      alternates: { canonical: pathName },
+    }),
+  ),
+  published,
+  reviewed,
 );
-
-function reviewedIso() {
-  return new Date().toISOString().slice(0, 10);
-}
 
 function formatIso(iso: string) {
   return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", {
@@ -42,7 +43,6 @@ function formatIso(iso: string) {
 }
 
 export default function Page() {
-  const reviewed = reviewedIso();
   const lede =
     "Pipes in North Idaho freeze where the heat does not reach, not because of a single county frost number.";
   const wordCount = [
@@ -56,7 +56,7 @@ export default function Page() {
   const url = new URL(pathName, site.url).toString();
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           breadcrumbList([
@@ -131,6 +131,6 @@ export default function Page() {
         lede="Call 208-290-3889 Sunday through Friday, 7am to 5pm. Saturday is closed. If water is running and you cannot shut it off, call your water utility or emergency services."
         heading="Request a free estimate"
       />
-    </>
+    </article>
   );
 }

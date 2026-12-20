@@ -15,7 +15,7 @@ export const metadata: Metadata = withSocialMetadata({
 
 export default function Page() {
   return (
-    <>
+    <article>
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },
@@ -123,6 +123,6 @@ export default function Page() {
           </p>
         </article>
       </section>
-    </>
+    </article>
   );
 }

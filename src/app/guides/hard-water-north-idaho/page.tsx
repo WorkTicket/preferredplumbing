@@ -8,7 +8,7 @@ import { QuoteBand } from "@/components/QuoteBand";
 import { countWords } from "@/data/blog/reading-time";
 import { site } from "@/data/site";
 import { hardnessChecked, hardnessRows } from "@/data/water-hardness";
-import { withSocialMetadata } from "@/lib/metadata";
+import { withArticleTimes, withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
 import {
   articleAuthorNode,
@@ -18,21 +18,22 @@ import {
 
 const pathName = "/guides/hard-water-north-idaho/";
 const published = "2026-12-09";
+const reviewed = "2026-12-09";
 const title = "Hard Water in Kootenai and Bonner County";
 
-export const metadata: Metadata = seoMetadata(
-  pathName,
-  withSocialMetadata({
-    title: { absolute: "Hard Water in North Idaho, by Town" },
-    description:
-      "Hardness figures from North Idaho utility reports, by town, and what hard water does to water heaters and fixtures. No estimates. Call 208-290-3889.",
-    alternates: { canonical: pathName },
-  }),
+export const metadata: Metadata = withArticleTimes(
+  seoMetadata(
+    pathName,
+    withSocialMetadata({
+      title: { absolute: "Hard Water in North Idaho, by Town" },
+      description:
+        "Hardness figures from North Idaho utility reports, by town, and what hard water does to water heaters and fixtures. No estimates. Call 208-290-3889.",
+      alternates: { canonical: pathName },
+    }),
+  ),
+  published,
+  reviewed,
 );
-
-function reviewedIso() {
-  return new Date().toISOString().slice(0, 10);
-}
 
 function formatIso(iso: string) {
   return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", {
@@ -43,7 +44,6 @@ function formatIso(iso: string) {
 }
 
 export default function Page() {
-  const reviewed = reviewedIso();
   const lede =
     "These hardness figures come only from a water system's own report. A missing town means that report did not publish a number we could quote.";
   const wordCount = [
@@ -56,7 +56,7 @@ export default function Page() {
   const url = new URL(pathName, site.url).toString();
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           breadcrumbList([
@@ -159,6 +159,6 @@ export default function Page() {
         lede="Call 208-290-3889 Sunday through Friday, 7am to 5pm, or send the form. Saturday is closed. Estimates are free."
         heading="Request a free estimate"
       />
-    </>
+    </article>
   );
 }

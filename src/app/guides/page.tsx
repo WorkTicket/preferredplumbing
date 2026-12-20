@@ -34,7 +34,7 @@ const guides = [
 
 export default function Page() {
   return (
-    <>
+    <article>
       <JsonLd
         data={breadcrumbList([
           { name: "Home", path: "/" },
@@ -96,6 +96,6 @@ export default function Page() {
           <a href="/contact/">Request a free estimate</a>
         </p>
       </section>
-    </>
+    </article>
   );
 }

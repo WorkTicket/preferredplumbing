@@ -48,7 +48,7 @@ export default function Page() {
   ];
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           breadcrumbList([
@@ -218,6 +218,6 @@ export default function Page() {
         lede="Call 208-290-3889 Sunday through Friday, 7am to 5pm, or send the form. Saturday is closed. Estimates are free."
         heading="Request a free estimate"
       />
-    </>
+    </article>
   );
 }

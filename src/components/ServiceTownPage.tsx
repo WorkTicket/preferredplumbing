@@ -29,7 +29,7 @@ export function ServiceTownPage({
   const [heroLead, ...moreIntro] = content.intro;
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           {
@@ -225,6 +225,6 @@ export function ServiceTownPage({
           </ul>
         </div>
       </section>
-    </>
+    </article>
   );
 }

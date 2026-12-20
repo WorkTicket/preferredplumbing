@@ -34,7 +34,7 @@ export function LocationPage({ slug }: { slug: string }) {
   const relatedPosts = getPostsForArea(`/locations/${location.slug}`, 3);
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           {
@@ -163,7 +163,7 @@ export function LocationPage({ slug }: { slug: string }) {
           >
             <h3>Get a {location.city} estimate</h3>
             <p>Tell us what failed, where, and what timing you need.</p>
-            <EstimateForm />
+            <EstimateForm id="" />
             <a className="svc-aside-phone" href={site.phoneHref}>
               <Icon name="phone" />
               {site.phone}
@@ -292,6 +292,6 @@ export function LocationPage({ slug }: { slug: string }) {
           height={697}
         />
       </section>
-    </>
+    </article>
   );
 }

@@ -24,8 +24,11 @@ declare global {
 }
 
 const TURNSTILE_SITE_KEY = "0x4AAAAAAFoontrgAeyZ2g5v";
+const QUOTE_TOOL_NAME = "request_plumbing_estimate";
+const QUOTE_TOOL_DESCRIPTION =
+  "Request a free plumbing estimate or service appointment from Preferred Plumbing in North Idaho (Spirit Lake, Coeur d'Alene, Post Falls, Hayden, Rathdrum, Athol, Sandpoint).";
 
-export function EstimateForm() {
+export function EstimateForm({ id = "estimate" }: { id?: string }) {
   const [service, setService] = useState("");
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
@@ -36,6 +39,7 @@ export function EstimateForm() {
   const turnstileWidget = useRef<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [loadTurnstile, setLoadTurnstile] = useState(false);
+  const fieldId = (name: string) => `estimate-form-${name}`;
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, "");
     const fromHash = new URLSearchParams(hash).get("service");
@@ -97,6 +101,10 @@ export function EstimateForm() {
     const formElement = event.currentTarget;
     setStatus("");
     setError("");
+    if (!turnstileToken) {
+      setError("Please complete the security check.");
+      return;
+    }
     setSubmitting(true);
     const form = new FormData(formElement);
     const serviceName =
@@ -158,8 +166,12 @@ export function EstimateForm() {
     <form
       ref={formRef}
       className="form contact-form"
-      id="estimate"
+      id={id || undefined}
       data-pps-form="estimate_form"
+      action="/api/contact"
+      method="post"
+      toolname={QUOTE_TOOL_NAME}
+      tooldescription={QUOTE_TOOL_DESCRIPTION}
       onSubmit={submit}
     >
       {loadTurnstile ? (
@@ -170,6 +182,7 @@ export function EstimateForm() {
         />
       ) : null}
       <input
+        id={fieldId("honey")}
         name="_honey"
         type="text"
         tabIndex={-1}
@@ -179,18 +192,20 @@ export function EstimateForm() {
       />
       <h3>Request your free estimate.</h3>
       <div className="fields">
-        <label>
+        <label htmlFor={fieldId("name")}>
           Your name
           <input
+            id={fieldId("name")}
             name="name"
             required
             autoComplete="name"
             placeholder="Full name"
           />
         </label>
-        <label>
+        <label htmlFor={fieldId("phone")}>
           Phone number
           <input
+            id={fieldId("phone")}
             name="phone"
             type="tel"
             required
@@ -198,30 +213,38 @@ export function EstimateForm() {
             placeholder="208-XXX-XXXX"
           />
         </label>
-        <label>
+        <label htmlFor={fieldId("email")}>
           Email
           <input
+            id={fieldId("email")}
             name="email"
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
+            toolparamdescription="Optional email address for a written reply about the estimate."
           />
         </label>
-        <label>
+        <label htmlFor={fieldId("city")}>
           City / ZIP
           <input
+            id={fieldId("city")}
             name="city"
             required
             autoComplete="address-level2"
             placeholder="Spirit Lake, ID"
+            toolparamdescription="City or ZIP code where the plumbing work is needed."
           />
         </label>
-        <label className="full">
+        <label className="full" htmlFor={fieldId("service")}>
           What can we help with?
           <select
+            id={fieldId("service")}
             name="service"
+            required
+            autoComplete="off"
             value={service}
             onChange={(event) => setService(event.target.value)}
+            toolparamdescription="The plumbing service requested, such as a repair, water heater, drain, remodel, or new construction."
           >
             <option value="">Select a service</option>
             {services.map((item) => (
@@ -232,9 +255,15 @@ export function EstimateForm() {
             <option value="other">Other / Not sure</option>
           </select>
         </label>
-        <label className="full">
+        <label className="full" htmlFor={fieldId("referral")}>
           How did you hear about us?
-          <select name="referral" defaultValue="">
+          <select
+            id={fieldId("referral")}
+            name="referral"
+            autoComplete="off"
+            defaultValue=""
+            toolparamdescription="Optional referral source, such as Google, Facebook, or a friend."
+          >
             <option value="">Select an option</option>
             <option value="Google">Google</option>
             <option value="Facebook">Facebook</option>
@@ -243,21 +272,20 @@ export function EstimateForm() {
             <option value="Other">Other</option>
           </select>
         </label>
-        <label className="full">
+        <label className="full" htmlFor={fieldId("details")}>
           Tell us a little about the job
           <textarea
+            id={fieldId("details")}
             name="details"
             required
+            autoComplete="off"
             placeholder="What’s happening, or what are you planning?"
+            toolparamdescription="A short description of the plumbing problem or project, including what is happening and any timing needs."
           />
         </label>
       </div>
       <div ref={turnstileElement} className="mt-3" />
-      <button
-        className="btn"
-        type="submit"
-        disabled={submitting || !turnstileToken}
-      >
+      <button className="btn" type="submit" disabled={submitting}>
         {submitting ? "Sending…" : "Get my free estimate"} <Icon name="arrow" />
       </button>
       <small>No spam. We’ll respond within one business day.</small>

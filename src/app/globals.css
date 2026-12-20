@@ -75,17 +75,33 @@
   textarea {
     font: inherit;
   }
+  button:not(:disabled),
+  summary,
+  a[href] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  .site-search {
+    margin: 0;
+  }
+  .filterbar button {
+    min-height: 44px;
+  }
   img {
     max-width: 100%;
     display: block;
   }
-  main > section:not(.hero):not(.pagehero) {
+  main > section:not(.hero):not(.pagehero),
+  main > article > section:not(.hero):not(.pagehero) {
     content-visibility: auto;
     contain-intrinsic-size: auto 800px;
   }
   /* Beat the :not() rule above (two classes). Placeholder heights make
      the first #quote jump on this page land past the form. */
-  main > section.rathdrum-wh ~ section:not(.hero):not(.pagehero) {
+  main > section.rathdrum-wh ~ section:not(.hero):not(.pagehero),
+  main > article > section.rathdrum-wh ~ section:not(.hero):not(.pagehero) {
     content-visibility: visible;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1746,6 +1762,7 @@
     border: 1px solid #cddfe9;
     background: white;
     padding: 11px 18px;
+    min-height: 44px;
     border-radius: 5px;
     cursor: pointer;
     font-weight: 700;
@@ -6278,7 +6295,8 @@ img.mountain-foot {
 
 /* Quote form on the homepage and service pages. The band is a real section,
    so keep it paintable for the Turnstile widget and in-page links. */
-main > section.quote-band {
+main > section.quote-band,
+main > article > section.quote-band {
   content-visibility: visible;
 }
 

@@ -81,6 +81,22 @@ function resolveTitle(title: Metadata["title"]): string {
   return site.name;
 }
 
+export function withArticleTimes(
+  metadata: Metadata,
+  published: string,
+  modified: string,
+): Metadata {
+  return {
+    ...metadata,
+    openGraph: {
+      ...(metadata.openGraph ?? {}),
+      type: "article",
+      publishedTime: published,
+      modifiedTime: modified,
+    },
+  };
+}
+
 export function withSocialMetadata(metadata: Metadata): Metadata {
   const title = resolveTitle(metadata.title);
   const description = metadata.description || fallbackDescription;

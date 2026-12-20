@@ -25,7 +25,7 @@ export const metadata: Metadata = seoMetadata(
 export default function Page() {
   const sms = textHref();
   return (
-    <>
+    <article>
       <PageHero
         className="contact-hero"
         crumbs={[{ href: "/", label: "Home" }, { label: "Contact our team" }]}
@@ -155,6 +155,6 @@ export default function Page() {
       </section>
 
       <ContactPreparation />
-    </>
+    </article>
   );
 }

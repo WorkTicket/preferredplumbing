@@ -27,17 +27,25 @@ export function ServicesExplorer() {
           <div className="eyebrow">Find the right help</div>
           <h2>What’s on your list?</h2>
         </div>
-        <label htmlFor="service-search">
-          Search our services
-          <input
-            id="service-search"
-            className="service-search"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try radiant heat, drain, remodel…"
-          />
-        </label>
+        <form
+          className="site-search"
+          role="search"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <label htmlFor="service-search">
+            Search our services
+            <input
+              id="service-search"
+              className="service-search"
+              type="search"
+              name="q"
+              autoComplete="off"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Try radiant heat, drain, remodel…"
+            />
+          </label>
+        </form>
       </div>
       <div className="filterbar" aria-label="Filter services">
         {categories.map((item) => (
