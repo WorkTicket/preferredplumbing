@@ -52,7 +52,7 @@ export function QuoteBand({
   lede,
   heading = "Send the details",
   defaultIssue,
-  lazy = false,
+  lazy = true,
 }: QuoteFields & { title: string; lede: string }) {
   const titleId = `${id}-title`;
   return (

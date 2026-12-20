@@ -1,6 +1,6 @@
 import { Icon } from "./Icon";
 import { services } from "@/data/services";
-import { publishedLocations } from "@/data/locations";
+import { footerHubLocations } from "@/data/locations";
 import { reviewsIndexable } from "@/data/reviews";
 import { credentialBadge } from "@/data/facts";
 import { site } from "@/data/site";
@@ -125,7 +125,10 @@ export function Footer() {
             <nav aria-label="Service areas">
               <h3>Service areas</h3>
               <div className="sf-areas">
-                {publishedLocations.map((l) => (
+                <span>
+                  <a href="/locations/">Service Area</a>
+                </span>
+                {footerHubLocations.map((l) => (
                   <span key={l.slug}>
                     <a href={`/locations/${l.slug}/`}>{l.city}</a>
                   </span>

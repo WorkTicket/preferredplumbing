@@ -1,10 +1,10 @@
 import type { ServiceTownContent } from "./types";
 
 export const postFallsEmergencySeo = {
-  title: "Emergency Plumber in Post Falls, ID | Sun–Fri 7am–5pm",
+  title: "Same-Day Urgent Plumbing in Post Falls, ID",
   description:
-    "Burst pipe, sewer backup or no hot water in Post Falls? Licensed, family-owned plumbers, Sun–Fri 7am–5pm. Call 208-290-3889 for the soonest open slot.",
-  h1: "Emergency Plumbing in Post Falls, ID",
+    "Same-day urgent plumbing repairs in Post Falls, Sun–Fri 7am–5pm. Burst pipes, sewer backups, no hot water. Call 208-290-3889.",
+  h1: "Same-Day Urgent Plumbing in Post Falls (Sun–Fri 7am–5pm)",
 };
 
 const phone = "[**208-290-3889**](tel:+12082903889)";
@@ -15,7 +15,7 @@ export const postFallsEmergency: ServiceTownContent = {
   city: "Post Falls",
   region: "ID",
   stateName: "Idaho",
-  eyebrow: "Post Falls emergency plumbing",
+  eyebrow: "Post Falls same-day urgent plumbing",
   breadcrumb: [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services/" },
@@ -29,7 +29,7 @@ export const postFallsEmergency: ServiceTownContent = {
   hoursNote: true,
   intro: [
     "A pipe just split in the crawlspace. Sewage is coming up through the basement floor drain. The water heater quit the morning your family arrived for the holidays. When something like that happens in Post Falls, you need a plumber who picks up the phone and gives you a straight answer about when they can get there.",
-    `Preferred Plumbing Solutions is a family-owned, father-and-son plumbing company based in Spirit Lake. We're licensed, insured and bonded, and we've been in business since 2006. Our crew handles urgent plumbing calls in Post Falls **Sunday through Friday, 7am to 5pm**. We're closed Saturday and we are not a 24-hour service, so we'll always be upfront about that. Call ${phone} (calls and texts) as early in the day as you can, and we'll tell you honestly how soon a truck can be there.`,
+    `Preferred Plumbing Solutions is a family-owned, father-and-son plumbing company based in Spirit Lake. We're licensed, insured and bonded, and we've been in business since 2006. Our crew handles **same-day urgent plumbing repairs in Post Falls Sunday through Friday, 7am to 5pm**. We're closed Saturday and we are not a 24-hour service, so we'll always be upfront about that. Call ${phone} (calls and texts) as early in the day as you can, and we'll tell you honestly how soon a truck can be there.`,
   ],
   cta: `Plumbing emergency in Post Falls? Call or text Preferred Plumbing Solutions at ${phone}, Sunday–Friday 7am–5pm, or [request a free estimate](/contact/).`,
   sections: [

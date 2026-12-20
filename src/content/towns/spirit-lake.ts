@@ -45,7 +45,7 @@ export const spiritLake: TownContent = {
               licenseSlot: false,
             },
             {
-              html: '<strong>Blanchard Road acreage</strong>, the rural lots between town and <a href="/locations/blanchard-id/">Blanchard</a>',
+              html: "<strong>Blanchard Road acreage</strong>, the rural lots between town and Blanchard",
               licenseSlot: false,
             },
             {
@@ -149,7 +149,7 @@ export const spiritLake: TownContent = {
       blocks: [
         {
           t: "p",
-          html: 'The same crew covers the towns next to the shop. <a href="/locations/athol-id/">Athol</a> is the short run toward Farragut. <a href="/locations/rathdrum-id/">Rathdrum</a> is south on Highway 41. <a href="/locations/hayden-id/">Hayden</a> is the next Kootenai County stretch. <a href="/locations/priest-river-id/">Priest River</a> is a northern trip. <a href="/locations/blanchard-id/">Blanchard</a> is the acreage west of town.',
+          html: 'The same crew covers the towns next to the shop. <a href="/locations/athol-id/">Athol</a> is the short run toward Farragut. <a href="/locations/rathdrum-id/">Rathdrum</a> is south on Highway 41. <a href="/locations/hayden-id/">Hayden</a> is the next Kootenai County stretch. Priest River is a northern trip. Blanchard is the acreage west of town. Both are listed on the <a href="/locations/">service area</a> page.',
         },
       ],
     },

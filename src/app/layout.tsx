@@ -9,7 +9,6 @@ import {
   foundingDateValue,
   hunterPersonNode,
   HUNTER_ID,
-  ORGANIZATION_ID,
   ronPersonNode,
 } from "@/lib/schema";
 import { services } from "@/data/services";
@@ -94,7 +93,6 @@ export const metadata: Metadata = {
 };
 
 const businessId = `${site.url}/#business`;
-const organizationId = ORGANIZATION_ID;
 const websiteId = `${site.url}/#website`;
 const logoUrl = `${site.url}/assets/preferred-logo-truck.webp`;
 const sameAs = profileLinks;
@@ -151,7 +149,12 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Plumber", "LocalBusiness", "HomeAndConstructionBusiness"],
+      "@type": [
+        "Plumber",
+        "LocalBusiness",
+        "HomeAndConstructionBusiness",
+        "Organization",
+      ],
       "@id": businessId,
       name: site.name,
       alternateName: [
@@ -175,7 +178,8 @@ const localBusinessSchema = {
       },
       areaServed,
       openingHoursSpecification,
-      parentOrganization: { "@id": organizationId },
+      founder: { "@id": HUNTER_ID },
+      employee: [{ "@id": HUNTER_ID }, ...(ron ? [{ "@id": ron["@id"] }] : [])],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
@@ -198,31 +202,6 @@ const localBusinessSchema = {
         })),
       },
     },
-    {
-      "@type": ["Plumber", "LocalBusiness", "Organization"],
-      "@id": organizationId,
-      name: site.name,
-      alternateName: [
-        "Preferred Plumbing",
-        "Preferred Plumbing Solutions of Spirit Lake, Idaho",
-        "Call Preferred Plumbing",
-        "Preferred Plumbing Spirit Lake",
-      ],
-      url: site.url,
-      logo: {
-        "@type": "ImageObject",
-        url: logoUrl,
-      },
-      image: `${site.url}/og-image.webp`,
-      telephone: `+1-${site.phone}`,
-      ...founding,
-      address: postalAddress,
-      areaServed,
-      openingHoursSpecification,
-      sameAs,
-      founder: { "@id": HUNTER_ID },
-      employee: [{ "@id": HUNTER_ID }, ...(ron ? [{ "@id": ron["@id"] }] : [])],
-    },
     hunterPersonNode(),
     ...(ron ? [ron] : []),
     {
@@ -231,7 +210,7 @@ const localBusinessSchema = {
       name: site.name,
       url: site.url,
       inLanguage: "en-US",
-      publisher: { "@id": organizationId },
+      publisher: { "@id": businessId },
       mainEntity: { "@id": businessId },
     },
   ],

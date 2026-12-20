@@ -86,16 +86,14 @@ for (const file of files) {
   );
   const canonical = text.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
 
-  // Place-name titles such as the Sandpoint water-heater page run past 60
-  // characters when the offer stays in the title. 70 still rejects a stuffed title.
-  if (!title || title.length > 70) {
+  if (!title || title.length > 60) {
     errors.push(
-      `${sourceRoute}: title length is ${title.length} (expected 1-70)`,
+      `${sourceRoute}: title length is ${title.length} (expected 1-60)`,
     );
   }
-  if (description.length < 110 || description.length > 160) {
+  if (description.length < 120 || description.length > 160) {
     errors.push(
-      `${sourceRoute}: description length is ${description.length} (expected 110-160)`,
+      `${sourceRoute}: description length is ${description.length} (expected 120-160)`,
     );
   }
   const noindex = /<meta name="robots" content="[^"]*noindex/i.test(text);

@@ -391,13 +391,13 @@ export const servicePages: Record<string, ServicePageContent> = {
     ],
   },
   "emergency": {
-    "title": "Emergency Plumbing",
-    "lead": "Emergency plumber for North Idaho — Sunday through Friday, 7am to 5pm. Call 208-290-3889 and we will tell you the soonest truck we can send.",
-    "introHeading": "Emergency Plumbing Across North Idaho",
+    "title": "Same-Day Urgent Plumbing",
+    "lead": "Same-day urgent plumbing repairs in North Idaho — Sunday through Friday, 7am to 5pm. Call 208-290-3889 and we will tell you the soonest truck we can send.",
+    "introHeading": "Same-Day Urgent Plumbing Across North Idaho",
     "intro": [
-      "Burst pipe, sewage backup, or a water heater that just died: we respond during business hours to stop the damage and get things back online. You reach the same owner-operated crew that works Spirit Lake every week. For a freeze before it becomes a flood, read the [North Idaho frozen-pipe guide](/guides/frozen-pipes-north-idaho/).",
-      "Trucks leave from Spirit Lake for [emergency plumbing in Rathdrum](/locations/rathdrum-id), Hayden, Post Falls, Coeur d'Alene, Athol, and Sandpoint (northern runs staged when called early). A [Rathdrum plumber](/locations/rathdrum-id) call is a short run, usually 20–30 minutes, during Sunday–Friday business hours. We show up stocked and ready to stabilize the failure.",
-      "Emergency service is available Sunday through Friday, 7am to 5pm. We are closed on Saturday.",
+      "Burst pipe, sewage backup, or a water heater that just died: we take same-day urgent repair calls during business hours to stop the damage and get things back online. You reach the same owner-operated crew that works Spirit Lake every week. For a freeze before it becomes a flood, read the [North Idaho frozen-pipe guide](/guides/frozen-pipes-north-idaho/).",
+      "Trucks leave from Spirit Lake for [same-day urgent plumbing in Rathdrum](/locations/rathdrum-id), Hayden, Post Falls, Coeur d'Alene, Athol, and Sandpoint (northern runs staged when called early). A [Rathdrum plumber](/locations/rathdrum-id) call is a short run, usually 20–30 minutes, during Sunday–Friday business hours. We show up stocked and ready to stabilize the failure.",
+      "Same-day urgent repairs run Sunday through Friday, 7am to 5pm. We are closed on Saturday. This is not a 24-hour service.",
       "A scheduled visit and a same-day emergency call are priced differently. [How much a plumber costs in Spirit Lake](/blog/plumber-cost-spirit-lake-idaho/) covers service-call, hourly, and project ranges for Spirit Lake and nearby Kootenai County. Those are planning numbers, and the estimate for your house comes after we see the job."
     ],
     "featuresHeading": "How we can help.",
@@ -548,7 +548,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       "The same hydronic know-how we use under floors can go under a driveway, walkway, or entry pad. Tubing connects to a boiler or dedicated heat source so snow and ice can melt instead of relying on rock salt and constant shoveling.",
       "New driveway builds are the cleanest path — tubing goes in with the pour. Replacement projects and phased upgrades need a surface plan, drainage review, and clear coordination with the concrete or paving crew. Feasibility inquiries are welcome when you are still deciding whether snow-melt belongs in the budget.",
       "We quote heated driveway work across every Preferred service town in North Idaho and Eastern Washington. Bring dimensions, photos of the approach, whether the surface is new or existing, and the heat source you already have — or expect to install.",
-      "Guides: [heated driveway cost in North Idaho](/blog/heated-driveway-cost-north-idaho/), [is a heated driveway worth it in North Idaho](/blog/heated-driveway-worth-it-north-idaho/), and [how heated driveways handle Spirit Lake snow](/blog/heated-driveway-snow-loads-spirit-lake/). Town pages: [heated driveways in Coeur d'Alene](/locations/coeur-dalene-id/), [heated driveways in Post Falls](/locations/post-falls-id/), and [heated driveways in Moscow](/locations/moscow-id/)."
+      "Guides: [heated driveway cost in North Idaho](/blog/heated-driveway-cost-north-idaho/), [is a heated driveway worth it in North Idaho](/blog/heated-driveway-worth-it-north-idaho/), and [how heated driveways handle Spirit Lake snow](/blog/heated-driveway-snow-loads-spirit-lake/). Town pages: [heated driveways in Coeur d'Alene](/locations/coeur-dalene-id/) and [heated driveways in Post Falls](/locations/post-falls-id/). Moscow is an extended Palouse run listed on the [service area](/locations/) page."
     ],
     "featuresHeading": "How we can help.",
     "features": [

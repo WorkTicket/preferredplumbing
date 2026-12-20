@@ -7,9 +7,9 @@ export const rathdrum: TownContent = {
   "name": "Rathdrum",
   "state": "ID",
   "seo": {
-    "title": "Emergency Plumbing in Rathdrum, ID | Sun–Fri 7am–5pm",
-    "description": "Emergency plumbing in Rathdrum for burst pipes, leaks and no hot water. Family-owned plumbers, Sun–Fri 7am–5pm, closed Saturday. Call 208-290-3889.",
-    "h1": "Rathdrum Plumber: Emergency Plumbing in Rathdrum"
+    "title": "Same-Day Urgent Plumbing in Rathdrum, ID",
+    "description": "Same-day urgent plumbing repairs in Rathdrum, Sunday–Friday 7am–5pm. Closed Saturday. Burst pipes, leaks, no hot water. Call 208-290-3889.",
+    "h1": "Same-Day Urgent Plumbing in Rathdrum (Sun–Fri 7am–5pm)"
   },
   "intro": [
     {
@@ -98,11 +98,11 @@ export const rathdrum: TownContent = {
     },
     {
       "id": "emergency-plumbing-in-rathdrum",
-      "heading": "Emergency plumbing in Rathdrum",
+      "heading": "Same-day urgent plumbing in Rathdrum",
       "blocks": [
         {
           "t": "p",
-          "html": "If you searched for emergency plumbing in Rathdrum, here is the honest version. Preferred Plumbing Solutions dispatches from Spirit Lake, usually <strong>20–30 minutes</strong> south on Highway 41 — not from Spokane and not from across I-90. Urgent and same-day plumbing runs <strong>Sunday through Friday, 7am–5pm</strong>. We are closed Saturday. We do not stay open overnight. Call as early in the day as you can at <a href=\"tel:+12082903889\">208-290-3889</a>, and we will tell you how soon a truck can actually be there."
+          "html": "If you searched for emergency plumbing in Rathdrum, here is the honest version: we offer <strong>same-day urgent plumbing repairs, Sunday through Friday, 7am–5pm</strong>. Preferred Plumbing Solutions dispatches from Spirit Lake, usually <strong>20–30 minutes</strong> south on Highway 41 — not from Spokane and not from across I-90. We are closed Saturday. We do not stay open overnight. Call as early in the day as you can at <a href=\"tel:+12082903889\">208-290-3889</a>, and we will tell you how soon a truck can actually be there."
         },
         {
           "t": "p",

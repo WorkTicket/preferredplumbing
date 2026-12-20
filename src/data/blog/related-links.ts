@@ -114,7 +114,7 @@ export const relatedLinksBySlug: Record<string, RelatedLink[]> = {
   ],
   "septic-system-bonner-county-idaho": [
     guide("/services/septic-systems/", "septic systems"),
-    area("/locations/priest-river-id/", "plumbing in Priest River"),
+    area("/locations/", "North Idaho service area"),
     area("/locations/sandpoint-id/", "plumbing in Sandpoint"),
   ],
   "commercial-plumbing-contractor-north-idaho": [

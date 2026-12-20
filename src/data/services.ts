@@ -12,7 +12,7 @@ export const services: Service[] = [
     title: "Emergency Plumbing",
     category: "Repairs",
     description:
-      "Fast emergency plumbing to stop damage and get your system back online. Available during business hours (Sunday through Friday, 7am to 5pm) across North Idaho.",
+      "Same-day urgent plumbing repairs to stop damage and get your system back online. Available during business hours (Sunday through Friday, 7am to 5pm) across North Idaho.",
     icon: "emergency",
   },
   {

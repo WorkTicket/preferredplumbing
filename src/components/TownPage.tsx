@@ -7,7 +7,7 @@ import { Icon } from "./Icon";
 import { Breadcrumbs, HeroActions } from "./PageHero";
 import { JsonLd } from "./JsonLd";
 import { CustomerReviews, LocalResources } from "./Authority";
-import { BlogRichText, markdownToPlain } from "./BlogRichText";
+import { BlogRichText } from "./BlogRichText";
 import { QuoteForm } from "./QuoteForm";
 
 const ALSO_SERVING = [
@@ -123,19 +123,6 @@ export function TownPage({ town }: { town: TownContent }) {
                 name: stateName,
               },
             },
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "@id": `${url}#faq`,
-            mainEntity: town.faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.q,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: markdownToPlain(faq.a),
-              },
-            })),
           },
           {
             "@context": "https://schema.org",

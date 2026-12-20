@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = withSocialMetadata({
   title: "Privacy Policy",
   description:
-    "Privacy Policy. Owner-operated plumbing in Spirit Lake and North Idaho. Contact Preferred Plumbing Solutions for a free estimate.",
+    "Privacy Policy for Preferred Plumbing Solutions in Spirit Lake, Idaho. How we handle contact-form details, calls, and estimate requests. Call 208-290-3889.",
   alternates: {
     canonical: "/privacy-policy/",
   },
@@ -149,7 +149,7 @@ export default function Page() {
             {
               "Preferred Plumbing Solutions · Spirit Lake, Idaho 83869 · Phone: "
             }
-            <a href={"tel:2082903889"}>{"(208) 290-3889"}</a>
+            <a href={"tel:2082903889"}>{"208-290-3889"}</a>
           </p>
           <p>{"For privacy questions or requests, email:"}</p>
           <p>

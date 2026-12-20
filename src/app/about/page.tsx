@@ -196,8 +196,12 @@ export default function Page() {
               <h3>{group.heading}</h3>
               <ul className="resource-links">
                 {group.links.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href}>{link.name}</a>
+                  <li key={link.name}>
+                    {link.href ? (
+                      <a href={link.href}>{link.name}</a>
+                    ) : (
+                      <span>{link.name}</span>
+                    )}
                   </li>
                 ))}
               </ul>

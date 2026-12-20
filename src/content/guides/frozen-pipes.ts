@@ -47,7 +47,7 @@ export const frozenPipeSections: GuideSection[] = [
     id: "cabins",
     heading: "Seasonal cabin and vacation-home winterizing",
     paragraphs: [
-      "Spirit Lake, Bayview, Priest River, and Blanchard have a lot of houses that are empty from the first hard freeze until spring. Bayview is in the area we serve and does not have its own town page. The other three do: [Spirit Lake](/locations/spirit-lake-id/), [Priest River](/locations/priest-river-id/), and [Blanchard](/locations/blanchard-id/). A cabin winterization is a shut-off and a drain-down, done in order, not a thermostat turned down on the way to the car.",
+      "Spirit Lake, Bayview, Priest River, and Blanchard have a lot of houses that are empty from the first hard freeze until spring. [Spirit Lake](/locations/spirit-lake-id/) has a town page. Bayview, Priest River, and Blanchard are in the [service area](/locations/) and do not have separate town pages. A cabin winterization is a shut-off and a drain-down, done in order, not a thermostat turned down on the way to the car.",
       "Do this while you can still get to the well house and the crawl. Ice on the access road is how a simple visit becomes a burst line you cannot reach. If the house is on a well, the pump and the pressure tank are part of the job. If it is on city or district water, you still have a main valve, a water heater, traps, and hose bibs.",
       "IBHS says that if you will be away for more than a week while freezing weather is in the forecast, close the main valve slowly and let a couple of faucets on the lowest floor drain. That is the right shape of the job. The local version has a few more stops because of wells, skirted floors, and water heaters left in unheated rooms.",
     ],
