@@ -1,7 +1,7 @@
 import type { ServiceTownContent } from "./types";
 
 export const coeurDaleneNewConstructionSeo = {
-  title: "New Construction Plumbing in Coeur d'Alene, ID | Free Estimates",
+  title: "New Construction Plumbing in Coeur d'Alene, ID",
   description:
     "New construction plumbing in Coeur d'Alene: underground, rough-in, top-out and final for builders and owner-builders. Free estimates: 208-290-3889.",
   h1: "New Construction Plumbing in Coeur d'Alene, Idaho",

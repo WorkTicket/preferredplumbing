@@ -64,36 +64,38 @@ export const aboutWork: {
   },
 ];
 
-export const aboutAreas: { heading: string; links: { href: string; name: string }[] }[] =
-  [
-    {
-      heading: "Kootenai County",
-      links: [
-        { href: "/locations/spirit-lake-id/", name: "Spirit Lake" },
-        { href: "/locations/athol-id/", name: "Athol" },
-        { href: "/locations/rathdrum-id/", name: "Rathdrum" },
-        { href: "/locations/hayden-id/", name: "Hayden" },
-        { href: "/locations/coeur-dalene-id/", name: "Coeur d'Alene" },
-        { href: "/locations/post-falls-id/", name: "Post Falls" },
-      ],
-    },
-    {
-      heading: "Bonner County",
-      links: [
-        { href: "/locations/blanchard-id/", name: "Blanchard" },
-        { href: "/locations/priest-river-id/", name: "Priest River" },
-        { href: "/locations/oldtown-id/", name: "Oldtown" },
-        { href: "/locations/sandpoint-id/", name: "Sandpoint" },
-        { href: "/locations/clark-fork-id/", name: "Clark Fork" },
-      ],
-    },
-    {
-      heading: "Washington and Latah",
-      links: [
-        { href: "/locations/newport-wa/", name: "Newport" },
-        { href: "/locations/chattaroy-wa/", name: "Chattaroy" },
-        { href: "/locations/mead-wa/", name: "Mead" },
-        { href: "/locations/moscow-id/", name: "Moscow" },
-      ],
-    },
-  ];
+export const aboutAreas: {
+  heading: string;
+  links: { href?: string; name: string }[];
+}[] = [
+  {
+    heading: "Kootenai County",
+    links: [
+      { href: "/locations/spirit-lake-id/", name: "Spirit Lake" },
+      { href: "/locations/athol-id/", name: "Athol" },
+      { href: "/locations/rathdrum-id/", name: "Rathdrum" },
+      { href: "/locations/hayden-id/", name: "Hayden" },
+      { href: "/locations/coeur-dalene-id/", name: "Coeur d'Alene" },
+      { href: "/locations/post-falls-id/", name: "Post Falls" },
+    ],
+  },
+  {
+    heading: "Bonner County",
+    links: [
+      { name: "Blanchard" },
+      { name: "Priest River" },
+      { name: "Oldtown" },
+      { href: "/locations/sandpoint-id/", name: "Sandpoint" },
+      { name: "Clark Fork" },
+    ],
+  },
+  {
+    heading: "Washington and Latah",
+    links: [
+      { name: "Newport" },
+      { name: "Chattaroy" },
+      { name: "Mead" },
+      { name: "Moscow" },
+    ],
+  },
+];

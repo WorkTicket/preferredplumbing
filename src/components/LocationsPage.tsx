@@ -1,4 +1,8 @@
-import { locations } from "@/data/locations";
+import {
+  extendedServiceAreas,
+  locations,
+  publishedLocations,
+} from "@/data/locations";
 import { credentialBadge } from "@/data/facts";
 import { Breadcrumbs, HeroActions } from "./PageHero";
 import { site } from "@/data/site";
@@ -66,22 +70,13 @@ export function LocationsPage() {
             url,
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: locations.map((l, i) => ({
+              itemListElement: publishedLocations.map((l, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
                 name: `${l.city}, ${l.state}`,
                 url: `${site.url}/locations/${l.slug}/`,
               })),
             },
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
           },
         ]}
       />
@@ -123,9 +118,10 @@ export function LocationsPage() {
       <section className="section wrap guide-prose">
         <h2>Towns we serve</h2>
         <p>
-          Preferred Plumbing Solutions works from Spirit Lake across fifteen
-          town pages. They are grouped here by county and state, not by a
-          ranking of which towns matter more.
+          Preferred Plumbing Solutions works from Spirit Lake. Core town pages
+          cover the North Idaho hubs we dispatch to most often. Extended towns
+          are listed here as service-area coverage, not as separate doorway
+          pages. Call and we will confirm the trip.
         </p>
         <p>
           In Kootenai County we serve{" "}
@@ -139,29 +135,31 @@ export function LocationsPage() {
           new construction from the same shop.
         </p>
         <p>
-          In Bonner County we serve{" "}
-          <a href="/locations/blanchard-id/">Blanchard</a>,{" "}
-          <a href="/locations/priest-river-id/">Priest River</a>,{" "}
-          <a href="/locations/oldtown-id/">Oldtown</a>,{" "}
-          <a href="/locations/sandpoint-id/">Sandpoint</a>, and{" "}
-          <a href="/locations/clark-fork-id/">Clark Fork</a>. Wells, septic
-          systems, and seasonal cabins show up more often on these routes, and
-          each page says how we plan the trip.
+          In Bonner County we keep a town page for{" "}
+          <a href="/locations/sandpoint-id/">Sandpoint</a>. Extended coverage
+          includes Blanchard, Priest River, Oldtown, and Clark Fork. Wells,
+          septic systems, and seasonal cabins show up more often on these
+          northern routes, and we plan those trips from Spirit Lake.
         </p>
         <p>
-          In Washington we serve <a href="/locations/newport-wa/">Newport</a>,{" "}
-          <a href="/locations/chattaroy-wa/">Chattaroy</a>, and{" "}
-          <a href="/locations/mead-wa/">Mead</a>, in Pend Oreille County and
-          Spokane County. Washington jobs are scheduled from Spirit Lake.
-          Travel, when there is any, is part of the free estimate before work
-          starts.
+          In Washington we serve Newport, Chattaroy, and Mead, in Pend Oreille
+          County and Spokane County. Washington jobs are scheduled from Spirit
+          Lake. Travel, when there is any, is part of the free estimate before
+          work starts.
         </p>
         <p>
-          <a href="/locations/moscow-id/">Moscow</a> is in Latah County, so it
-          stays in its own group rather than being folded into Kootenai or
-          Bonner. Bayview is inside the area we list for the business and does
-          not have a town page. If your address is somewhere else, call and we
-          will tell you whether we can take the job.
+          Moscow is in Latah County, about two hours south, so it stays an
+          extended Palouse run rather than a same-day town page. Bayview is
+          inside the area we list for the business and does not have a town
+          page. If your address is somewhere else, call and we will tell you
+          whether we can take the job.
+        </p>
+        <p>
+          Extended service areas we still cover by appointment:{" "}
+          {extendedServiceAreas
+            .map((town) => `${town.city}, ${town.state === "Idaho" ? "ID" : "WA"}`)
+            .join("; ")}
+          .
         </p>
         <p>
           Two longer references sit with these pages: the{" "}

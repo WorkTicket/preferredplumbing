@@ -1,7 +1,10 @@
 import { facts } from "@/data/facts";
 import { site } from "@/data/site";
 
-export const ORGANIZATION_ID = `${site.url}/#organization`;
+/** Canonical business entity. Organization markup lives on this same node. */
+export const BUSINESS_ID = `${site.url}/#business`;
+/** @deprecated Use BUSINESS_ID. Kept so older imports resolve to the same @id. */
+export const ORGANIZATION_ID = BUSINESS_ID;
 export const HUNTER_ID = `${site.url}/#hunter-norris`;
 
 /** Service names already published on the site. No credential claims. */

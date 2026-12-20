@@ -52,16 +52,6 @@ export function RathdrumWaterHeaterPage() {
           },
           {
             "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "@id": `${url}#faq`,
-            mainEntity: rathdrumWaterHeaterFaqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.q,
-              acceptedAnswer: { "@type": "Answer", text: faq.a },
-            })),
-          },
-          {
-            "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
               {

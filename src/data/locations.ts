@@ -507,6 +507,53 @@ export const locations: Location[] = [
   },
 ];
 
-// All service-area pages with written content ship publicly. Old /areas/*
-// URLs redirect here so Search Console equity is not stranded on 404s.
-export const publishedLocations = locations;
+/**
+ * Outer towns whose dedicated pages were thin, high-overlap copies of the
+ * hub. Those URLs 301 to /locations/. Keep the town records so the hub,
+ * map, and quote form can still name the extended service area.
+ */
+export const EXTENDED_SERVICE_AREA_SLUGS = [
+  "blanchard-id",
+  "chattaroy-wa",
+  "clark-fork-id",
+  "mead-wa",
+  "moscow-id",
+  "newport-wa",
+  "oldtown-id",
+  "priest-river-id",
+] as const;
+
+const extendedSlugSet = new Set<string>(EXTENDED_SERVICE_AREA_SLUGS);
+
+export function isExtendedServiceArea(slug: string): boolean {
+  return extendedSlugSet.has(slug);
+}
+
+export function hasPublishedLocationPage(slug: string): boolean {
+  return locations.some((location) => location.slug === slug) &&
+    !isExtendedServiceArea(slug);
+}
+
+/** Canonical href for a town: its page when one is published, otherwise the hub. */
+export function locationHref(slug: string): string {
+  return hasPublishedLocationPage(slug)
+    ? `/locations/${slug}/`
+    : "/locations/";
+}
+
+// Core North Idaho town pages stay indexed. Old /areas/* URLs redirect to
+// the matching town page, or to /locations/ for the extended towns above.
+export const publishedLocations = locations.filter(
+  (location) => !isExtendedServiceArea(location.slug),
+);
+
+export const extendedServiceAreas = locations.filter((location) =>
+  isExtendedServiceArea(location.slug),
+);
+
+/** Footer hubs only — not a sitewide city list. */
+export const footerHubLocations = publishedLocations.filter((location) =>
+  ["spirit-lake-id", "coeur-dalene-id", "post-falls-id", "rathdrum-id"].includes(
+    location.slug,
+  ),
+);

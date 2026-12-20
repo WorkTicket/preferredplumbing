@@ -3,9 +3,7 @@ import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
-import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { faqs } from "@/data/faqs";
 
 export const metadata: Metadata = seoMetadata(
   "/faqs/",
@@ -22,17 +20,6 @@ export const metadata: Metadata = seoMetadata(
 export default function Page() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.q,
-            acceptedAnswer: { "@type": "Answer", text: faq.a },
-          })),
-        }}
-      />
       <PageHero
         crumbs={[{ href: "/", label: "Home" }, { label: "Common questions" }]}
         eyebrow="Common questions"

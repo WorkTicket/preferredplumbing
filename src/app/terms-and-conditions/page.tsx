@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = withSocialMetadata({
   title: "Terms & Conditions",
   description:
-    "Terms & Conditions. Owner-operated plumbing in Spirit Lake and North Idaho. Contact Preferred Plumbing Solutions for a free estimate.",
+    "Terms and Conditions for Preferred Plumbing Solutions in Spirit Lake, Idaho. Site use, estimates, and service terms for North Idaho. Call 208-290-3889.",
   alternates: {
     canonical: "/terms-and-conditions/",
   },
@@ -110,7 +110,7 @@ export default function Page() {
             {
               "Preferred Plumbing Solutions · Spirit Lake, Idaho 83869 · Phone: "
             }
-            <a href={"tel:2082903889"}>{"(208) 290-3889"}</a>
+            <a href={"tel:2082903889"}>{"208-290-3889"}</a>
           </p>
           <p>{"Questions about these Terms:"}</p>
           <p>

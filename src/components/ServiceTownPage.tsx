@@ -2,7 +2,7 @@ import type { ServiceTownContent } from "@/content/service-towns/types";
 import { serviceHeroPhoto } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
-import { BlogRichText, markdownToPlain, RichInline } from "./BlogRichText";
+import { BlogRichText, RichInline } from "./BlogRichText";
 import { PageHero } from "./PageHero";
 import { JsonLd } from "./JsonLd";
 import { QuoteForm } from "./QuoteForm";
@@ -66,19 +66,6 @@ export function ServiceTownPage({
                   },
                 }
               : {}),
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "@id": `${url}#faq`,
-            mainEntity: content.faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.q,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: markdownToPlain(faq.a),
-              },
-            })),
           },
           {
             "@context": "https://schema.org",

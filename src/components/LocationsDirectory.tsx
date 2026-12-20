@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { locations } from "@/data/locations";
+import { hasPublishedLocationPage, locations } from "@/data/locations";
 import { baseTown, countyOrder, mapPoints } from "@/data/location-map";
 import { Icon } from "./Icon";
 import { ServiceAreaMap } from "./ServiceAreaMap";
@@ -73,10 +73,17 @@ export function LocationsDirectory() {
                     >
                       <Icon name="pin" />
                       <span>
-                        <a href={`/locations/${town.slug}/`}>{town.city}</a>
+                        {hasPublishedLocationPage(town.slug) ? (
+                          <a href={`/locations/${town.slug}/`}>{town.city}</a>
+                        ) : (
+                          <span>{town.city}</span>
+                        )}
                         <small>
                           {town.state}
                           {town.slug === baseTown ? " · Our shop" : ""}
+                          {hasPublishedLocationPage(town.slug)
+                            ? ""
+                            : " · Extended area"}
                         </small>
                       </span>
                     </li>

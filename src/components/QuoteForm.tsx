@@ -37,7 +37,7 @@ export function QuoteForm({
   defaultTown = "",
   defaultIssue,
   formId = "quote_form",
-  lazy = false,
+  lazy = true,
 }: QuoteFormProps) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY;
   const useTurnstile = siteKey !== "off";
@@ -69,7 +69,14 @@ export function QuoteForm({
       { rootMargin: "480px 0px" },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    const enable = () => setInView(true);
+    node.addEventListener("focusin", enable);
+    node.addEventListener("pointerdown", enable);
+    return () => {
+      observer.disconnect();
+      node.removeEventListener("focusin", enable);
+      node.removeEventListener("pointerdown", enable);
+    };
   }, [lazy, inView]);
 
   useEffect(() => {
@@ -173,7 +180,7 @@ export function QuoteForm({
       {showChallenge ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           onLoad={() => setReady(true)}
         />
       ) : null}

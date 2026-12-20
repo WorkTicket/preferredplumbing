@@ -7,7 +7,7 @@ const fallbackDescription =
   "Owner-operated plumbing, radiant heat, and repairs in Spirit Lake, North Idaho, and nearby Eastern Washington. Call 208-290-3889.";
 
 const serviceTitles: Record<string, string> = {
-  emergency: "Emergency Plumber",
+  emergency: "Same-Day Urgent Plumbing",
   "radiant-heat": "Hydronic Radiant Heating",
   "heated-driveways": "Heated Driveways",
   "new-construction": "New Construction Plumbing",

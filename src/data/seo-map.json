@@ -15,19 +15,19 @@
     "h1": "Plumber in Hayden, ID: Plumbing Repair, Leak Detection & Water Heaters"
   },
   "/locations/rathdrum-id/": {
-    "title": "Emergency Plumbing in Rathdrum, ID | Sun–Fri 7am–5pm",
-    "description": "Emergency plumbing in Rathdrum for burst pipes, leaks and no hot water. Family-owned plumbers, Sun–Fri 7am–5pm, closed Saturday. Call 208-290-3889.",
-    "h1": "Rathdrum Plumber: Emergency Plumbing in Rathdrum"
+    "title": "Same-Day Urgent Plumbing in Rathdrum, ID",
+    "description": "Same-day urgent plumbing repairs in Rathdrum, Sunday–Friday 7am–5pm. Closed Saturday. Burst pipes, leaks, no hot water. Call 208-290-3889.",
+    "h1": "Same-Day Urgent Plumbing in Rathdrum (Sun–Fri 7am–5pm)"
   },
   "/services/emergency/post-falls-id/": {
-    "title": "Emergency Plumber in Post Falls, ID | Sun–Fri 7am–5pm",
-    "description": "Burst pipe, sewer backup or no hot water in Post Falls? Licensed, family-owned plumbers, Sun–Fri 7am–5pm. Call 208-290-3889 for the soonest open slot.",
-    "h1": "Emergency Plumbing in Post Falls, ID"
+    "title": "Same-Day Urgent Plumbing in Post Falls, ID",
+    "description": "Same-day urgent plumbing repairs in Post Falls, Sun–Fri 7am–5pm. Burst pipes, sewer backups, no hot water. Call 208-290-3889.",
+    "h1": "Same-Day Urgent Plumbing in Post Falls (Sun–Fri 7am–5pm)"
   },
   "/services/emergency/": {
-    "title": "Emergency Plumber | Rathdrum & Spirit Lake, Sun–Fri 7–5",
-    "description": "Burst pipe, sewer backup or no hot water? Emergency plumbing in Rathdrum, Spirit Lake & Hayden, Sun–Fri 7am–5pm, closed Sat. Call 208-290-3889.",
-    "h1": "Emergency Plumber in Rathdrum, Spirit Lake & North Idaho"
+    "title": "Same-Day Urgent Plumbing | Sun–Fri 7am–5pm",
+    "description": "Same-day urgent plumbing repairs in Spirit Lake, Rathdrum & Hayden, Sun–Fri 7am–5pm. Closed Saturday. Call 208-290-3889.",
+    "h1": "Same-Day Urgent Plumbing Repairs (Sun–Fri 7am–5pm)"
   },
   "/services/water-heaters/": {
     "title": "Water Heater Repair & Replacement | Spirit Lake, ID",
@@ -40,7 +40,7 @@
     "h1": "Water Heater Repair & Replacement in Rathdrum, Idaho"
   },
   "/services/new-construction/coeur-dalene-id/": {
-    "title": "New Construction Plumbing in Coeur d'Alene, ID | Free Estimates",
+    "title": "New Construction Plumbing in Coeur d'Alene, ID",
     "description": "New construction plumbing in Coeur d'Alene: underground, rough-in, top-out and final for builders and owner-builders. Free estimates: 208-290-3889.",
     "h1": "New Construction Plumbing in Coeur d'Alene, Idaho"
   },
@@ -50,7 +50,7 @@
     "h1": "New Construction Plumbing in Rathdrum, Idaho"
   },
   "/services/water-heaters/sandpoint-id/": {
-    "title": "Water Heater Installation & Repair in Sandpoint, ID | Free Estimates",
+    "title": "Water Heater Repair in Sandpoint, ID",
     "description": "Water heater installation, repair and replacement in Sandpoint, ID. Tank and tankless, gas and electric. Free estimates: 208-290-3889, Sun–Fri 7–5.",
     "h1": "Water Heater Repair & Replacement in Sandpoint, Idaho"
   },
@@ -291,12 +291,12 @@
   },
   "/blog/drain-cleaning-cost-north-idaho/": {
     "title": "How Much Does Drain Cleaning Cost in North Idaho?",
-    "description": "Drain cleaning prices in North Idaho\u2014sinks, tubs, main lines & camera inspections. Want a quote? Call 208-290-3889.",
+    "description": "Drain cleaning prices in North Idaho for sinks, tubs, main lines, and camera inspections. Planning ranges, not a bid. Call 208-290-3889.",
     "h1": null
   },
   "/blog/how-radiant-heat-works-idaho/": {
     "title": "How Radiant In-Floor Heat Works in Idaho Homes",
-    "description": "How hydronic radiant in-floor heat works and why Idaho homeowners love it. Considering radiant heat? Call 208-290-3889.",
+    "description": "How hydronic radiant in-floor heat works in Idaho homes, from boilers and PEX loops to zoning. Considering radiant? Call 208-290-3889.",
     "h1": null
   },
   "/blog/radiant-heat-vs-forced-air-idaho/": {
@@ -306,7 +306,7 @@
   },
   "/faqs/": {
     "title": "Plumbing FAQs | Spirit Lake & North Idaho Plumber",
-    "description": "Answers on pricing, hours, service areas, water heaters, frozen pipes & more from a Spirit Lake, ID plumber. Still have questions? Call 208-290-3889.",
+    "description": "Answers on pricing, hours, service areas, water heaters, frozen pipes and more from a Spirit Lake, ID plumber. Still have questions? Call 208-290-3889.",
     "h1": "Plumbing FAQs for North Idaho Homeowners"
   },
   "/blog/sewer-repair-vs-replacement-north-idaho/": {

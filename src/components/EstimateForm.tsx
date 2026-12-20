@@ -34,6 +34,8 @@ export function EstimateForm() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const turnstileElement = useRef<HTMLDivElement>(null);
   const turnstileWidget = useRef<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [loadTurnstile, setLoadTurnstile] = useState(false);
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, "");
     const fromHash = new URLSearchParams(hash).get("service");
@@ -45,6 +47,32 @@ export function EstimateForm() {
       setService(selected);
     }
   }, []);
+  useEffect(() => {
+    if (loadTurnstile) return;
+    const node = formRef.current;
+    const enable = () => setLoadTurnstile(true);
+    if (!node || typeof IntersectionObserver === "undefined") {
+      enable();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          enable();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "480px 0px" },
+    );
+    observer.observe(node);
+    node.addEventListener("focusin", enable);
+    node.addEventListener("pointerdown", enable);
+    return () => {
+      observer.disconnect();
+      node.removeEventListener("focusin", enable);
+      node.removeEventListener("pointerdown", enable);
+    };
+  }, [loadTurnstile]);
   useEffect(() => {
     if (!turnstileReady || !window.turnstile || !turnstileElement.current)
       return;
@@ -128,16 +156,19 @@ export function EstimateForm() {
   }
   return (
     <form
+      ref={formRef}
       className="form contact-form"
       id="estimate"
       data-pps-form="estimate_form"
       onSubmit={submit}
     >
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        strategy="afterInteractive"
-        onLoad={() => setTurnstileReady(true)}
-      />
+      {loadTurnstile ? (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="lazyOnload"
+          onLoad={() => setTurnstileReady(true)}
+        />
+      ) : null}
       <input
         name="_honey"
         type="text"

@@ -127,20 +127,6 @@ export default async function BlogPostPage({
               },
             },
           },
-          ...(post.faqs?.length
-            ? [
-                {
-                  "@context": "https://schema.org",
-                  "@type": "FAQPage",
-                  "@id": `${url}#faq`,
-                  mainEntity: post.faqs.map((faq) => ({
-                    "@type": "Question",
-                    name: faq.q,
-                    acceptedAnswer: { "@type": "Answer", text: faq.a },
-                  })),
-                },
-              ]
-            : []),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",

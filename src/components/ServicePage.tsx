@@ -3,7 +3,11 @@ import { servicePages } from "@/data/service-pages";
 import { serviceDepth } from "@/data/service-depth";
 import { services } from "@/data/services";
 import { projectPhotos, type ProjectPhoto } from "@/data/gallery";
-import { locations } from "@/data/locations";
+import {
+  hasPublishedLocationPage,
+  locationHref,
+  locations,
+} from "@/data/locations";
 import { emergencyChecklist, serviceCoverage } from "@/data/service-coverage";
 import { getPostsForService } from "@/data/blog";
 import { credentialBadge } from "@/data/facts";
@@ -11,7 +15,7 @@ import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { serviceHeroPhoto } from "@/data/hero-photos";
 import { BlogPostCard } from "./BlogPostCard";
-import { BlogRichText, markdownToPlain } from "./BlogRichText";
+import { BlogRichText } from "./BlogRichText";
 import { PageHero } from "./PageHero";
 import { QuoteBand, quoteIssueForService } from "./QuoteBand";
 import { Icon } from "./Icon";
@@ -26,7 +30,7 @@ const stepText = [
 ];
 
 const serviceH1: Record<string, string> = {
-  emergency: "Emergency Plumbing in North Idaho",
+  emergency: "Same-Day Urgent Plumbing Repairs (Sun–Fri 7am–5pm)",
   "radiant-heat": "Hydronic Radiant Floor Heating for North Idaho Homes",
   "heated-driveways": "Hydronic Heated Driveway Installation in North Idaho",
   commercial: "Commercial Plumbing in North Idaho",
@@ -106,15 +110,6 @@ export function ServicePage({ slug }: { slug: string }) {
                 item: url,
               },
             ],
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: page.faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: markdownToPlain(f.a) },
-            })),
           },
         ]}
       />
@@ -226,10 +221,10 @@ export function ServicePage({ slug }: { slug: string }) {
                   `${location.city}, ${location.state === "Idaho" ? "ID" : "WA"}`;
                 return (
                   <li key={city.slug}>
-                    <a href={city.href ?? `/locations/${city.slug}/`}>
+                    <a href={city.href ?? locationHref(city.slug)}>
                       {label}
                     </a>
-                    {city.keepLocation ? (
+                    {city.keepLocation && hasPublishedLocationPage(city.slug) ? (
                       <>
                         {" "}
                         <a href={`/locations/${city.slug}/`}>
