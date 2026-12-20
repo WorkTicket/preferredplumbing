@@ -29,7 +29,7 @@ export function RathdrumWaterHeaterPage() {
   const h1 = seoH1(PATH) || rathdrumWaterHeatersSeo.h1;
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           {
@@ -400,6 +400,6 @@ export function RathdrumWaterHeaterPage() {
           </aside>
         </div>
       </section>
-    </>
+    </article>
   );
 }

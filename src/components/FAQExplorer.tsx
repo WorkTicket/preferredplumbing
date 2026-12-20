@@ -16,16 +16,25 @@ export function FAQExplorer() {
           <div className="eyebrow">Find a useful answer</div>
           <h2>What’s on your mind?</h2>
         </div>
-        <label>
-          Search questions
-          <input
-            className="service-search"
-            type="search"
-            placeholder="Try estimates, radiant, drains…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
+        <form
+          className="site-search"
+          role="search"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <label htmlFor="faq-search">
+            Search questions
+            <input
+              id="faq-search"
+              className="service-search"
+              type="search"
+              name="q"
+              autoComplete="off"
+              placeholder="Try estimates, radiant, drains…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+        </form>
       </div>
       <div className="filterbar">
         {[

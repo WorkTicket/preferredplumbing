@@ -8,6 +8,10 @@ import { Icon } from "./Icon";
 
 const TURNSTILE_SITE_KEY = "0x4AAAAAAFoontrgAeyZ2g5v";
 
+const QUOTE_TOOL_NAME = "request_plumbing_estimate";
+const QUOTE_TOOL_DESCRIPTION =
+  "Request a free plumbing estimate or service appointment from Preferred Plumbing in North Idaho (Spirit Lake, Coeur d'Alene, Post Falls, Hayden, Rathdrum, Athol, Sandpoint).";
+
 const QUOTE_ISSUES = [
   { value: "leak-repair", label: "Leak or burst pipe" },
   { value: "water-heater", label: "Water heater" },
@@ -51,6 +55,7 @@ export function QuoteForm({
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(!lazy);
   const showChallenge = useTurnstile && inView;
+  const fieldId = (name: string) => `${formId}-${name}`;
 
   useEffect(() => {
     if (!lazy || inView) return;
@@ -103,6 +108,11 @@ export function QuoteForm({
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (useTurnstile && !token) {
+      setError("Please complete the security check.");
+      setState("error");
+      return;
+    }
     const data = new FormData(form);
     const town = String(data.get("town") || "");
     const issueValue = String(data.get("issue") || "");
@@ -186,8 +196,17 @@ export function QuoteForm({
       ) : null}
       <h3>{heading}</h3>
       <p>Name, phone, town, and what’s going on. We reply Sunday–Friday, 7am–5pm.</p>
-      <form className="form contact-form" data-pps-form={formId} onSubmit={onSubmit}>
+      <form
+        className="form contact-form"
+        data-pps-form={formId}
+        action="/api/contact"
+        method="post"
+        toolname={QUOTE_TOOL_NAME}
+        tooldescription={QUOTE_TOOL_DESCRIPTION}
+        onSubmit={onSubmit}
+      >
         <input
+          id={fieldId("honey")}
           name="_honey"
           type="text"
           tabIndex={-1}
@@ -196,13 +215,21 @@ export function QuoteForm({
           className="quote-honey"
         />
         <div className="fields">
-          <label>
+          <label htmlFor={fieldId("name")}>
             Your name
-            <input name="name" required minLength={2} autoComplete="name" placeholder="Full name" />
+            <input
+              id={fieldId("name")}
+              name="name"
+              required
+              minLength={2}
+              autoComplete="name"
+              placeholder="Full name"
+            />
           </label>
-          <label>
+          <label htmlFor={fieldId("phone")}>
             Phone
             <input
+              id={fieldId("phone")}
               name="phone"
               type="tel"
               required
@@ -211,9 +238,16 @@ export function QuoteForm({
               placeholder="208-XXX-XXXX"
             />
           </label>
-          <label>
+          <label htmlFor={fieldId("town")}>
             Town
-            <select name="town" required defaultValue={defaultTown}>
+            <select
+              id={fieldId("town")}
+              name="town"
+              required
+              autoComplete="address-level2"
+              defaultValue={defaultTown}
+              toolparamdescription="Town or community in North Idaho or nearby Eastern Washington where the plumbing work is needed."
+            >
               <option value="" disabled>
                 Select your town
               </option>
@@ -225,9 +259,16 @@ export function QuoteForm({
               <option value="Other">Other / not listed</option>
             </select>
           </label>
-          <label>
+          <label htmlFor={fieldId("issue")}>
             What’s going on?
-            <select name="issue" required defaultValue={defaultIssue ?? ""}>
+            <select
+              id={fieldId("issue")}
+              name="issue"
+              required
+              autoComplete="off"
+              defaultValue={defaultIssue ?? ""}
+              toolparamdescription="The plumbing problem or project type, such as a leak, water heater, drain, remodel, or new construction."
+            >
               <option value="" disabled>
                 Choose one
               </option>
@@ -238,21 +279,20 @@ export function QuoteForm({
               ))}
             </select>
           </label>
-          <label className="full">
+          <label className="full" htmlFor={fieldId("details")}>
             Anything else? (optional)
             <textarea
+              id={fieldId("details")}
               name="details"
               rows={3}
+              autoComplete="off"
               placeholder="Where is it, and how long has it been happening?"
+              toolparamdescription="Optional extra details about the job, where it is on the property, and how long it has been happening."
             />
           </label>
         </div>
         {showChallenge ? <div ref={widgetRef} className="mt-3" /> : null}
-        <button
-          className="btn"
-          type="submit"
-          disabled={state === "sending" || (useTurnstile && !token)}
-        >
+        <button className="btn" type="submit" disabled={state === "sending"}>
           {state === "sending" ? "Sending…" : "Get my free quote"} <Icon name="arrow" />
         </button>
         {state === "error" ? (

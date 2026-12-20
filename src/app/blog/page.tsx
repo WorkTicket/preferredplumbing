@@ -33,7 +33,7 @@ export default function BlogPage() {
   const [featured, ...rest] = posts;
 
   return (
-    <>
+    <article>
       <PageHero
         className="blog-index-hero"
         crumbs={[{ href: "/", label: "Home" }, { label: "Blog" }]}
@@ -140,6 +140,6 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
-    </>
+    </article>
   );
 }

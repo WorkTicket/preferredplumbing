@@ -72,7 +72,7 @@ export const metadata: Metadata = seoMetadata(
 
 export default function Page() {
   return (
-    <>
+    <article>
       <JsonLd
         data={breadcrumbList([
           { name: "Home", path: "/" },
@@ -229,6 +229,6 @@ export default function Page() {
           </a>
         </div>
       </section>
-    </>
+    </article>
   );
 }

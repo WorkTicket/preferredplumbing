@@ -48,7 +48,7 @@ export default function Page() {
   const coldSnap = showColdSnapStrip();
 
   return (
-    <>
+    <article>
       <section className={"hero home-hero band-hero band-hero-center"}>
         <picture>
           <source
@@ -762,6 +762,6 @@ export default function Page() {
         widths={[800, 1200, 1600, 2000]}
         sizes="100vw"
       />
-    </>
+    </article>
   );
 }

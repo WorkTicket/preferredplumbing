@@ -41,7 +41,7 @@ const trust = [
 export function LocationsPage() {
   const url = `${site.url}/locations/`;
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           {
@@ -314,6 +314,6 @@ export function LocationsPage() {
           height={697}
         />
       </section>
-    </>
+    </article>
   );
 }

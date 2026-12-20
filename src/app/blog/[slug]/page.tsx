@@ -17,7 +17,7 @@ import {
 import { relatedLinksBySlug } from "@/data/blog/related-links";
 import { credentialBadge } from "@/data/facts";
 import { site } from "@/data/site";
-import { withSocialMetadata } from "@/lib/metadata";
+import { withArticleTimes, withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
 import { articleAuthorNode, ORGANIZATION_ID } from "@/lib/schema";
 
@@ -70,13 +70,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
-  return seoMetadata(
-    `/blog/${slug}/`,
-    withSocialMetadata({
-      title: { absolute: absoluteTitle(post.seoTitle || "", post.title) },
-      description: clipDescription(post.excerpt),
-      alternates: { canonical: `/blog/${slug}/` },
-    }),
+  return withArticleTimes(
+    seoMetadata(
+      `/blog/${slug}/`,
+      withSocialMetadata({
+        title: { absolute: absoluteTitle(post.seoTitle || "", post.title) },
+        description: clipDescription(post.excerpt),
+        alternates: { canonical: `/blog/${slug}/` },
+      }),
+    ),
+    post.date,
+    post.updated ?? post.date,
   );
 }
 
@@ -103,7 +107,7 @@ export default async function BlogPostPage({
     : null;
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           {
@@ -380,6 +384,6 @@ export default async function BlogPostPage({
           </div>
         </section>
       )}
-    </>
+    </article>
   );
 }

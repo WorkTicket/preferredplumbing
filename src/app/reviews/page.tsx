@@ -20,7 +20,7 @@ export const metadata: Metadata = seoMetadata(
 
 export default function Page() {
   return (
-    <>
+    <article>
       <PageHero
         crumbs={[{ href: "/", label: "Home" }, { label: "Reviews" }]}
         eyebrow="Reviews"
@@ -35,6 +35,6 @@ export default function Page() {
         primary={{ href: "/contact/" }}
       />
       {reviewsIndexable ? <CustomerReviews /> : <ReviewHelp />}
-    </>
+    </article>
   );
 }

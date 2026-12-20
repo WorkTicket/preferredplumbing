@@ -73,7 +73,7 @@ export function ServicePage({ slug }: { slug: string }) {
     : ["North Idaho", "Eastern Washington"];
 
   return (
-    <>
+    <article>
       <JsonLd
         data={[
           {
@@ -397,6 +397,6 @@ export function ServicePage({ slug }: { slug: string }) {
         heading="Send the details"
         defaultIssue={quoteIssue}
       />
-    </>
+    </article>
   );
 }

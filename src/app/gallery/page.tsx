@@ -21,7 +21,7 @@ export const metadata: Metadata = seoMetadata(
 
 export default function Page() {
   return (
-    <>
+    <article>
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },
@@ -55,6 +55,6 @@ export default function Page() {
           </a>
         </div>
       </section>
-    </>
+    </article>
   );
 }
