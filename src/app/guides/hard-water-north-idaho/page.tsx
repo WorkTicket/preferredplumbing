@@ -3,6 +3,7 @@ import { hardWaterSections } from "@/content/guides/hard-water";
 import { CiteBox } from "@/components/Authority";
 import { BlogRichText } from "@/components/BlogRichText";
 import { PageHero } from "@/components/PageHero";
+import { hardWaterHero } from "@/data/hero-photos";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteBand } from "@/components/QuoteBand";
 import { countWords } from "@/data/blog/reading-time";
@@ -91,6 +92,7 @@ export default function Page() {
           { label: "Hard water" },
         ]}
         title={title}
+        background={hardWaterHero}
         note={
           <p className="guide-byline">
             By <a href="/about/">Hunter Norris</a>, Preferred Plumbing

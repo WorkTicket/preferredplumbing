@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { credentialBadge, facts, textHref } from "@/data/facts";
 import type { HeroPhoto } from "@/data/hero-photos";
-import { lakeHero } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { Icon } from "./Icon";
 
@@ -61,6 +60,28 @@ export function HeroActions({
   );
 }
 
+export function HeroBackground({ photo }: { photo: HeroPhoto }) {
+  return (
+    <picture>
+      {photo.mobileSrc ? (
+        <source media="(max-width: 700px)" srcSet={photo.mobileSrc} />
+      ) : null}
+      <img
+        className="hero-background"
+        src={photo.src}
+        srcSet={photo.srcSet}
+        sizes={photo.sizes ?? "100vw"}
+        alt={photo.alt ?? ""}
+        width={photo.width}
+        height={photo.height}
+        fetchPriority="high"
+        decoding="async"
+        aria-hidden={photo.alt ? undefined : true}
+      />
+    </picture>
+  );
+}
+
 export function PageHero({
   crumbs,
   eyebrow,
@@ -71,7 +92,7 @@ export function PageHero({
   note,
   leading,
   primary,
-  background = lakeHero,
+  background,
   children,
   align = "start",
   showTrust = true,
@@ -86,35 +107,17 @@ export function PageHero({
   note?: ReactNode;
   leading?: ReactNode;
   primary?: { href?: string; label?: string };
-  background?: HeroPhoto;
+  background: HeroPhoto;
   children?: ReactNode;
   align?: "start" | "center";
   showTrust?: boolean;
   className?: string;
 }) {
-  const photo = background;
-
   return (
     <section
       className={`pagehero band-hero${align === "center" ? " band-hero-center" : ""}${className ? ` ${className}` : ""}`}
     >
-      <picture>
-        {photo.mobileSrc ? (
-          <source media="(max-width: 700px)" srcSet={photo.mobileSrc} />
-        ) : null}
-        <img
-          className="hero-background"
-          src={photo.src}
-          srcSet={photo.srcSet}
-          sizes={photo.sizes ?? "100vw"}
-          alt={photo.alt ?? ""}
-          width={photo.width}
-          height={photo.height}
-          fetchPriority="high"
-          decoding="async"
-          aria-hidden={photo.alt ? undefined : true}
-        />
-      </picture>
+      <HeroBackground photo={background} />
       <div className="wrap band-hero-inner">
         {crumbs?.length ? <Breadcrumbs crumbs={crumbs} /> : null}
         <div className="band-hero-copy">

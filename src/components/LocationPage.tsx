@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { getPostsForArea } from "@/data/blog";
 import { locations } from "@/data/locations";
 import { credentialBadge } from "@/data/facts";
-import { Breadcrumbs, HeroActions } from "./PageHero";
+import { Breadcrumbs, HeroActions, HeroBackground } from "./PageHero";
+import { locationHero } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogPostCard } from "./BlogPostCard";
@@ -76,6 +77,7 @@ export function LocationPage({ slug }: { slug: string }) {
       />
 
       <section className="pagehero location-hero">
+        <HeroBackground photo={locationHero(location.slug)} />
         <div className="wrap">
           <Breadcrumbs
             crumbs={[
@@ -280,17 +282,6 @@ export function LocationPage({ slug }: { slug: string }) {
             Request a free estimate <Icon name="arrow" />
           </a>
         </div>
-        <img
-          className="mountain-foot"
-          src="/assets/mountains-w1200.webp"
-          srcSet="/assets/mountains-w800.webp 800w, /assets/mountains-w1200.webp 1200w, /assets/mountains-w1600.webp 1600w, /assets/mountains-w2000.webp 2000w"
-          sizes="100vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width={2000}
-          height={697}
-        />
       </section>
     </article>
   );

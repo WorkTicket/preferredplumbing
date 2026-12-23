@@ -49,20 +49,28 @@ export default function Page() {
 
   return (
     <article>
-      <section className={"hero home-hero band-hero band-hero-center"}>
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/hero-home-480.webp"
+        imageSrcSet="/assets/hero-home-480.webp 1x, /assets/hero-home-640.webp 2x"
+        media="(max-width: 700px)"
+        fetchPriority="high"
+      />
+      <section className={"hero home-hero band-hero home-hero-work"}>
         <picture>
           <source
             media="(max-width: 700px)"
-            srcSet="/assets/lake-480.webp 1x, /assets/lake-640.webp 2x"
+            srcSet="/assets/hero-home-480.webp 1x, /assets/hero-home-640.webp 2x"
           />
           <img
             className="hero-background"
-            src="/assets/lake-640.webp"
-            srcSet="/assets/lake-640.webp 640w, /assets/lake-1024.webp 1024w"
-            sizes="(max-width: 1100px) 100vw, 1024px"
+            src="/assets/hero-home-640.webp"
+            srcSet="/assets/hero-home-640.webp 640w, /assets/hero-home-1024.webp 1024w"
+            sizes="100vw"
             alt=""
             width={1024}
-            height={683}
+            height={682}
             fetchPriority="high"
             decoding="async"
             aria-hidden="true"
@@ -310,15 +318,25 @@ export default function Page() {
             </a>
           </article>
         </div>
-        <div className={"linkline"}>
-          <span>
-            {"Also here for remodels, commercial plumbing, and "}
-            <a href={"/services/heated-driveways/"}>
-              {"heated driveways in Coeur d'Alene and North Idaho"}
+        <div className="home-more-services">
+          <div>
+            <p className="eyebrow">More ways we help</p>
+            <p>
+              Remodels, commercial plumbing, and{" "}
+              <a href="/services/heated-driveways/">
+                heated driveways in Coeur d'Alene and North Idaho
+              </a>
+              .
+            </p>
+          </div>
+          <div className="home-more-links">
+            <a href="/services/remodels/">Remodels</a>
+            <a href="/services/commercial/">Commercial plumbing</a>
+            <a href="/services/heated-driveways/">Heated driveways</a>
+            <a className="btn dark" href="tel:2082903889">
+              Call 208-290-3889
             </a>
-            {"."}
-          </span>
-          <a href={"tel:2082903889"}>{"Not sure? Talk to a plumber"}</a>
+          </div>
         </div>
       </section>
       {"\n"}
@@ -329,12 +347,31 @@ export default function Page() {
               src="/assets/winter-w1600.webp"
               srcSet="/assets/winter-w960.webp 960w, /assets/winter-w1600.webp 1280w, /assets/winter.webp 1280w"
               sizes="(max-width: 1120px) 100vw, 55vw"
-              alt="Snow-clear heated driveway at a North Idaho mountain home at dusk"
+              alt="Heated brick walkway staying clear while snow covers the lawn and street"
               width={1280}
               height={720}
               loading="lazy"
               decoding="async"
             />
+            <p className="winter-credit">
+              Photo:{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Holland_-_Home_of_the_heated_sidewalks.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Daniel Morrison
+              </a>
+              ,{" "}
+              <a
+                href="https://creativecommons.org/licenses/by/2.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC BY 2.0
+              </a>
+              , cropped
+            </p>
           </div>
           <div className={"winter-copy"}>
             <div className={"eyebrow"}>
@@ -752,15 +789,6 @@ export default function Page() {
         title="Your plumbing. Let's get it handled."
         lede="Tell us what you need. We’ll help you work out the next step."
         heading="Send the details"
-      />
-      <ResponsiveImg
-        className="mountain-foot"
-        src="/assets/mountains.webp"
-        alt=""
-        width={2000}
-        height={697}
-        widths={[800, 1200, 1600, 2000]}
-        sizes="100vw"
       />
     </article>
   );

@@ -5,6 +5,7 @@ import { seoH1, seoMetadata } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { learnHero } from "@/data/hero-photos";
 import { breadcrumbList } from "@/lib/schema";
 
 const projectResources = [
@@ -86,6 +87,7 @@ export default function Page() {
         ]}
         eyebrow="Homeowner resources"
         title={seoH1("/learn/") ?? "Homeowner plumbing guides"}
+        background={learnHero}
         lede={
           <p>
             Explore common questions, project examples, and local service

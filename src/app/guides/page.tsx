@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { guidesHero } from "@/data/hero-photos";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
 import { breadcrumbList } from "@/lib/schema";
@@ -45,6 +46,7 @@ export default function Page() {
         crumbs={[{ href: "/", label: "Home" }, { label: "Guides" }]}
         eyebrow="Guides"
         title="Plumbing guides for North Idaho"
+        background={guidesHero}
         lede={
           <p>
             Two references from Preferred Plumbing Solutions in Spirit Lake.

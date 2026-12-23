@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CustomerReviews, ReviewHelp } from "@/components/Authority";
 import { PageHero } from "@/components/PageHero";
+import { reviewsHero } from "@/data/hero-photos";
 import { reviewsIndexable } from "@/data/reviews";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoMetadata } from "@/lib/seo";
@@ -25,6 +26,7 @@ export default function Page() {
         crumbs={[{ href: "/", label: "Home" }, { label: "Reviews" }]}
         eyebrow="Reviews"
         title="Customer reviews"
+        background={reviewsHero}
         lede={
           <p>
             Only reviews a customer actually posted on a public site belong

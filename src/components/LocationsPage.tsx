@@ -4,7 +4,8 @@ import {
   publishedLocations,
 } from "@/data/locations";
 import { credentialBadge } from "@/data/facts";
-import { Breadcrumbs, HeroActions } from "./PageHero";
+import { Breadcrumbs, HeroActions, HeroBackground } from "./PageHero";
+import { locationsHubHero } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { Icon } from "./Icon";
@@ -81,6 +82,7 @@ export function LocationsPage() {
         ]}
       />
       <section className="pagehero location-hero">
+        <HeroBackground photo={locationsHubHero} />
         <div className="wrap">
           <Breadcrumbs
             crumbs={[{ href: "/", label: "Home" }, { label: "Locations" }]}
@@ -302,17 +304,6 @@ export function LocationsPage() {
             Talk to our team <Icon name="arrow" />
           </a>
         </div>
-        <img
-          className="mountain-foot"
-          src="/assets/mountains-w1200.webp"
-          srcSet="/assets/mountains-w800.webp 800w, /assets/mountains-w1200.webp 1200w, /assets/mountains-w1600.webp 1600w, /assets/mountains-w2000.webp 2000w"
-          sizes="100vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width={2000}
-          height={697}
-        />
       </section>
     </article>
   );

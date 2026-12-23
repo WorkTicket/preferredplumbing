@@ -4,7 +4,8 @@ import { FILLINS, type Fillin } from "@/content/towns/owner-fillins";
 import type { Block } from "@/content/towns/types";
 import { site } from "@/data/site";
 import { Icon } from "./Icon";
-import { Breadcrumbs, HeroActions } from "./PageHero";
+import { Breadcrumbs, HeroActions, HeroBackground } from "./PageHero";
+import { locationHero } from "@/data/hero-photos";
 import { JsonLd } from "./JsonLd";
 import { CustomerReviews, LocalResources } from "./Authority";
 import { BlogRichText } from "./BlogRichText";
@@ -152,6 +153,7 @@ export function TownPage({ town }: { town: TownContent }) {
       />
 
       <section className="pagehero location-hero">
+        <HeroBackground photo={locationHero(town.slug)} />
         <div className="wrap">
           <Breadcrumbs
             crumbs={[

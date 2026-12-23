@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withSocialMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/PageHero";
+import { privacyHero } from "@/data/hero-photos";
 import { SafeEmail } from "@/components/SafeEmail";
 import { site } from "@/data/site";
 
@@ -23,6 +24,7 @@ export default function Page() {
         ]}
         eyebrow="Company information"
         title="Privacy Policy"
+        background={privacyHero}
         lede={<p>Preferred Plumbing Solutions · Spirit Lake, Idaho</p>}
         primary={{ href: "/contact/" }}
       />

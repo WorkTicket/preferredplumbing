@@ -3,6 +3,7 @@ import { BlogPostCard } from "@/components/BlogPostCard";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { getPostsByDate, toBlogSummary } from "@/data/blog";
+import { blogIndexHero } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { withSocialMetadata } from "@/lib/metadata";
 import { seoH1, seoMetadata } from "@/lib/seo";
@@ -39,6 +40,7 @@ export default function BlogPage() {
         crumbs={[{ href: "/", label: "Home" }, { label: "Blog" }]}
         eyebrow="Field guides from the truck"
         title={seoH1("/blog/") ?? "North Idaho plumbing tips"}
+        background={blogIndexHero}
         lede={
           <p>
             Straight answers on repairs, water heaters, radiant heat, drains,

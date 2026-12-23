@@ -2,7 +2,7 @@ import {
   rathdrumWaterHeaterFaqs,
   rathdrumWaterHeatersSeo,
 } from "@/content/rathdrum-water-heaters";
-import { serviceHeroPhoto } from "@/data/hero-photos";
+import { rathdrumWaterHeaterHero } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { PageHero } from "./PageHero";
@@ -93,7 +93,7 @@ export function RathdrumWaterHeaterPage() {
         ]}
         eyebrow="Rathdrum water heaters"
         title={h1}
-        background={serviceHeroPhoto("water-heaters")}
+        background={rathdrumWaterHeaterHero}
         lede={
           <div className="town-intro">
             <p>

@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { faqs } from "@/data/faqs";
+import { faqsHero } from "@/data/hero-photos";
 
 export const metadata: Metadata = seoMetadata(
   "/faqs/",
@@ -40,6 +41,7 @@ export default function Page() {
         crumbs={[{ href: "/", label: "Home" }, { label: "Common questions" }]}
         eyebrow="Common questions"
         title={seoH1("/faqs/") ?? "Plumbing FAQs"}
+        background={faqsHero}
         lede={
           <p>
             Practical answers about our services, estimates, scheduling, and

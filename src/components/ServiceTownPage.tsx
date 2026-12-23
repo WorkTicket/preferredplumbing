@@ -1,5 +1,5 @@
 import type { ServiceTownContent } from "@/content/service-towns/types";
-import { serviceHeroPhoto } from "@/data/hero-photos";
+import { serviceTownHero } from "@/data/hero-photos";
 import { site } from "@/data/site";
 import { seoH1 } from "@/lib/seo";
 import { BlogRichText, RichInline } from "./BlogRichText";
@@ -22,9 +22,6 @@ export function ServiceTownPage({
     (content.serviceType.toLowerCase().includes("water heater")
       ? "water-heater"
       : "new-construction");
-  const heroSlug =
-    content.heroSlug ??
-    (quoteIssue === "water-heater" ? "water-heaters" : "new-construction");
   const formId = `quote_${content.path.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const [heroLead, ...moreIntro] = content.intro;
 
@@ -87,7 +84,7 @@ export function ServiceTownPage({
         }))}
         eyebrow={content.eyebrow}
         title={h1}
-        background={serviceHeroPhoto(heroSlug)}
+        background={serviceTownHero(content.path)}
         lede={
           <div className="town-intro">
             <BlogRichText text={heroLead} />
