@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Preferred Plumbing Solutions blue water-drop mark">
+  <defs>
+    <linearGradient id="ring" x1="8" y1="19" x2="50" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86efff"/><stop offset=".43" stop-color="#05c2f0"/><stop offset="1" stop-color="#086adb"/>
+    </linearGradient>
+    <linearGradient id="left" x1="17" y1="14" x2="34" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8ef4ff"/><stop offset=".42" stop-color="#18d0f7"/><stop offset="1" stop-color="#1472e0"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="38" y1="8" x2="39" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69e9ff"/><stop offset=".52" stop-color="#10c6f0"/><stop offset="1" stop-color="#076ee2"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#081d32" stroke="#164563" stroke-width="1.4"/>
+  <path d="M39 9C47 17 55 31 55 41c0 12-10 19-23 19C19 60 9 52 9 41c0-6 2-11 6-16-2 10 1 21 11 25 10 4 20 0 23-9 3-10-3-23-10-32Z" fill="url(#ring)"/>
+  <path d="M33 5c0 14-9 19-15 29-6 11-2 18 8 21 4 1 8 1 11-1-11-1-16-7-12-16 3-8 12-14 11-25 0-3-1-6-3-8Z" fill="url(#left)"/>
+  <path d="M38 10c5 12 1 20-6 30-4 6-2 12 5 13 9 1 14-5 13-13-1-11-8-22-12-30Z" fill="url(#inner)"/>
+</svg>

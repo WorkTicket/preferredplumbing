@@ -1,0 +1,13 @@
+/* Compact non-modal panel clears the existing contact dock, without layout shift. */
+.pps-privacy-panel{position:fixed;z-index:70;inset:auto 1rem 1rem;max-width:760px;margin-inline:auto;background:#0b2032;color:#f1f9ff;border:1px solid #7394aa;border-radius:12px;box-shadow:0 8px 24px #020e1c50;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;transform:translate3d(0,0,0);transition:transform .28s cubic-bezier(.16,.72,.22,1)}
+.pps-privacy-panel[hidden],.pps-privacy-link[hidden],.pps-privacy-panel [hidden]{display:none!important}
+.bottom:not([hidden])+.pps-privacy-panel{transform:translate3d(0,-86px,0)}
+.pps-privacy-panel strong{font-size:1rem;line-height:1.25}.pps-privacy-panel p{font-size:.875rem;line-height:1.4;margin:4px 0 0;color:#d8eaf4}.pps-privacy-panel a{color:#c7efff;text-decoration:underline;text-underline-offset:2px}
+.pps-privacy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pps-privacy-actions button{min-height:44px;background:#f1f9ff;color:#0b2032;border:1px solid #a7c2d3;border-radius:7px;font:inherit;font-size:.85rem;font-weight:750;line-height:1.2;padding:8px 10px;cursor:pointer;white-space:nowrap}.pps-privacy-actions button:hover{background:#d9edf9}.pps-privacy-actions button:disabled{opacity:.65;cursor:not-allowed}
+.pps-privacy-link{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:24px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pps-privacy-panel :focus-visible,.pps-privacy-link:focus-visible{outline:2px solid #89e4ff;outline-offset:3px}
+@media(max-width:1010px){body:has(details.mobile-control[open]) .pps-privacy-panel{visibility:hidden;pointer-events:none}}
+@media(max-width:760px){.pps-privacy-panel{inset:auto .65rem calc(.55rem + env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px}.bottom:not([hidden])+.pps-privacy-panel{transform:translate3d(0,-69px,0)}}
+@media(max-width:350px){.pps-privacy-actions button{white-space:normal;padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){.pps-privacy-panel{transition:none}}

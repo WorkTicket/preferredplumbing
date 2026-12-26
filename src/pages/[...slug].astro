@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import PageContent from '../components/PageContent.astro';
+import pages from '../data/pages.json';
+export function getStaticPaths() {
+ return pages.map(page=>({params:{slug:page.route==='/'?undefined:page.route.replace(/^\/|\/$/g,'')},props:{page}}));
+}
+const { page } = Astro.props;
+---
+<Site page={page}><PageContent body={page.body} estimateHeadingLevel={page.route==="/contact/" ? 2 : 3}/></Site>

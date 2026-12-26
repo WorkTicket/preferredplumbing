@@ -1,176 +1,163 @@
-/*!
- * Preferred Plumbing Solutions — GA4 loader + lead tracking (no dependencies).
- *
- * WHY THIS IS A PLAIN FILE: the live site is a static Next.js export on
- * Cloudflare Pages with a strict CSP (script-src 'self' …). Serving the loader
- * from our own origin keeps it allowed; only the Google hosts in
- * cloudflare/_headers.csp need to be added.
- *
- * Load with either:
- *   • React:   <Script src="/pps-analytics.js" strategy="afterInteractive" />  (see src/app/layout.snippet.tsx)
- *   • No-source fast path: node scripts/apply-seo-map.mjs --ga   (injects the tag into out/**.html)
- *
- * Config (all optional) via a global set BEFORE this file loads:
- *   window.PPS_GA = { id: "G-13HBCP9RZB", ads: "AW-XXXXXXXXX", hosts: ["www.callpreferredplumbing.com"] }
- *
- * Events sent (no personal data — never names, phones or emails):
- *   page_view            automatic (Enhanced Measurement also fires it on history changes)
- *   phone_click          any <a href="tel:…"> tap/click          params: link_location, page_path
- *   text_click           any <a href="sms:…"> tap/click           params: link_location, page_path
- *   form_start           first focus in a [data-pps-form]        params: form_id
- *   generate_lead        quote/contact form success (via ppsTrack) params: form_id, lead_town, lead_issue
- * Mark phone_click and generate_lead as KEY EVENTS in GA4 (see ga4/README.md).
- *
- * Internal-traffic guard: visit any page with ?internal=1 once on each owner/dev/office
- * device to stop counting that browser (?internal=0 undoes it). Also ignores localhost and
- * *.pages.dev / preview.* hosts unless ?ga_debug=1 is present.
- */
+/* Preferred Plumbing privacy controller; optional analytics loads only after consent. */
 (function () {
   "use strict";
-  var cfg = (typeof window !== "undefined" && window.PPS_GA) || {};
-  var GA_ID = cfg.id || "G-13HBCP9RZB"; // GA4 web stream for property 546181359 (public ID, not a secret)
-  var ADS_ID = cfg.ads || "";
-  var HOSTS = cfg.hosts || [
-    "www.callpreferredplumbing.com",
-    "callpreferredplumbing.com",
-  ];
-  var q = new URLSearchParams(location.search);
-  var debug = q.get("ga_debug") === "1";
-
+  const key = "pps_analytics_consent_v1";
+  const cfg = window.PPS_GA || {};
+  const gaId = cfg.id || "G-13HBCP9RZB";
+  const release = document.documentElement.dataset.release === "production";
+  const production = release && location.protocol === "https:" &&
+    location.hostname === "www.callpreferredplumbing.com" &&
+    (!location.port || location.port === "443") &&
+    (!cfg.hosts || cfg.hosts.includes(location.hostname));
+  const signalOn = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+  const q = new URLSearchParams(location.search);
+  const debug = q.get("ga_debug") === "1" && production;
+  let internal = false, choice = null, enabled = false;
   try {
     if (q.get("internal") === "1") localStorage.setItem("pps_internal", "1");
     if (q.get("internal") === "0") localStorage.removeItem("pps_internal");
-  } catch (e) {}
-  var isInternal = false;
-  try {
-    isInternal = localStorage.getItem("pps_internal") === "1";
-  } catch (e) {}
-  var hostOk = HOSTS.indexOf(location.hostname) !== -1;
-
-  /* ---------- Attribution (first-touch for the session) ---------- */
-  var ATTR_KEYS = [
-    "utm_source",
-    "utm_medium",
-    "utm_campaign",
-    "utm_term",
-    "utm_content",
-    "gclid",
-    "gbraid",
-    "wbraid",
-    "fbclid",
-  ];
+    internal = localStorage.getItem("pps_internal") === "1";
+  } catch {}
+  const banner = document.querySelector("[data-pps-consent]");
+  const opener = document.querySelector("[data-pps-consent-settings]");
+  const accept = banner?.querySelector("[data-pps-accept]");
+  const reject = banner?.querySelector("[data-pps-reject]");
+  const signal = banner?.querySelector("[data-pps-privacy-signal]");
+  let runtime, pending, attempts = 0, queue = [], last;
+  const started = new Set();
+  const allowed = () => enabled && !signalOn();
+  function readChoice() {
+    try {
+      const value = localStorage.getItem(key);
+      return value === "accepted" || value === "rejected" ? value : null;
+    } catch { return null; }
+  }
+  function clearAttribution() { try { sessionStorage.removeItem("pps_attr"); } catch {} }
   function captureAttribution() {
     try {
-      var found = {};
-      var any = false;
-      ATTR_KEYS.forEach(function (k) {
-        var v = q.get(k);
-        if (v) {
-          found[k] = v.slice(0, 200);
-          any = true;
-        }
-      });
-      var existing = JSON.parse(sessionStorage.getItem("pps_attr") || "null");
-      if (existing && !any) return; // keep first touch unless a new tagged link arrives
-      var ref = document.referrer || "";
-      try {
-        if (ref && new URL(ref).hostname === location.hostname) ref = "";
-      } catch (e) {}
+      const found = {};
+      for (const k of ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid","fbclid"]) {
+        const v = q.get(k); if (v) found[k] = v.slice(0,200);
+      }
+      if (!Object.keys(found).length && sessionStorage.getItem("pps_attr")) return;
       found.landing_page = location.pathname;
-      found.referrer = ref.slice(0, 200);
-      sessionStorage.setItem("pps_attr", JSON.stringify(found));
-    } catch (e) {}
+      try {
+        const u = new URL(document.referrer);
+        found.referrer = u.hostname === location.hostname ? "" : (u.origin + u.pathname).slice(0,200);
+      } catch { found.referrer = ""; }
+      sessionStorage.setItem("pps_attr",JSON.stringify(found));
+    } catch {}
   }
-  window.ppsAttribution = function () {
-    try {
-      return JSON.parse(sessionStorage.getItem("pps_attr") || "{}");
-    } catch (e) {
-      return {};
+  function clearAnalyticsCookies() {
+    if (!production) return;
+    for (const entry of document.cookie.split(";")) {
+      const name = entry.split("=")[0].trim();
+      if (/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name)) {
+        document.cookie = name + "=; Max-Age=0; Path=/; Secure; SameSite=Lax";
+        document.cookie = name + "=; Max-Age=0; Path=/; Domain=callpreferredplumbing.com; Secure; SameSite=Lax";
+      }
     }
-  };
-  captureAttribution();
-
-  /* ---------- GA4 bootstrap ---------- */
-  var enabled = (hostOk && !isInternal) || debug;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag =
-    window.gtag ||
-    function () {
-      window.dataLayer.push(arguments);
-    };
-
-  window.ppsTrack = function (name, params) {
-    if (!enabled) {
-      if (debug) console.log("[pps] (disabled)", name, params);
-      return;
-    }
-    params = params || {};
-    params.page_path = params.page_path || location.pathname;
-    if (name === "generate_lead" && !params.transport_type)
-      params.transport_type = "beacon";
-    if (debug) console.log("[pps]", name, params);
-    window.gtag("event", name, params);
-  };
-
-  if (enabled && !window.__ppsGaLoaded) {
-    window.__ppsGaLoaded = true;
-    var s = document.createElement("script");
-    s.async = true;
-    s.src =
-      "https://www.googletagmanager.com/gtag/js?id=" +
-      encodeURIComponent(GA_ID);
-    document.head.appendChild(s);
-    window.gtag("js", new Date());
-    window.gtag("config", GA_ID, debug ? { debug_mode: true } : {});
-    if (ADS_ID) window.gtag("config", ADS_ID);
   }
-
-  /* ---------- Delegated click tracking ---------- */
-  function locationOf(el) {
-    var tagged = el.closest("[data-ga-location]");
-    if (tagged) return tagged.getAttribute("data-ga-location");
-    if (el.closest("header")) return "header";
-    if (el.closest("footer")) return "footer";
-    if (el.closest("main")) return "body";
+  function ensureRuntime() {
+    if (!allowed() || runtime || pending || attempts >= 3) return;
+    const url = "/pps-analytics-runtime-v3.mjs" + (attempts ? "?retry="+attempts : "");
+    attempts++;
+    pending = import(url).then(module => {
+      runtime = module.createAnalytics(window,document,gaId,debug);
+      if (allowed()) {
+        runtime.activate();
+        for (const [name,params] of queue) runtime.track(name,params);
+      }
+      queue = [];
+    }).catch(() => {}).finally(() => { pending = null; });
+  }
+  window.ppsAttribution = function() {
+    if (!allowed()) return {};
+    try { return JSON.parse(sessionStorage.getItem("pps_attr") || "{}"); } catch { return {}; }
+  };
+  window.ppsTrack = function(name,params) {
+    if (!allowed()) return false;
+    params = {...(params || {})};
+    params.page_path ||= location.pathname;
+    if (name === "generate_lead") params.transport_type ||= "beacon";
+    if (runtime) runtime.track(name,params);
+    else {
+      if (queue.length >= 50) queue.shift();
+      queue.push([name,params]); ensureRuntime();
+    }
+    return true;
+  };
+  function locationOf(a) {
+    const custom = a.closest("[data-ga-location]");
+    if (custom) return custom.getAttribute("data-ga-location");
+    if (a.closest(".bottom")) return "sticky_bar";
+    if (a.closest(".hero,.page-lead")) return "hero";
+    if (a.closest("header")) return "header";
+    if (a.closest("footer")) return "footer";
+    if (a.closest("main")) return "body";
     return "other";
   }
-  function eventElement(target) {
-    var el = target;
-    if (el && el.nodeType === 3) el = el.parentElement;
-    return el && el.closest ? el : null;
-  }
-  function trackContactLink(e) {
-    // Middle-click is auxclick (button 1). Primary click does not also fire auxclick.
-    if (e.type === "auxclick" && e.button !== 1) return;
-    var el = eventElement(e.target);
-    var a = el ? el.closest("a[href^='tel:'],a[href^='sms:']") : null;
+  function targetElement(target) { return target?.nodeType===3 ? target.parentElement : target; }
+  function contactLink(event) {
+    if (!allowed() || event.type==="auxclick" && event.button!==1) return;
+    const a = targetElement(event.target)?.closest?.("a[href]");
     if (!a) return;
-    var href = a.getAttribute("href") || "";
-    var now = Date.now();
-    var last = window.__ppsLastContactClick;
-    // Same element only: a second event (click + auxclick) must not double count,
-    // and two different tel: links can still both count.
-    if (last && last.el === a && now - last.t < 50) return;
-    window.__ppsLastContactClick = { el: a, t: now };
-    var isTel = href.indexOf("tel:") === 0;
-    window.ppsTrack(isTel ? "phone_click" : "text_click", {
-      link_location: locationOf(a),
-      transport_type: "beacon",
-    });
+    const href = a.getAttribute("href") || "";
+    const now = Date.now();
+    if (last?.el===a && now-last.t<50) return;
+    last = {el:a,t:now};
+    const phone=href.startsWith("tel:"), text=href.startsWith("sms:"), quote=href.includes("#estimate")||href==="/contact/";
+    if (phone||text||quote) window.ppsTrack(phone?"phone_click":text?"text_click":"quote_cta_click",{link_location:locationOf(a),transport_type:"beacon"});
   }
-  var started = {};
-  if (!window.__ppsContactListeners) {
-    window.__ppsContactListeners = true;
-    document.addEventListener("click", trackContactLink, true);
-    document.addEventListener("auxclick", trackContactLink, true);
-    document.addEventListener("focusin", function (e) {
-      var el = eventElement(e.target);
-      var f = el ? el.closest("form[data-pps-form]") : null;
-      if (!f) return;
-      var id = f.getAttribute("data-pps-form");
-      if (started[id]) return;
-      started[id] = true;
-      window.ppsTrack("form_start", { form_id: id });
-    });
+  function formStart(event) {
+    const form = targetElement(event.target)?.closest?.("form[data-pps-form]");
+    if (!form) return;
+    const id=form.getAttribute("data-pps-form");
+    if (!started.has(id) && window.ppsTrack("form_start",{form_id:id})) started.add(id);
   }
+  function listen(on) {
+    const method = on ? "addEventListener" : "removeEventListener";
+    document[method]("click",contactLink,true);
+    document[method]("auxclick",contactLink,true);
+    document[method]("focusin",formStart);
+  }
+  function apply(value,save=false,initial=false) {
+    const previous=choice;
+    choice=signalOn()?"rejected":value;
+    enabled=production&&!internal&&!signalOn()&&choice==="accepted";
+    if(save)try{localStorage.setItem(key,choice)}catch{}
+    window["ga-disable-"+gaId]=!enabled;
+    listen(enabled);
+    if (!enabled) {
+      queue=[];
+      runtime?.deactivate();
+      if(choice==="rejected"||internal||previous==="accepted") { clearAttribution(); clearAnalyticsCookies(); }
+      return;
+    }
+    // New acceptance starts a new consented first touch; do not reuse old attribution.
+    if (!initial&&previous!=="accepted") { clearAttribution(); clearAnalyticsCookies(); }
+    captureAttribution();
+    if(runtime)runtime.activate();else ensureRuntime();
+  }
+  function closeBanner() {
+    if (banner) banner.hidden=true;
+    if (opener?.dataset.ppsReopen==="true") {
+      delete opener.dataset.ppsReopen; opener.focus({preventScroll:true});
+    }
+  }
+  function openBanner(fromSettings=false) {
+    if(!banner)return;
+    if(banner.hidden)banner.hidden=false;
+    if(accept&&accept.disabled!==signalOn())accept.disabled=signalOn();
+    if(signal)signal.hidden=!signalOn();
+    if(fromSettings){if(opener)opener.dataset.ppsReopen="true";reject?.focus({preventScroll:true});}
+  }
+  if(!release)return;
+  apply(readChoice(),false,true);
+  if(opener){opener.hidden=false;opener.addEventListener("click",()=>openBanner(true));}
+  if(choice)closeBanner(); else openBanner();
+  accept?.addEventListener("click",()=>{if(!signalOn()){apply("accepted",true);closeBanner();}});
+  reject?.addEventListener("click",()=>{apply("rejected",true);closeBanner();});
+  banner?.addEventListener("keydown",e=>{if(e.key==="Escape"&&opener?.dataset.ppsReopen==="true")closeBanner();});
+  window.addEventListener("storage",e=>{if(e.key===key||e.key===null){apply(readChoice());if(choice)closeBanner();else openBanner();}});
 })();

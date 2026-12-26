@@ -1,0 +1,182 @@
+path,resolution,destination
+/,200 canonical,/
+/$,retired asset or invalid pattern; retain 404,
+/&,retired asset or invalid pattern; retain 404,
+/*,retired asset or invalid pattern; retain 404,
+/*.json,retired asset or invalid pattern; retain 404,
+/*.xml,retired asset or invalid pattern; retain 404,
+/_next/static/media/d9b5d46d9a89ffe6-s.p.0xxdg0o7uh536.woff2,retired asset or invalid pattern; retain 404,
+/_next/static/media/ddf6ae3f623ba878-s.p.2zhff3cxreb6s.woff2,retired asset or invalid pattern; retain 404,
+/about,301,/about/
+/about/,200 canonical,/about/
+/api/*,retired asset or invalid pattern; retain 404,
+/areas-we-serve,301,/locations/
+/areas/athol-id,301,/locations/athol-id/
+/areas/blanchard-id,301,/locations/blanchard-id/
+/areas/chattaroy-wa,301,/locations/chattaroy-wa/
+/areas/clark-fork-id,301,/locations/clark-fork-id/
+/areas/coeur-dalene-id,301,/locations/coeur-dalene-id/
+/areas/hayden-id,301,/locations/hayden-id/
+/areas/mead-wa,301,/locations/mead-wa/
+/areas/moscow-id,301,/locations/moscow-id/
+/areas/newport-wa,301,/locations/newport-wa/
+/areas/oldtown-id,301,/locations/oldtown-id/
+/areas/post-falls-id,301,/locations/post-falls-id/
+/areas/priest-river-id,301,/locations/priest-river-id/
+/areas/rathdrum-id,301,/locations/rathdrum-id/
+/areas/sandpoint-id,301,/locations/sandpoint-id/
+/areas/spirit-lake-id,301,/locations/spirit-lake-id/
+/areas/spirit-lake-id-190,301,/locations/spirit-lake-id/
+/areas/spirit-lake-id-193,301,/locations/spirit-lake-id/
+/blog/,200 canonical,/blog/
+/blog/bathroom-remodel-plumbing-north-idaho/,200 canonical,/blog/bathroom-remodel-plumbing-north-idaho/
+/blog/burst-pipe-winter-idaho-what-to-do,301,/blog/burst-pipe-winter-idaho-what-to-do/
+/blog/burst-pipe-winter-idaho-what-to-do/,200 canonical,/blog/burst-pipe-winter-idaho-what-to-do/
+/blog/commercial-plumbing-contractor-north-idaho/,200 canonical,/blog/commercial-plumbing-contractor-north-idaho/
+/blog/drain-cleaning-cost-north-idaho,301,/blog/drain-cleaning-cost-north-idaho/
+/blog/drain-cleaning-cost-north-idaho/,200 canonical,/blog/drain-cleaning-cost-north-idaho/
+/blog/drains-backing-up/,200 canonical,/blog/drains-backing-up/
+/blog/emergency-plumbing-when-to-call-spirit-lake/,200 canonical,/blog/emergency-plumbing-when-to-call-spirit-lake/
+/blog/gas-line-installation-repair-north-idaho,301,/blog/gas-line-installation-repair-north-idaho/
+/blog/gas-line-installation-repair-north-idaho/,200 canonical,/blog/gas-line-installation-repair-north-idaho/
+/blog/heated-driveway-cost-north-idaho,301,/blog/heated-driveway-cost-north-idaho/
+/blog/heated-driveway-cost-north-idaho/,200 canonical,/blog/heated-driveway-cost-north-idaho/
+/blog/heated-driveway-snow-loads-spirit-lake-101,301,/blog/heated-driveway-snow-loads-spirit-lake/
+/blog/heated-driveway-snow-loads-spirit-lake-87,301,/blog/heated-driveway-snow-loads-spirit-lake/
+/blog/heated-driveway-worth-it-north-idaho,301,/blog/heated-driveway-worth-it-north-idaho/
+/blog/heated-driveway-worth-it-north-idaho/,200 canonical,/blog/heated-driveway-worth-it-north-idaho/
+/blog/how-radiant-heat-works-idaho,301,/blog/how-radiant-heat-works-idaho/
+/blog/how-radiant-heat-works-idaho/,200 canonical,/blog/how-radiant-heat-works-idaho/
+/blog/how-to-choose-plumber-spirit-lake-idaho/,200 canonical,/blog/how-to-choose-plumber-spirit-lake-idaho/
+/blog/is-radiant-floor-heating-worth-it-idaho-386,301,/blog/is-radiant-floor-heating-worth-it-idaho/
+/blog/is-radiant-floor-heating-worth-it-idaho-514,301,/blog/is-radiant-floor-heating-worth-it-idaho/
+/blog/kitchen-remodel-plumbing-north-idaho/,200 canonical,/blog/kitchen-remodel-plumbing-north-idaho/
+/blog/new-construction-plumbing-guide-idaho,301,/blog/new-construction-plumbing-guide-idaho/
+/blog/new-construction-plumbing-guide-idaho/,200 canonical,/blog/new-construction-plumbing-guide-idaho/
+/blog/plumbing-permits-spirit-lake-idaho,301,/blog/plumbing-permits-spirit-lake-idaho/
+/blog/plumbing-permits-spirit-lake-idaho/,200 canonical,/blog/plumbing-permits-spirit-lake-idaho/
+/blog/radiant-heat-cost-north-idaho,301,/blog/radiant-heat-cost-north-idaho/
+/blog/radiant-heat-cost-north-idaho-412,301,/blog/radiant-heat-cost-north-idaho/
+/blog/radiant-heat-cost-north-idaho/,200 canonical,/blog/radiant-heat-cost-north-idaho/
+/blog/radiant-heat-vs-forced-air-idaho,301,/blog/radiant-heat-vs-forced-air-idaho/
+/blog/radiant-heat-vs-forced-air-idaho-268,301,/blog/radiant-heat-vs-forced-air-idaho/
+/blog/radiant-heat-vs-forced-air-idaho/,200 canonical,/blog/radiant-heat-vs-forced-air-idaho/
+/blog/septic-system-bonner-county-idaho,301,/blog/septic-system-bonner-county-idaho/
+/blog/septic-system-bonner-county-idaho/,200 canonical,/blog/septic-system-bonner-county-idaho/
+/blog/sewer-repair-vs-replacement-north-idaho,301,/blog/sewer-repair-vs-replacement-north-idaho/
+/blog/sewer-repair-vs-replacement-north-idaho/,200 canonical,/blog/sewer-repair-vs-replacement-north-idaho/
+/blog/signs-sewer-line-replacement-north-idaho/,200 canonical,/blog/signs-sewer-line-replacement-north-idaho/
+/blog/tankless-vs-tank-water-heaters-north-idaho,301,/blog/tankless-vs-tank-water-heaters-north-idaho/
+/blog/tankless-water-heater-cost-north-idaho,301,/blog/tankless-water-heater-cost-north-idaho/
+/blog/trenchless-sewer-repair-north-idaho/,200 canonical,/blog/trenchless-sewer-repair-north-idaho/
+/blog/water-heater-installation-cost-idaho,301,/blog/water-heater-installation-cost-idaho/
+/blog/water-heater-installation-cost-idaho/,200 canonical,/blog/water-heater-installation-cost-idaho/
+/blog/water-heater-repair-or-replace,301,/blog/water-heater-repair-or-replace/
+/blog/water-heater-repair-or-replace/,200 canonical,/blog/water-heater-repair-or-replace/
+/blog/water-heater-winter-checklist-north-idaho/,200 canonical,/blog/water-heater-winter-checklist-north-idaho/
+/blog/water-softeners-idaho-panhandle,301,/blog/water-softeners-idaho-panhandle/
+/blog/water-softeners-idaho-panhandle/,200 canonical,/blog/water-softeners-idaho-panhandle/
+/blog/why-does-my-drain-keep-backing-up,301,/blog/why-does-my-drain-keep-backing-up/
+/blog/why-does-my-drain-keep-backing-up/,200 canonical,/blog/why-does-my-drain-keep-backing-up/
+/contact,301,/contact/
+/contact/,200 canonical,/contact/
+/dishwashers-and-disposals,301,/services/dishwashers/
+/faqs,301,/faqs/
+/faqs/,200 canonical,/faqs/
+/favicon.ico,200 asset,/favicon.ico
+/gallery,301,/gallery/
+/gallery/,200 canonical,/gallery/
+/guides/,200 canonical,/guides/
+/guides/frozen-pipes-north-idaho/,200 canonical,/guides/frozen-pipes-north-idaho/
+/guides/hard-water-north-idaho/,200 canonical,/guides/hard-water-north-idaho/
+/images/generated/gas-line-installation-2-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/hero-areas-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/preferred-logo-480.avif,retired asset or invalid pattern; retain 404,
+/images/generated/preferred-plumbing-hero-poster-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/service-bathtubs-showers-plumbing-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/service-commercial-plumbing-project-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/service-dishwasher-disposal-install-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/service-kitchen-remodel-plumbing-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/service-new-construction-plumbing-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/service-radiant-heat-boiler-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/service-septic-system-installation-768.avif,retired asset or invalid pattern; retain 404,
+/images/generated/service-toilets-faucets-plumbing-768.avif,retired asset or invalid pattern; retain 404,
+/learn/,200 canonical,/learn/
+/locations/,200 canonical,/locations/
+/locations/athol-id/,200 canonical,/locations/athol-id/
+/locations/blanchard-id/,200 canonical,/locations/blanchard-id/
+/locations/chattaroy-wa/,200 canonical,/locations/chattaroy-wa/
+/locations/clark-fork-id/,200 canonical,/locations/clark-fork-id/
+/locations/coeur-dalene-id/,200 canonical,/locations/coeur-dalene-id/
+/locations/hayden-id/,200 canonical,/locations/hayden-id/
+/locations/mead-wa/,200 canonical,/locations/mead-wa/
+/locations/moscow-id/,200 canonical,/locations/moscow-id/
+/locations/newport-wa/,200 canonical,/locations/newport-wa/
+/locations/oldtown-id/,200 canonical,/locations/oldtown-id/
+/locations/post-falls-id/,200 canonical,/locations/post-falls-id/
+/locations/priest-river-id/,200 canonical,/locations/priest-river-id/
+/locations/rathdrum-id/,200 canonical,/locations/rathdrum-id/
+/locations/sandpoint-id/,200 canonical,/locations/sandpoint-id/
+/locations/spirit-lake-id/,200 canonical,/locations/spirit-lake-id/
+/privacy-policy,301,/privacy-policy/
+/privacy-policy/,200 canonical,/privacy-policy/
+/services,301,/services/
+/services/,200 canonical,/services/
+/services/bathroom-remodels,301,/services/bathroom-remodels/
+/services/bathroom-remodels/,200 canonical,/services/bathroom-remodels/
+/services/bathtubs-showers,301,/services/bathtubs-showers/
+/services/bathtubs-showers/,200 canonical,/services/bathtubs-showers/
+/services/commercial,301,/services/commercial/
+/services/commercial/,200 canonical,/services/commercial/
+/services/dishwashers,301,/services/dishwashers/
+/services/dishwashers/,200 canonical,/services/dishwashers/
+/services/drain-cleaning/,200 canonical,/services/drain-cleaning/
+/services/drain-cleaning/coeur-dalene-id/,200 canonical,/services/drain-cleaning/coeur-dalene-id/
+/services/drain-cleaning/rathdrum-id/,200 canonical,/services/drain-cleaning/rathdrum-id/
+/services/drain-cleaning/sandpoint-id/,200 canonical,/services/drain-cleaning/sandpoint-id/
+/services/emergency,301,/services/emergency/
+/services/emergency/,200 canonical,/services/emergency/
+/services/emergency/coeur-dalene-id/,200 canonical,/services/emergency/coeur-dalene-id/
+/services/emergency/hayden-id/,200 canonical,/services/emergency/hayden-id/
+/services/emergency/post-falls-id/,200 canonical,/services/emergency/post-falls-id/
+/services/emergency/rathdrum-id/,200 canonical,/services/emergency/rathdrum-id/
+/services/emergency/sandpoint-id/,200 canonical,/services/emergency/sandpoint-id/
+/services/gas-line,301,/services/gas-line/
+/services/gas-line/,200 canonical,/services/gas-line/
+/services/heated-driveways,301,/services/heated-driveways/
+/services/heated-driveways-148,301,/services/heated-driveways/
+/services/heated-driveways-267,301,/services/heated-driveways/
+/services/heated-driveways/,200 canonical,/services/heated-driveways/
+/services/kitchen-remodels,301,/services/kitchen-remodels/
+/services/kitchen-remodels/,200 canonical,/services/kitchen-remodels/
+/services/leak-detection/,200 canonical,/services/leak-detection/
+/services/new-construction,301,/services/new-construction/
+/services/new-construction/,200 canonical,/services/new-construction/
+/services/new-construction/coeur-dalene-id/,200 canonical,/services/new-construction/coeur-dalene-id/
+/services/new-construction/rathdrum-id/,200 canonical,/services/new-construction/rathdrum-id/
+/services/radiant-heat,301,/services/radiant-heat/
+/services/radiant-heat-188,301,/services/radiant-heat/
+/services/radiant-heat-50,301,/services/radiant-heat/
+/services/radiant-heat/,200 canonical,/services/radiant-heat/
+/services/remodels,301,/services/remodels/
+/services/remodels/,200 canonical,/services/remodels/
+/services/septic-systems,301,/services/septic-systems/
+/services/septic-systems/,200 canonical,/services/septic-systems/
+/services/sewer-line,301,/services/sewer-line/
+/services/sewer-line/,200 canonical,/services/sewer-line/
+/services/sewer-line/coeur-dalene-id/,200 canonical,/services/sewer-line/coeur-dalene-id/
+/services/sewer-line/hayden-id/,200 canonical,/services/sewer-line/hayden-id/
+/services/sewer-line/post-falls-id/,200 canonical,/services/sewer-line/post-falls-id/
+/services/sewer-line/rathdrum-id/,200 canonical,/services/sewer-line/rathdrum-id/
+/services/sewer-line/sandpoint-id/,200 canonical,/services/sewer-line/sandpoint-id/
+/services/tankless-water-heaters,301,/services/tankless-water-heaters/
+/services/tankless-water-heaters/,200 canonical,/services/tankless-water-heaters/
+/services/toilets-faucets,301,/services/toilets-faucets/
+/services/toilets-faucets/,200 canonical,/services/toilets-faucets/
+/services/water-heaters,301,/services/water-heaters/
+/services/water-heaters/,200 canonical,/services/water-heaters/
+/services/water-heaters/sandpoint-id/,200 canonical,/services/water-heaters/sandpoint-id/
+/services/water-line/,200 canonical,/services/water-line/
+/services/water-softeners,301,/services/water-softeners/
+/services/water-softeners/,200 canonical,/services/water-softeners/
+/terms-and-conditions/,200 canonical,/terms-and-conditions/

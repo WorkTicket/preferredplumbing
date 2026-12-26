@@ -1,0 +1,8 @@
+/* Real portrait, near-square composition with face safely at the top. */
+.home-page .v6-family .portrait{position:relative;display:block;width:100%;max-width:520px;min-height:0;height:auto;aspect-ratio:1.06;justify-self:center;padding:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#f7fbfe,#d7e8f3 83%)}
+.home-page .v6-family .portrait::before{inset:12px;border-color:#c2d8e8;z-index:0;pointer-events:none}
+.home-page .v6-family .portrait>img{position:absolute;inset:12px 0 0;width:100%;height:calc(100% - 12px);max-width:none;max-height:none;object-fit:cover;object-position:50% 0%;z-index:1}
+.home-page .v6-family-caption{z-index:2}
+.home-page .v13-planning .v13-plan-card,.home-page .v13-planning .v13-plan-card:hover{box-shadow:none}
+@media(max-width:800px){.home-page .v6-family .portrait{max-width:460px}}
+@media(max-width:420px){.home-page .v6-family .portrait{aspect-ratio:1;max-width:100%}.home-page .v6-family-caption{left:12px;bottom:12px;padding:11px 13px}}

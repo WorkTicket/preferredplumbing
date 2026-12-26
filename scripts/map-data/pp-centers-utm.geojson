@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "pp-centers",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::26911" } },
+"features": [
+{ "type": "Feature", "properties": { "town": "Spirit Lake" }, "geometry": { "type": "Point", "coordinates": [ 509716.407549434283283, 5312507.101106163114309 ] } },
+{ "type": "Feature", "properties": { "town": "Newport" }, "geometry": { "type": "Point", "coordinates": [ 495943.526054202171508, 5336119.48848039098084 ] } },
+{ "type": "Feature", "properties": { "town": "Sandpoint" }, "geometry": { "type": "Point", "coordinates": [ 532641.934799535665661, 5347703.676850031130016 ] } },
+{ "type": "Feature", "properties": { "town": "Athol" }, "geometry": { "type": "Point", "coordinates": [ 521830.404486094543245, 5310462.291426871903241 ] } },
+{ "type": "Feature", "properties": { "town": "Rathdrum" }, "geometry": { "type": "Point", "coordinates": [ 508018.918563754181378, 5293414.166135100647807 ] } },
+{ "type": "Feature", "properties": { "town": "Coeur d'Alene" }, "geometry": { "type": "Point", "coordinates": [ 515319.706989274185617, 5283298.35505341924727 ] } },
+{ "type": "Feature", "properties": { "town": "Post Falls" }, "geometry": { "type": "Point", "coordinates": [ 504186.766803578764666, 5285799.566709619946778 ] } },
+{ "type": "Feature", "properties": { "town": "Hayden" }, "geometry": { "type": "Point", "coordinates": [ 514892.912402908958029, 5290584.507623225450516 ] } }
+]
+}

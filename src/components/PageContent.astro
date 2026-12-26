@@ -1,0 +1,9 @@
+---
+import EstimateForm from './EstimateForm.astro';
+interface Props { body: string; estimateHeadingLevel?: 2 | 3 }
+const {body,estimateHeadingLevel=3}=Astro.props;
+const parts=body.split('<!--QUOTE_FORM-->');
+if(parts.length>2)throw new Error('A page may contain at most one estimate form');
+---
+<Fragment set:html={parts[0]} />
+{parts.length===2 && <><EstimateForm headingLevel={estimateHeadingLevel}/><Fragment set:html={parts[1]} /></>}

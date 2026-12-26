@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import type { PageRecord } from '../lib/page-record';
+const page: PageRecord={route:'/404/',type:'website',h1:'Page not found',canonical:'',image:'',body:'',title:'Page not found | Preferred Plumbing Solutions',description:'Find plumbing services in North Idaho.'};
+---
+<Site page={page} notFound={true}>
+ <section class="section"><div class="shell"><div class="kicker text-signal">404 — page not found</div><h1>Let's get you back on track.</h1><p class="mt-4">The page you're looking for may have moved.</p><div class="flex flex-wrap gap-4 mt-6"><a class="button primary" href="/">Home</a><a class="button outline" href="/services/">All services</a></div></div></section>
+</Site>

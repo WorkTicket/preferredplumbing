@@ -1,42 +1,43 @@
 {
-  "name": "preferred-plumbing-nextjs",
+  "name": "preferred-plumbing-astro",
   "version": "1.0.0",
-  "private": true,
+  "description": "Preferred Plumbing Solutions static Astro website and validated Cloudflare Pages release",
+  "main": "index.js",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "build": "node scripts/write-downloads.mjs && next build && node scripts/prune-export.mjs",
-    "optimize:images": "node scripts/optimize-images.mjs",
-    "typecheck": "tsc --noEmit",
-    "check:links": "node scripts/check-export.mjs",
-    "check:claims": "node scripts/check-claims.mjs",
-    "check": "npm run build && npm run check:claims && npm run check:links",
-    "submit:indexnow": "node scripts/submit-indexnow.mjs",
-    "deploy:production": "node scripts/deploy-production.mjs",
-    "format": "prettier --write src scripts *.json *.ts *.mjs"
+    "dev": "astro dev",
+    "build": "node scripts/build-mode.mjs preview",
+    "preview": "astro preview",
+    "seo:check": "python scripts/check-seo.py dist",
+    "build:release": "node scripts/build-mode.mjs release",
+    "test:release": "node --test tests/*.test.mjs",
+    "check:source": "node scripts/validate-source.mjs",
+    "check:types": "ASTRO_TELEMETRY_DISABLED=1 astro check"
   },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
   "dependencies": {
-    "next": "16.4.6",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "css-tree": "3.2.1",
+    "tailwindcss": "^4.3.5"
   },
+  "private": true,
   "devDependencies": {
-    "@tailwindcss/postcss": "4.3.3",
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "jsdom": "^25.0.1",
-    "prettier": "^3.9.10",
-    "sharp": "^0.35.5",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "0.9.12",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "rolldown": "1.5.1"
   },
-  "engines": {
-    "node": ">=20.9.0"
-  },
-  "browserslist": [
-    "chrome >= 111",
-    "edge >= 111",
-    "firefox >= 111",
-    "safari >= 16.4"
-  ]
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0",
+      "domutils": "4.1.2"
+    }
+  }
 }
