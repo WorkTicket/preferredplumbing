@@ -29,6 +29,7 @@ const business = {
 const graph:Record<string,unknown>[] = [];
 if(!notFound){
  if(page.route==='/'){graph.push(business,{'@type':'WebSite','@id':base+'/#website',url:base+'/',name:business.name,publisher:{'@id':business['@id']}})}
+ if(page.route==='/contact/' || page.route==='/about/' || page.route.startsWith('/locations/')) graph.push(business);
  if(page.breadcrumbs && page.breadcrumbs.length>1){graph.push({'@type':'BreadcrumbList',itemListElement:page.breadcrumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:absolute(c.url)}))})}
  if(page.route.startsWith('/services/')&&page.route!=='/services/'){
    const slug=page.route.split('/').filter(Boolean).at(2);
@@ -60,9 +61,13 @@ const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).re
  {page.route==='/' && <style is:inline set:html={homePortraitStyles}/>} 
  {productionRelease && <><style is:inline set:html={privacyStyles}/><noscript><style is:inline>.pps-privacy-panel{display:none!important}</style></noscript></>}
  {page.route==='/'&&<>
-  <link rel="preload" as="image" type="image/avif" media="(max-width:480px)" href="/assets/release-responsive/hero-phone-720.avif" imagesrcset="/assets/release-responsive/hero-phone-400.avif 400w, /assets/release-responsive/hero-phone-540.avif 540w, /assets/release-responsive/hero-phone-720.avif 720w" imagesizes="100vw" fetchpriority="high"/>
+  <link rel="preload" as="image" type="image/avif" media="(max-width:480px)" href="/assets/release-responsive/hero-phone-640-v6.avif" imagesrcset="/assets/release-responsive/hero-phone-400.avif 400w, /assets/release-responsive/hero-phone-540.avif 540w, /assets/release-responsive/hero-phone-640-v6.avif 640w" imagesizes="100vw" fetchpriority="high"/>
  <link rel="preload" as="image" type="image/avif" media="(min-width:481px) and (max-width:800px)" href="/assets/optimized-v12/home-hero-mobile-832.avif" imagesrcset="/assets/optimized-v12/home-hero-mobile-480.avif 480w, /assets/optimized-v12/home-hero-mobile-640.avif 640w, /assets/optimized-v12/home-hero-mobile-832.avif 832w" imagesizes="100vw" fetchpriority="high"/>
   <link rel="preload" as="image" type="image/avif" media="(min-width:801px)" href="/assets/optimized-v12/12932834-v12-1440.avif" imagesrcset="/assets/optimized-v12/12932834-v12-960.avif 960w, /assets/optimized-v12/12932834-v12-1440.avif 1440w, /assets/optimized-v12/12932834-v12-2000.avif 2000w" imagesizes="65vw" fetchpriority="high"/>
+ </>}
+ {page.route==='/locations/'&&<>
+  <link rel="preload" as="image" type="image/avif" media="(max-width:480px)" href="/assets/release-responsive/location-hub-phone-680-v6.avif" imagesrcset="/assets/release-responsive/location-hub-phone-480-v6.avif 480w, /assets/release-responsive/location-hub-phone-680-v6.avif 680w" imagesizes="93vw" fetchpriority="high"/>
+  <style is:inline>@supports(content-visibility:auto){@media(max-width:620px){.hub-area .hub-map-canvas{content-visibility:auto;contain-intrinsic-block-size:auto 284.17px}}}</style>
  </>}
  <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin="anonymous"/>
  <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin="anonymous"/>

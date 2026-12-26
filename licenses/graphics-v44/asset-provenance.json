@@ -1,0 +1,90 @@
+[
+  {
+    "file": "process-brief.svg",
+    "existing_live_asset_or_semantic_target": "/assets/graphics-v13/process-brief.svg",
+    "section": "Tell us what you need",
+    "source": "https://github.com/phosphor-icons/core/blob/main/assets/duotone/phone-call-duotone.svg",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "original_sha256": "e1d36d525f21b8e3b9b2232e8f376f313886462ab8d8301c0a221dfc2534730a",
+    "modified_sha256": "eda6ff6831dfb2641d8e55df01357cf421989115d547b6308849cea85eb0ce4e",
+    "change": "CSS color only; repair legacy XML doctype and fixed dimensions removed, no path coordinates changed"
+  },
+  {
+    "file": "process-plan.svg",
+    "existing_live_asset_or_semantic_target": "/assets/graphics-v13/process-plan.svg",
+    "section": "Talk through the plan",
+    "source": "https://github.com/phosphor-icons/core/blob/main/assets/duotone/note-pencil-duotone.svg",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "original_sha256": "42e4e6d15c523016812041aa4e692c8ab9b6d6488c7b8864adb537fefc083fee",
+    "modified_sha256": "c816cb6db755d130cf0c09faa7c00ff1d60ec626ba34654d20862734dc4f3570",
+    "change": "CSS color only; repair legacy XML doctype and fixed dimensions removed, no path coordinates changed"
+  },
+  {
+    "file": "process-work.svg",
+    "existing_live_asset_or_semantic_target": "/assets/graphics-v13/process-work.svg",
+    "section": "Get the work underway",
+    "source": "https://github.com/phosphor-icons/core/blob/main/assets/duotone/toolbox-duotone.svg",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "original_sha256": "c36a8423f14a7fed14005251706f3b350af19bf0140b7b1fac4bcd16b152ad8d",
+    "modified_sha256": "973fab4ed9a6fabf2fd1cf88d2e4498b683329a213af06b56ac16e3a82e4f2c3",
+    "change": "CSS color only; repair legacy XML doctype and fixed dimensions removed, no path coordinates changed"
+  },
+  {
+    "file": "service-drain.svg",
+    "existing_live_asset_or_semantic_target": "/assets/graphics-v40/service-drain.svg",
+    "section": "Drain & sewer",
+    "source": "https://github.com/phosphor-icons/core/blob/main/assets/duotone/pipe-duotone.svg",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "original_sha256": "dc89bd48b0ae66411cefa5a1105cc3f080572fb8a490526ba263785468e6c216",
+    "modified_sha256": "3de2b33fbd8f87db89be09a70a90e37b09cd7d3512c4b16ce4110a1afd537e5d",
+    "change": "CSS color only; repair legacy XML doctype and fixed dimensions removed, no path coordinates changed"
+  },
+  {
+    "file": "service-heater.svg",
+    "existing_live_asset_or_semantic_target": "/assets/graphics-v40/service-heater.svg",
+    "section": "Water heaters",
+    "source": "https://github.com/Templarian/MaterialDesign/blob/master/svg/water-boiler.svg",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE",
+    "original_sha256": "76f2290f37b46d04f3eda12d935929d82e1e53ae07e7f7197a257e93d1d6cdef",
+    "modified_sha256": "c58a89be6b380126a86149922c53661c0ba1132ae5951c6d5145d8c58f19c103",
+    "change": "CSS color only; repair legacy XML doctype and fixed dimensions removed, no path coordinates changed"
+  },
+  {
+    "file": "service-drop.svg",
+    "existing_live_asset_or_semantic_target": "/assets/graphics-v40/service-drop.svg",
+    "section": "Leaks & repairs",
+    "source": "https://github.com/phosphor-icons/core/blob/main/assets/duotone/drop-duotone.svg",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "original_sha256": "b263461c657b14c1c9c1e845e05e71d73afac85260c23bfe34b28901788b3286",
+    "modified_sha256": "28e6f0add17f0ae52542274a5478db480217591c05764d6e395293e1036e5f6f",
+    "change": "CSS color only; repair legacy XML doctype and fixed dimensions removed, no path coordinates changed"
+  },
+  {
+    "file": "service-home.svg",
+    "existing_live_asset_or_semantic_target": "/assets/graphics-v40/service-home.svg",
+    "section": "New construction",
+    "source": "https://github.com/phosphor-icons/core/blob/main/assets/duotone/house-line-duotone.svg",
+    "license": "MIT",
+    "license_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "original_sha256": "c4a8e60acc0a98d65c01c210d9e6ac1cbc302d9e3df9ceffbbf9d9ff06f8dba4",
+    "modified_sha256": "b2755f8b607f8267cd51752daee57c4eff718f981091d03ec3abcafbf38474c9",
+    "change": "CSS color only; repair legacy XML doctype and fixed dimensions removed, no path coordinates changed"
+  },
+  {
+    "file": "service-repair-large.svg",
+    "existing_live_asset_or_semantic_target": "Not identified; locate repair-card graphic by exact heading \"Let's get your home back on track.\"",
+    "section": "Repairs & urgent issues (large wrench)",
+    "source": "https://www.svgrepo.com/svg/39655/pipe-wrench/",
+    "license": "SVG Repo License",
+    "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+    "original_sha256": "08a4dd14018fe60991613c6b6ea1aae4a05e73203760b343b722e13f918fb6f6",
+    "modified_sha256": "4ef6f826bfd9de159ae5a6bfa59e4c286d0b7cdf3f74f33543b9711b86a9dec4",
+    "change": "CSS color only; repair legacy XML doctype and fixed dimensions removed, no path coordinates changed"
+  }
+]

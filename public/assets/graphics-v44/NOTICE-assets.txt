@@ -1,0 +1,22 @@
+Preferred Plumbing Solutions website illustration assets.
+
+Phosphor Icons (Copyright © 2023 Phosphor Icons), MIT License:
+process-brief.svg (phone-call-duotone); process-plan.svg (note-pencil-duotone);
+process-work.svg (toolbox-duotone); service-drain.svg (pipe-duotone);
+service-drop.svg (drop-duotone); service-home.svg (house-line-duotone).
+Original source: https://github.com/phosphor-icons/core
+License: LICENSE-phosphor-MIT.txt.
+Modified color/layout sizing for this client website.
+
+Pictogrammers Material Design Icons, Apache License 2.0:
+service-heater.svg (water-boiler), modified color/layout sizing.
+Original: https://github.com/Templarian/MaterialDesign/blob/master/svg/water-boiler.svg
+Licenses: LICENSE-pictogrammers-Apache-2.0.txt and LICENSE-pictogrammers-original.txt.
+
+SVG Repo: service-repair-large.svg, pipe wrench, recolored and adapted for website composition.
+Original source: https://www.svgrepo.com/svg/39655/pipe-wrench/
+SVG Repo License: https://www.svgrepo.com/page/licensing/#SVG%20Repo
+Commercial project use subject to stated terms; no independent asset catalogue redistribution or resale.
+
+These files accompany the working website. No permission is granted for independent
+reuse of business branding, customer media, or other assets beyond their respective licenses.
