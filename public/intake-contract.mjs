@@ -45,6 +45,10 @@ const towns = new Set([
   "mead",
   "moscow",
   "bayview",
+  "hayden lake",
+  "dalton gardens",
+  "sagle",
+  "ponderay",
 ]);
 const attributionKeys = [
   "utm_source",

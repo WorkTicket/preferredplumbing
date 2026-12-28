@@ -22,7 +22,8 @@ const business = {
   address:{'@type':'PostalAddress',addressLocality:'Spirit Lake',addressRegion:'ID',postalCode:'83869',addressCountry:'US'},
   openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'07:00',closes:'17:00'}],
   image:absolute('/assets/van-w1280.webp'),
-  areaServed:['Spirit Lake','Athol','Rathdrum','Hayden','Coeur d’Alene','Post Falls','Sandpoint'].map(name=>({'@type':'City',name:name+', Idaho'})),
+  // Existing service-area listing, not branch addresses. All visits are address-confirmed.
+  areaServed:[...['Spirit Lake','Athol','Rathdrum','Hayden','Hayden Lake','Coeur d’Alene','Post Falls','Dalton Gardens','Bayview','Sandpoint','Sagle','Ponderay','Blanchard','Priest River','Oldtown','Clark Fork','Moscow'].map(name=>({'@type':'Place',name:name+', Idaho'})),{'@type':'Place',name:'Newport, Washington'}],
   sameAs:['https://www.facebook.com/p/Preferred-Plumbing-Solutions-61592338401631/','https://www.tiktok.com/@preferredhnorris','https://maps.app.goo.gl/ne3NdeDCnQqC3Zni7'],
   contactPoint:{'@type':'ContactPoint',telephone:'+12082903889',email:'preferredhnorris@gmail.com',contactType:'customer inquiries'}
 };
@@ -63,7 +64,7 @@ const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).re
  {page.route==='/'&&<>
   <link rel="preload" as="image" type="image/avif" media="(max-width:480px)" href="/assets/release-responsive/hero-phone-640-v6.avif" imagesrcset="/assets/release-responsive/hero-phone-400.avif 400w, /assets/release-responsive/hero-phone-540.avif 540w, /assets/release-responsive/hero-phone-640-v6.avif 640w" imagesizes="100vw" fetchpriority="high"/>
  <link rel="preload" as="image" type="image/avif" media="(min-width:481px) and (max-width:800px)" href="/assets/optimized-v12/home-hero-mobile-832.avif" imagesrcset="/assets/optimized-v12/home-hero-mobile-480.avif 480w, /assets/optimized-v12/home-hero-mobile-640.avif 640w, /assets/optimized-v12/home-hero-mobile-832.avif 832w" imagesizes="100vw" fetchpriority="high"/>
-  <link rel="preload" as="image" type="image/avif" media="(min-width:801px)" href="/assets/optimized-v12/12932834-v12-1440.avif" imagesrcset="/assets/optimized-v12/12932834-v12-960.avif 960w, /assets/optimized-v12/12932834-v12-1440.avif 1440w, /assets/optimized-v12/12932834-v12-2000.avif 2000w" imagesizes="65vw" fetchpriority="high"/>
+  <link rel="preload" as="image" type="image/avif" media="(min-width:801px)" href="/assets/optimized-v12/12932834-v12-1440.avif" imagesrcset="/assets/optimized-v12/12932834-v12-960.avif 960w, /assets/optimized-v12/12932834-v12-1440.avif 1440w, /assets/seo-v8hq/12932834-v12-2000-1620w-2a3543b0a0b2.avif 1620w" imagesizes="65vw" fetchpriority="high"/>
  </>}
  {page.route==='/locations/'&&<>
   <link rel="preload" as="image" type="image/avif" media="(max-width:480px)" href="/assets/release-responsive/location-hub-phone-680-v6.avif" imagesrcset="/assets/release-responsive/location-hub-phone-480-v6.avif 480w, /assets/release-responsive/location-hub-phone-680-v6.avif 680w" imagesizes="93vw" fetchpriority="high"/>

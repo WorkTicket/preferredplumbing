@@ -89,7 +89,9 @@
         town +
         (k === "spiritlake"
           ? " · Local home base"
-          : " · Service-area community");
+          : ["chattaroy", "mead"].includes(k)
+            ? " · Address-specific inquiry"
+            : " · Service-area community");
       action.href =
         townRoutes[k] ||
         "/contact/?town=" + encodeURIComponent(town) + "#estimate";

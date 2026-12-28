@@ -96,3 +96,11 @@ test("strict successful response only", () => {
     assert.equal(accepted({ ok: true }, x), false);
   assert.equal(accepted({ ok: false }, { success: true }), false);
 });
+
+test("consented low-cardinality attribution includes verified service-area town names", () => {
+  for (const town of ["Hayden Lake", "Dalton Gardens", "Sagle", "Ponderay"]) {
+    const r = makePayload({ ...sample, town }, "synthetic-token", "/contact/");
+    assert.equal(r.lead.lead_town, town.toLowerCase());
+    assert.deepEqual(Object.keys(r.lead).sort(), ["form_id", "lead_issue", "lead_town"]);
+  }
+});
