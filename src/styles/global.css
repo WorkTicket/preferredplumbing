@@ -1715,3 +1715,31 @@ header details.mobile-service-menu:not([open])>.mobile-submenu {display:none!imp
 .home-page .v6-repair-card.v11-repair-art>img{flex:none;display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:5/3;object-fit:cover;background:transparent;border:0;border-radius:0}
 .home-page .v11-repair-art .v6-repair-copy{flex:1;min-height:0;justify-content:center}
 .home-page .v11-repair-art .repair-cta-arrow{width:19px;height:19px;flex:none;color:currentColor}
+
+/* Navigation drawers scroll normally; suppress only their scrollbar chrome.
+   Focus, touch and wheel scrolling remain native, including nested service links. */
+header .nav .menu-panel,
+header .mobile-menu { scrollbar-width:none; }
+header .nav .menu-panel::-webkit-scrollbar,
+header .mobile-menu::-webkit-scrollbar { display:none; }
+
+/* Editorial notes added to the existing service/location and information pages. */
+.page-body>article>section.pps-copy-band{padding:clamp(24px,4vw,52px) 0}
+.page-body>article>section.pps-copy-band>.wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);align-items:start;gap:clamp(24px,4.4vw,60px);padding:clamp(25px,4vw,52px);background:#edf5fa;border:1px solid #d5e4ee;border-radius:12px}
+.page-body .pps-copy-band h2{font-size:clamp(1.65rem,2.7vw,2.65rem);line-height:1.14;letter-spacing:-.034em;margin:0;color:#102b44;min-width:0;overflow-wrap:anywhere}
+.page-body .pps-copy-band h2:before{content:"";display:block;width:34px;height:3px;margin-bottom:18px;background:#0072c8;border-radius:2px}
+.page-body .pps-copy-band .pps-copy-text{min-width:0}
+.page-body .pps-copy-band .pps-copy-text p{font-size:1rem;line-height:1.67;margin:0 0 14px;max-width:72ch}
+.page-body .pps-copy-band .pps-copy-text p:last-child{margin:0}
+@media(max-width:760px){
+  .page-body>article>section.pps-copy-band>.wrap{grid-template-columns:minmax(0,1fr);gap:17px;padding:23px}
+  .page-body .pps-copy-band h2:before{margin-bottom:12px}
+}
+
+/* The longer homepage service introduction needs a shared title/copy row. */
+@media(min-width:801px){
+  #services.v6-service-section .intro{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:15px 52px;align-items:start}
+  #services.v6-service-section .intro>div{display:contents}
+  #services.v6-service-section .intro .v6-kicker{grid-column:1/-1;margin-bottom:0}
+  #services.v6-service-section .intro p{max-width:60ch;text-wrap:pretty}
+}
